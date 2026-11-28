@@ -1265,5 +1265,44 @@
     "images": [],
     "summary": [],
     "mediaNote": "No supported images could be imported. The page is publishing without artwork."
+  },
+  {
+    "id": "d732cc923e3b97cc",
+    "repo": "https://github.com/tpbj/poypoy-recomp",
+    "title": "Poy Poy",
+    "description": "Konami's 1997 four-player party brawler Poy Poy (USA) as a native Windows and Linux program, built with PSXRecomp. The whole game is playable start to finish, with up to four players on controllers, a start screen with named saves, and optional comforts such as an easier dive. Installer, portable ZIP and AppImage available. Bring your own game data from your own disc; none is included.",
+    "owner": "tpbj",
+    "path": "data/games/115_poypoy-recomp-d732cc92/index.md",
+    "url": "/games/poypoy-recomp-d732cc92",
+    "createdAt": "2026-11-28T23:13:06.461Z",
+    "status": "confirmed",
+    "autoApproved": true,
+    "submittedBy": {
+      "via": "form",
+      "verified": false
+    },
+    "images": [
+      {
+        "path": "./submission-1.png",
+        "alt": "Project banner"
+      },
+      {
+        "path": "./submission-2.png",
+        "alt": "The start screen"
+      },
+      {
+        "path": "./submission-3.png",
+        "alt": "The Settings page"
+      },
+      {
+        "path": "./submission-4.png",
+        "alt": "The Controls page"
+      }
+    ],
+    "summary": [
+      "Poy Poy, Konami's 1997 four-player party brawler, as a program that runs directly on a Windows or Linux PC. It was made from the original game (USA release) by automatic translation of the game's program into a PC program, so it plays like the original: same arenas, same gloves, same PoyPoy Cup. It adds a start screen with named saves, controller support for up to four players, and a few optional comforts that are switched off unless you turn them on.",
+      "This is an unofficial fan project. It is not affiliated with or endorsed by Konami, it is free of charge, and it does not contain the game: you bring one file made from your own copy of Poy Poy (see What you need to bring)."
+    ],
+    "mediaNote": "Imported 4 images. The first is the cover; check the page for any missing artwork."
   }
 ]
