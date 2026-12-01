@@ -1,8 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { repositoryUrl, submissionId, submissionPage, moderationPage, discordSubmission, editLink } from './submissions.mjs';
+import { repositoryUrl, submissionId, submissionPage, detectPlatform, moderationPage, discordSubmission, editLink } from './submissions.mjs';
 import yaml from 'js-yaml';
 const record = { id: submissionId('https://github.com/example/recomp'), repo: 'https://github.com/example/recomp', owner: 'example', title: 'Game\n---\ndraft: true', description: '[bad](javascript:alert(1)) <script>bad</script>', path: 'data/games/40_recomp-1234/index.md', createdAt: '2026-09-15T00:00:00.000Z' };
 describe('submission boundaries', () => {
+  it('files Amiga and Commodore 64 submissions under their platform pages', () => {
+    expect(detectPlatform('Rock Star Ate My Hamster (Amiga, Codemasters 1989)')).toBe('amiga');
+    expect(detectPlatform('Il gioco per Commodore 64 Avventura 1')).toBe('commodore-64');
+    expect(detectPlatform('A C64 adventure')).toBe('commodore-64');
+    expect(detectPlatform('Avventura1_C64_Recomp')).toBeUndefined();
+  });
   it('canonicalizes git URLs and supports GitLab subgroups', () => {
     expect(repositoryUrl('https://github.com/Owner/Game.git/')).toBe('https://github.com/Owner/Game');
     expect(repositoryUrl('https://gitlab.com/team/subgroup/game')).toBe('https://gitlab.com/team/subgroup/game');

@@ -4,6 +4,7 @@ desc: "Il gioco per Commodore 64 Avventura 1 (fantasy) di A. Castellari ricompil
 kicker: "Community submission"
 tags: ["Community"]
 provenance: "community"
+platform: "commodore-64"
 repo: "https://github.com/SirL0LL0/Avventura1_C64_Recomp"
 status: "Community submission"
 links: [{"label":"Project on GitHub","href":"https://github.com/SirL0LL0/Avventura1_C64_Recomp"}]
