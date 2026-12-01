@@ -1,0 +1,19 @@
+---
+title: "Tota Chao AGA v7.11 Recomp"
+desc: "Static recompilation of Total Chaos AGA 7.11 (Amiga, James Conwell + Team Chaos, 2008) to a native Windows, macOS and Linux program, with AmigaOS and the Amiga custom chips reimplemented in C, and a full Italian translation."
+kicker: "Community submission"
+tags: ["Community"]
+provenance: "community"
+repo: "https://github.com/SirL0LL0/TotalChaosAGA711Recomp"
+status: "Community submission"
+links: [{"label":"Project on GitHub","href":"https://github.com/SirL0LL0/TotalChaosAGA711Recomp"}]
+added: "2026-12-01"
+updated: "2026-12-01"
+submissionId: "80275d20bf1edd54"
+draft: false
+creator: {"github":"SirL0LL0","discord":"L0LL0"}
+cover: "./submission-1.png"
+---
+
+Static recompilation of Total Chaos AGA 7.11 \(Amiga, James Conwell + Team Chaos, 2008\) to a native Windows, macOS and Linux program, with AmigaOS and the Amiga custom chips reimplemented in C, and a full Italian translation.
+

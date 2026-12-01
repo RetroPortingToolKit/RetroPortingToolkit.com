@@ -1330,5 +1330,31 @@
     ],
     "summary": [],
     "mediaNote": "Imported 1 image. The first is the cover; check the page for any missing artwork."
+  },
+  {
+    "id": "80275d20bf1edd54",
+    "repo": "https://github.com/SirL0LL0/TotalChaosAGA711Recomp",
+    "title": "Tota Chao AGA v7.11 Recomp",
+    "description": "Static recompilation of Total Chaos AGA 7.11 (Amiga, James Conwell + Team Chaos, 2008) to a native Windows, macOS and Linux program, with AmigaOS and the Amiga custom chips reimplemented in C, and a full Italian translation.",
+    "owner": "SirL0LL0",
+    "discord": "L0LL0",
+    "path": "data/games/117_totalchaosaga711recomp-80275d20/index.md",
+    "url": "/games/totalchaosaga711recomp-80275d20",
+    "createdAt": "2026-12-01T20:20:18.075Z",
+    "status": "confirmed",
+    "autoApproved": true,
+    "submittedBy": {
+      "via": "form",
+      "verified": false,
+      "discord": "L0LL0"
+    },
+    "images": [
+      {
+        "path": "./submission-1.png",
+        "alt": "Project banner"
+      }
+    ],
+    "summary": [],
+    "mediaNote": "Imported 1 image. The first is the cover; check the page for any missing artwork."
   }
 ]
