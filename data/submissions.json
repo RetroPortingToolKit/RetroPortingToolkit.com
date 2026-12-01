@@ -1304,5 +1304,31 @@
       "This is an unofficial fan project. It is not affiliated with or endorsed by Konami, it is free of charge, and it does not contain the game: you bring one file made from your own copy of Poy Poy (see What you need to bring)."
     ],
     "mediaNote": "Imported 4 images. The first is the cover; check the page for any missing artwork."
+  },
+  {
+    "id": "938687691a201abd",
+    "repo": "https://github.com/SirL0LL0/Avventura1_C64_Recomp",
+    "title": "Avventura 1 C64 Recomp",
+    "description": "Il gioco per Commodore 64 Avventura 1 (fantasy) di A. Castellari ricompilato come app nativa per PC (Windows e Linux). Comprende l'Espansione, una mod originale del progetto in stile C64, e gli strumenti di reverse engineering usati per realizzarla.",
+    "owner": "SirL0LL0",
+    "discord": "L0LL0",
+    "path": "data/games/116_avventura1-c64-recomp-93868769/index.md",
+    "url": "/games/avventura1-c64-recomp-93868769",
+    "createdAt": "2026-12-01T20:18:16.096Z",
+    "status": "confirmed",
+    "autoApproved": true,
+    "submittedBy": {
+      "via": "form",
+      "verified": false,
+      "discord": "L0LL0"
+    },
+    "images": [
+      {
+        "path": "./submission-1.png",
+        "alt": "Project banner"
+      }
+    ],
+    "summary": [],
+    "mediaNote": "Imported 1 image. The first is the cover; check the page for any missing artwork."
   }
 ]
