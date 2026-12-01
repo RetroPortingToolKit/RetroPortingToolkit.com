@@ -14,6 +14,8 @@ submissionId: "80275d20bf1edd54"
 draft: false
 creator: {"github":"SirL0LL0","discord":"L0LL0"}
 cover: "./submission-1.png"
+release: "v1.1.0"
+download: "https://github.com/SirL0LL0/TotalChaosAGA711Recomp/releases/tag/v1.1.0"
 ---
 
 Static recompilation of Total Chaos AGA 7.11 \(Amiga, James Conwell + Team Chaos, 2008\) to a native Windows, macOS and Linux program, with AmigaOS and the Amiga custom chips reimplemented in C, and a full Italian translation.

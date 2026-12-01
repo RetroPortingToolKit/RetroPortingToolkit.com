@@ -14,6 +14,8 @@ submissionId: "b81c84bf807b76de"
 draft: false
 creator: {"github":"SirL0LL0","discord":"L0LL0"}
 cover: "./submission-1.png"
+release: "v1.4.4"
+download: "https://github.com/SirL0LL0/RockStarAteMyHamsterRecomp/releases/tag/v1.4.4"
 ---
 
 A native port of Rock Star Ate My Hamster \(Amiga, Codemasters 1989, by Colin Jones\) built by static recompilation, with a complete Italian translation; the original English text is available too. The game's 68000 code is translated to C before compiling and runs natively: there is no CPU emulator. The Amiga hardware \(copper, bitplanes, CIAs, interrupts\) is reproduced by the runner.
