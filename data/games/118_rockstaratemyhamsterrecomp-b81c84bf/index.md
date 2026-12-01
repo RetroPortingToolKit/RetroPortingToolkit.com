@@ -4,6 +4,7 @@ desc: "A native port of Rock Star Ate My Hamster (Amiga, Codemasters 1989, by Co
 kicker: "Community submission"
 tags: ["Community"]
 provenance: "community"
+platform: "amiga"
 repo: "https://github.com/SirL0LL0/RockStarAteMyHamsterRecomp"
 status: "Community submission"
 links: [{"label":"Project on GitHub","href":"https://github.com/SirL0LL0/RockStarAteMyHamsterRecomp"}]

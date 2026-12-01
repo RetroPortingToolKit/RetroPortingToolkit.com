@@ -20,7 +20,7 @@ export function markdownText(value) { return value.replace(/[\\`*_{}\[\]()<>!#|~
  * platform page that introduces each recompiler. */
 export const TOOLKITS = [
   ['PSXRecomp', 'playstation'], ['NESRecomp', 'nes'], ['SNESRecomp', 'super-nintendo'], ['GBARecomp', 'game-boy-advance'],
-  ['SegaGenesisRecomp', 'sega-genesis'], ['NDSRecomp', 'nintendo-ds'], ['VBRecomp', 'virtual-boy'], ['CDiRecomp', 'cd-i'], ['SMSGGRecomp', 'master-system-game-gear'],
+  ['SegaGenesisRecomp', 'sega-genesis'], ['NDSRecomp', 'nintendo-ds'], ['VBRecomp', 'virtual-boy'], ['CDiRecomp', 'cd-i'], ['SMSGGRecomp', 'master-system-game-gear'], ['Amiga', 'amiga'],
 ];
 export function linkToolkits(escaped) {
   // Runs on escaped markdown, so the only brackets it emits are its own.

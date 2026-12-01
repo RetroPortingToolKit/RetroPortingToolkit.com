@@ -4,6 +4,7 @@ desc: "Static recompilation of Total Chaos AGA 7.11 (Amiga, James Conwell + Team
 kicker: "Community submission"
 tags: ["Community"]
 provenance: "community"
+platform: "amiga"
 repo: "https://github.com/SirL0LL0/TotalChaosAGA711Recomp"
 status: "Community submission"
 links: [{"label":"Project on GitHub","href":"https://github.com/SirL0LL0/TotalChaosAGA711Recomp"}]
