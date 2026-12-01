@@ -1356,5 +1356,37 @@
     ],
     "summary": [],
     "mediaNote": "Imported 1 image. The first is the cover; check the page for any missing artwork."
+  },
+  {
+    "id": "b81c84bf807b76de",
+    "repo": "https://github.com/SirL0LL0/RockStarAteMyHamsterRecomp",
+    "title": "Rockstar Ate My Hamster AMIGA Recomp",
+    "description": "A native port of Rock Star Ate My Hamster (Amiga, Codemasters 1989, by Colin Jones) built by static recompilation, with a complete Italian translation; the original English text is available too. The game's 68000 code is translated to C before compiling and runs natively: there is no CPU emulator. The Amiga hardware (copper, bitplanes, CIAs, interrupts) is reproduced by the runner.",
+    "owner": "SirL0LL0",
+    "discord": "L0LL0",
+    "path": "data/games/118_rockstaratemyhamsterrecomp-b81c84bf/index.md",
+    "url": "/games/rockstaratemyhamsterrecomp-b81c84bf",
+    "createdAt": "2026-12-01T20:21:40.744Z",
+    "status": "confirmed",
+    "autoApproved": true,
+    "submittedBy": {
+      "via": "form",
+      "verified": false,
+      "discord": "L0LL0"
+    },
+    "images": [
+      {
+        "path": "./submission-1.png",
+        "alt": "Project banner"
+      },
+      {
+        "path": "./submission-2.png",
+        "alt": "Rock Star Ate My Hamster, English version"
+      }
+    ],
+    "summary": [
+      "A native port of Rock Star Ate My Hamster (Amiga, Codemasters 1989, by Colin Jones) built by static recompilation, with a complete Italian translation; the original English text is available too. The game's 68000 code is translated to C before compiling and runs natively: there is no CPU emulator. The Amiga hardware (copper, bitplanes, CIAs, interrupts) is reproduced by the runner."
+    ],
+    "mediaNote": "Imported 2 images. The first is the cover; check the page for any missing artwork."
   }
 ]
