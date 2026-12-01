@@ -30,6 +30,14 @@ describe('completion verification', () => {
     const result = await verifyCompletion({ ...base, newCommits: [head], receipt: { outcome: 'complete', requirements: [requirement] } });
     expect(result.published).toBe(true); expect(result.body).toContain('New commits are pushed.');
   });
+  it('accepts a multi-file receipt like the Amiga section and names why a receipt is rejected', async () => {
+    const evidence = Array.from({ length: 5 }, () => requirement.evidence[0]);
+    expect((await verifyCompletion({ ...base, receipt: { outcome: 'complete', requirements: [{ ...requirement, evidence }] } })).outcome).toBe('complete');
+    const tooMany = await verifyCompletion({ ...base, receipt: { outcome: 'complete', requirements: [{ ...requirement, evidence: Array(9).fill(requirement.evidence[0]) }] } });
+    expect(tooMany.outcome).toBe('unverified'); expect(tooMany.body).toContain('needs 1 to 8 evidence lines');
+    const stale = await verifyCompletion({ ...base, readCommittedFile: async () => 'old', receipt: { outcome: 'complete', requirements: [requirement] } });
+    expect(stale.body).toContain('src/form.tsx:2 does not match the cited text');
+  });
   it.each(['../secret', '/etc/passwd', '.git/config'])('rejects evidence path %s', async path => {
     expect((await verifyCompletion({ ...base, receipt: { outcome: 'complete', requirements: [{ ...requirement, evidence: [{ path, line: 1, text: 'secret' }] }] } })).outcome).toBe('unverified');
   });
