@@ -14,11 +14,11 @@ group: "NES"
 links:
   - { label: "NESRecomp progress article (1379.tech)", href: "https://1379.tech/nesrecomp-achieves-10-commercial-titles/" }
 verified: "2026-08-18"
-updated: "2026-11-25"
+updated: "2026-12-02"
 added: "2026-03-15"
 cover: "./char-sonic.png"
-release: "v1.12.14"
-download: "https://github.com/mstan/SuperMarioBrosNESRecomp/releases/tag/v1.12.14"
+release: "v1.12.15"
+download: "https://github.com/mstan/SuperMarioBrosNESRecomp/releases/tag/v1.12.15"
 ---
 
 Super Mario Bros. runs here as a native PC program, rebuilt from the original game by [NESRecomp](/hardware/nes).
