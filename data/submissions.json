@@ -1388,5 +1388,26 @@
       "A native port of Rock Star Ate My Hamster (Amiga, Codemasters 1989, by Colin Jones) built by static recompilation, with a complete Italian translation; the original English text is available too. The game's 68000 code is translated to C before compiling and runs natively: there is no CPU emulator. The Amiga hardware (copper, bitplanes, CIAs, interrupts) is reproduced by the runner."
     ],
     "mediaNote": "Imported 2 images. The first is the cover; check the page for any missing artwork."
+  },
+  {
+    "id": "3c6e9623fb0aa97d",
+    "repo": "https://github.com/kencalx/NX18",
+    "title": "NX18",
+    "description": "Native apps for your legally owned and acquired Switch and Switch 2 games, built on NXNative's foundations and supercharged for A20 iPhones and iPads (also compatible with M-series Macs). Not an emulator; includes no games or keys.",
+    "owner": "kencalx",
+    "discord": ".kenc",
+    "path": "data/games/119_nx18-3c6e9623/index.md",
+    "url": "/games/nx18-3c6e9623",
+    "createdAt": "2026-12-02T22:12:56.939Z",
+    "status": "confirmed",
+    "autoApproved": true,
+    "submittedBy": {
+      "via": "form",
+      "verified": false,
+      "discord": ".kenc"
+    },
+    "images": [],
+    "summary": [],
+    "mediaNote": "No supported images could be imported. The page is publishing without artwork."
   }
 ]
