@@ -1,11 +1,14 @@
 ---
-title: "adams-ant-farm-recomp"
+title: "Adam's Ant Farm (Body Harvest N64)"
 desc: "Adam's Ant Farm (Body Harvest): a native PC port of Body Harvest (N64), built on the decompilation."
-kicker: "Community submission"
-tags: ["Community"]
+kicker: "N64"
+tags:
+  - "Community"
+  - "N64"
+  - "Recomp"
 provenance: "community"
 repo: "https://github.com/LunarLaurus/adams-ant-farm-recomp"
-status: "Community submission"
+status: "Mostly complete - 100% playable"
 links: [{"label":"Project on GitHub","href":"https://github.com/LunarLaurus/adams-ant-farm-recomp"}]
 added: "2026-12-03"
 updated: "2026-12-03"
