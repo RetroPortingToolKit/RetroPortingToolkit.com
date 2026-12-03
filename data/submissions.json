@@ -1409,5 +1409,47 @@
     "images": [],
     "summary": [],
     "mediaNote": "No supported images could be imported. The page is publishing without artwork."
+  },
+  {
+    "id": "5c3b06978c42b1a4",
+    "repo": "https://github.com/LunarLaurus/adams-ant-farm-recomp",
+    "title": "adams-ant-farm-recomp",
+    "description": "Adam's Ant Farm (Body Harvest): a native PC port of Body Harvest (N64), built on the decompilation.",
+    "owner": "LunarLaurus",
+    "discord": "lunarlaurus",
+    "path": "data/games/120_adams-ant-farm-recomp-5c3b0697/index.md",
+    "url": "/games/adams-ant-farm-recomp-5c3b0697",
+    "createdAt": "2026-12-03T00:05:17.147Z",
+    "status": "confirmed",
+    "autoApproved": true,
+    "submittedBy": {
+      "via": "form",
+      "verified": false,
+      "discord": "lunarlaurus"
+    },
+    "images": [
+      {
+        "path": "./submission-1.jpg",
+        "alt": "The Comet, in 16:9 with the picture and distance settings turned up"
+      },
+      {
+        "path": "./submission-2.jpg",
+        "alt": "America, as the console drew it"
+      },
+      {
+        "path": "./submission-3.jpg",
+        "alt": "America in 16:9"
+      },
+      {
+        "path": "./submission-4.jpg",
+        "alt": "America in ultrawide"
+      }
+    ],
+    "summary": [
+      "A native PC port of Body Harvest (Nintendo 64, 1998). It is built from the community decompilation of the game and statically recompiled with N64Recomp, for 64-bit Windows and Linux. The US release and the European (PAL) release both run.",
+      "No game data is included, in any form. You need your own dump of the game:",
+      "The launcher tells the two apart from the file and starts the matching game. The package contains no copy of the ROM: you point the launcher at your own file."
+    ],
+    "mediaNote": "Imported 4 images. The first is the cover; check the page for any missing artwork."
   }
 ]

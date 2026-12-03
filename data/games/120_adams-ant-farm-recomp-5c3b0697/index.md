@@ -1,0 +1,32 @@
+---
+title: "adams-ant-farm-recomp"
+desc: "Adam's Ant Farm (Body Harvest): a native PC port of Body Harvest (N64), built on the decompilation."
+kicker: "Community submission"
+tags: ["Community"]
+provenance: "community"
+repo: "https://github.com/LunarLaurus/adams-ant-farm-recomp"
+status: "Community submission"
+links: [{"label":"Project on GitHub","href":"https://github.com/LunarLaurus/adams-ant-farm-recomp"}]
+added: "2026-12-03"
+updated: "2026-12-03"
+submissionId: "5c3b06978c42b1a4"
+draft: false
+creator: {"github":"LunarLaurus","discord":"lunarlaurus"}
+cover: "./submission-1.jpg"
+---
+
+Adam's Ant Farm \(Body Harvest\): a native PC port of Body Harvest \(N64\), built on the decompilation.
+
+![America, as the console drew it](./submission-2.jpg)
+
+![America in 16:9](./submission-3.jpg)
+
+![America in ultrawide](./submission-4.jpg)
+
+## Project
+
+A native PC port of Body Harvest \(Nintendo 64, 1998\). It is built from the community decompilation of the game and statically recompiled with N64Recomp, for 64-bit Windows and Linux. The US release and the European \(PAL\) release both run.
+
+No game data is included, in any form. You need your own dump of the game:
+
+The launcher tells the two apart from the file and starts the matching game. The package contains no copy of the ROM: you point the launcher at your own file.
