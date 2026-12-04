@@ -26,3 +26,5 @@ Super Dodge Ball (NES, 1989, Technōs Japan) recompiled to native C and running 
 Both cartridges are fully playable — title, menus, team select, and full matches end to end — throws land, damage numbers show, HUD and menus render. All enhancements are optional, off-by-default mods.
 
 Enhancements included like: widescreen, flicker fix, overclock, filters, and cheats replays. Also includes the first english translation of Nekketsu Koukou Dodgeball-bu ever.
+
+Check out the Trailer!: https://www.youtube.com/watch?v=0sCl2JyJXjc
