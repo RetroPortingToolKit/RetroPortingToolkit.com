@@ -20,8 +20,8 @@ videoUrl: "https://www.youtube.com/watch?v=sbqPnJhb3uk"
 verified: "2026-08-18"
 updated: "2026-12-08"
 added: "2026-03-15"
-release: "v0.25.0-alpha"
-download: "https://github.com/mstan/TombaRecomp/releases/tag/v0.25.0-alpha"
+release: "v1.0.0"
+download: "https://github.com/mstan/TombaRecomp/releases/tag/v1.0.0"
 ---
 
 Every framework has a first game. For [PSXRecomp](/hardware/playstation), that game was Tomba!.
