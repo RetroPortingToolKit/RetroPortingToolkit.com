@@ -1485,5 +1485,47 @@
       "The art of an end wall is not a fact about the game's limits; the camera is."
     ],
     "mediaNote": "Imported 1 image. The first is the cover; check the page for any missing artwork."
+  },
+  {
+    "id": "f869f2dde6c15d14",
+    "repo": "https://github.com/mstan/MegaMan2NESRecomp",
+    "title": "Megaman 2 NES Recomp",
+    "description": "Mega Man 2 (NES) static recompilation on NESRecomp (private)",
+    "owner": "mstan",
+    "discord": "gamemaster",
+    "path": "data/games/122_megaman2nesrecomp-f869f2dd/index.md",
+    "url": "/games/megaman2nesrecomp-f869f2dd",
+    "createdAt": "2026-12-08T22:01:39.805Z",
+    "status": "confirmed",
+    "autoApproved": true,
+    "submittedBy": {
+      "via": "form",
+      "verified": false,
+      "discord": "gamemaster"
+    },
+    "images": [
+      {
+        "path": "./submission-1.png",
+        "alt": "Mega Man and Proto Man fighting through Flash Man"
+      },
+      {
+        "path": "./submission-2.gif",
+        "alt": "Mega Man teleports out and Proto Man teleports in, then they switch back"
+      },
+      {
+        "path": "./submission-3.gif",
+        "alt": "Mega Man sliding back and forth along the floor"
+      },
+      {
+        "path": "./submission-4.gif",
+        "alt": "Mega Man glowing as he charges, then firing a large charged shot"
+      }
+    ],
+    "summary": [
+      "Play Mega Man 2 on PC with two-player co-op, Proto Man as a playable character, Mega Man 4's slide and charge shot, and widescreen. Every mod is optional: turn them all off and it's the game you remember.",
+      "Mega Man and Proto Man in Flash Man's stage, with separate health bars.",
+      "Turn features on and off in the launcher's Mods page. Remap controls in Controls, for controllers and keyboard."
+    ],
+    "mediaNote": "Imported 4 images. The first is the cover; check the page for any missing artwork."
   }
 ]
