@@ -14,6 +14,8 @@ submissionId: "f869f2dde6c15d14"
 draft: false
 creator: {"github":"mstan","discord":"gamemaster"}
 cover: "./submission-1.png"
+release: "v1.0.0"
+download: "https://github.com/mstan/MegaMan2NESRecomp/releases/tag/v1.0.0"
 ---
 
 Mega Man 2 \(NES\) static recompilation on [NESRecomp](/hardware/nes) \(private\)
