@@ -15,11 +15,11 @@ group: "Super Nintendo"
 links:
   - { label: "Star Fox Enhanced", href: "https://github.com/kandowontu2/starfox-enhanced" }
 verified: "2026-08-20"
-updated: "2026-12-08"
+updated: "2026-12-09"
 added: "2026-07-15"
 cover: "./starfox-title.png"
-release: "v0.3.3"
-download: "https://github.com/mstan/StarFoxSNESRecomp/releases/tag/v0.3.3"
+release: "v0.3.4"
+download: "https://github.com/mstan/StarFoxSNESRecomp/releases/tag/v0.3.4"
 ---
 
 Star Fox is a hidden [SNESRecomp](/hardware/super-nintendo) development preview.
