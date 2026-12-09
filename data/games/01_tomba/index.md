@@ -18,10 +18,10 @@ links:
 cover: "/covers/tomba-gameplay.jpg"
 videoUrl: "https://www.youtube.com/watch?v=sbqPnJhb3uk"
 verified: "2026-08-18"
-updated: "2026-12-08"
+updated: "2026-12-09"
 added: "2026-03-15"
-release: "v1.0.0"
-download: "https://github.com/mstan/TombaRecomp/releases/tag/v1.0.0"
+release: "v1.0.1"
+download: "https://github.com/mstan/TombaRecomp/releases/tag/v1.0.1"
 ---
 
 Every framework has a first game. For [PSXRecomp](/hardware/playstation), that game was Tomba!.
