@@ -1527,5 +1527,31 @@
       "Turn features on and off in the launcher's Mods page. Remap controls in Controls, for controllers and keyboard."
     ],
     "mediaNote": "Imported 4 images. The first is the cover; check the page for any missing artwork."
+  },
+  {
+    "id": "f68e8226ab5a528a",
+    "repo": "https://github.com/SirL0LL0/Zool_AMIGA_Recomp",
+    "title": "Zool Amiga ECS / AGA / CD32 - Recomp",
+    "description": "Native Windows port of Zool (Amiga, Gremlin 1992: AGA, ECS and CD32) by static recompilation, with real 16:9 widescreen. Bring your own disks.",
+    "owner": "SirL0LL0",
+    "discord": "L0LL0",
+    "path": "data/games/123_zool-amiga-recomp-f68e8226/index.md",
+    "url": "/games/zool-amiga-recomp-f68e8226",
+    "createdAt": "2026-12-10T20:13:09.812Z",
+    "status": "confirmed",
+    "autoApproved": true,
+    "submittedBy": {
+      "via": "form",
+      "verified": false,
+      "discord": "L0LL0"
+    },
+    "images": [
+      {
+        "path": "./submission-1.jpg",
+        "alt": "Project banner"
+      }
+    ],
+    "summary": [],
+    "mediaNote": "Imported 1 image. The first is the cover; check the page for any missing artwork."
   }
 ]
