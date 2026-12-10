@@ -1,20 +1,34 @@
 #!/usr/bin/env node
 // Slim interactive Discord bot for retroportingtoolkit.com.
-// Scheduled watchers (releases, site changes, contributor roles) run 24/7 on
-// Cloudflare Worker Cron Triggers (server/cron.ts). Deterministic mutations
-// (/submit, /update-game, /wiki-edit, /wiki-new, /link) commit via the hosted
-// Worker API — zero shared-checkout mutation!
+// - Scheduled watchers (releases, site changes, contributor roles) run 24/7 on
+//   Cloudflare Worker Cron Triggers (server/cron.ts).
+// - Deterministic mutations (/submit, /update-game, /wiki-edit, /wiki-new, /link)
+//   commit via the hosted Worker API — zero shared-checkout mutation!
+// - Conversational Q&A uses adaptive peer voice, auto-refreshed rolling voice
+//   examples + implicit owner corrections (bot/voice.mjs), BM25 catalog search,
+//   channel context, and fast single-turn live GitHub prefetch (bot/github.mjs).
 import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client, Events, GatewayIntentBits, MessageFlags } from "discord.js";
-import { answerQuestion, buildKnowledgeIndex, draftWikiProse } from "./qa.mjs";
+import {
+  answerQuestion,
+  buildKnowledgeIndex,
+  chunkDiscordMessage,
+  draftWikiProse,
+  findTeamMember,
+  loadTeamRoster,
+} from "./qa.mjs";
 import { TaskRunner } from "./task.mjs";
+import { VoiceMemory } from "./voice.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_URL = (process.env.SITE_URL || "https://retroportingtoolkit.com").replace(/\/$/, "");
 const BOT_TOKEN = process.env.DISCORD_BOT_TOKEN || "";
 const BRIDGE_SECRET = process.env.WIKI_BRIDGE_SECRET || BOT_TOKEN;
+const ASK_COOLDOWN_MS = Number(process.env.DISCORD_ASK_COOLDOWN_MS || 10_000);
+const MAX_CONCURRENT_ASKS = 2;
+const MAX_QUEUED_ASKS = 6;
 
 if (!BOT_TOKEN) {
   console.error("DISCORD_BOT_TOKEN is required.");
@@ -22,14 +36,19 @@ if (!BOT_TOKEN) {
 }
 
 let knowledge = buildKnowledgeIndex(REPO_ROOT);
+let teamRoster = loadTeamRoster(REPO_ROOT);
 setInterval(() => {
   try {
     knowledge = buildKnowledgeIndex(REPO_ROOT);
+    teamRoster = loadTeamRoster(REPO_ROOT);
   } catch {}
-}, 15 * 60_000).unref();
+}, 10 * 60_000).unref();
 
+const voiceMemory = new VoiceMemory();
 const runner = new TaskRunner(REPO_ROOT);
 const askCooldown = new Map();
+let activeAsks = 0;
+const askQueue = [];
 
 async function callBridge(discordId, discordName, action, payload = {}) {
   const body = JSON.stringify({ discordId, discordName, action, payload });
@@ -49,6 +68,113 @@ async function callBridge(discordId, discordName, action, payload = {}) {
   return data;
 }
 
+async function submitRepo({ url, title, description, discord, imageUrl }) {
+  const r = await fetch(`${SITE_URL}/api/submissions`, {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: SITE_URL },
+    body: JSON.stringify({
+      repo: url,
+      title,
+      description,
+      discord,
+      images: imageUrl ? [imageUrl] : undefined,
+    }),
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || `Submission failed (${r.status})`);
+  return data;
+}
+
+/** Normalize user mention, bot-role mention, and leading greeting ("hey @Bot ..."). */
+function extractAddressedQuestion(msg, botId) {
+  let text = String(msg.content || "");
+  const botRoleId = msg.guild?.members?.me?.roles?.botRole?.id || null;
+  const mentionedUser = msg.mentions?.users?.has(botId) ?? false;
+  const mentionedRole = botRoleId ? text.includes(`<@&${botRoleId}>`) : false;
+  if (botRoleId && mentionedRole) text = text.replaceAll(`<@&${botRoleId}>`, `<@${botId}>`);
+  text = text.replace(
+    new RegExp(`^\\s*(?:hey|hi|hello|yo|ok|okay|please|pls)[\\s,!]+(<@!?${botId}>)`, "i"),
+    "$1",
+  );
+  const cleaned = text.replace(new RegExp(`<@!?${botId}>`, "g"), "").trim();
+  return { mentioned: mentionedUser || mentionedRole, text: cleaned };
+}
+
+/** Match `@Bot submit <github/gitlab url> [optional description]` muscle memory. */
+function parseChatSubmit(text) {
+  const m = String(text || "").match(
+    /^submit\s+<?(https?:\/\/(?:github|gitlab)\.com\/[^\s>]+)>?(?:\s+([\s\S]+))?$/i,
+  );
+  if (!m) return null;
+  return { url: m[1].trim(), description: m[2]?.trim() || undefined };
+}
+
+async function fetchRecentChannelMessages(msg, botId, limit = 10) {
+  const out = [];
+  const seen = new Set();
+  // Include parent replied message first if replying to something older than the last 10.
+  const ref = msg.reference?.messageId
+    ? await msg.fetchReference().catch(() => null)
+    : null;
+  const before = await msg.channel.messages.fetch({ limit, before: msg.id }).catch(() => null);
+  const list = before
+    ? [...before.values()].sort((a, b) => a.createdTimestamp - b.createdTimestamp)
+    : [];
+  if (ref && !list.some((m) => m.id === ref.id)) list.unshift(ref);
+
+  for (const m of list) {
+    if (!m?.content?.trim() || seen.has(m.id)) continue;
+    seen.add(m.id);
+    out.push({
+      id: m.id,
+      username: m.author?.username || "user",
+      display: m.member?.displayName || m.author?.globalName || m.author?.username || "user",
+      isBot: m.author?.id === botId,
+      text: m.content,
+    });
+  }
+  return out;
+}
+
+function startTypingPulse(channel) {
+  void channel.sendTyping?.().catch(() => {});
+  const timer = setInterval(() => {
+    void channel.sendTyping?.().catch(() => {});
+  }, 7_000);
+  timer.unref?.();
+  return () => clearInterval(timer);
+}
+
+async function replyChunked(msg, text) {
+  const chunks = chunkDiscordMessage(text, 1900);
+  for (let i = 0; i < chunks.length; i++) {
+    const payload = {
+      content: chunks[i],
+      flags: MessageFlags.SuppressEmbeds,
+      allowedMentions: { repliedUser: i === 0, parse: [] },
+    };
+    if (i === 0) await msg.reply(payload).catch(() => {});
+    else await msg.channel.send(payload).catch(() => {});
+  }
+}
+
+function enqueueAsk(fn) {
+  if (activeAsks < MAX_CONCURRENT_ASKS) {
+    activeAsks++;
+    void Promise.resolve()
+      .then(fn)
+      .finally(() => {
+        activeAsks--;
+        const next = askQueue.shift();
+        if (next) enqueueAsk(next);
+      });
+    return true;
+  }
+  if (askQueue.length >= MAX_QUEUED_ASKS) return false;
+  askQueue.push(fn);
+  return true;
+}
+
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
@@ -58,7 +184,21 @@ const client = new Client({
 });
 
 client.once(Events.ClientReady, (c) => {
-  console.log(`[bot] ready as ${c.user.tag} (${knowledge.length} indexed pages)`);
+  console.log(
+    `[bot] ready as ${c.user.tag} (${knowledge.length} indexed pages, ${voiceMemory.stats().pairs} voice pairs, ${voiceMemory.stats().corrections} corrections)`,
+  );
+  // Silently populate/refresh rolling voice examples from public guild replies if stale.
+  void voiceMemory
+    .maybeBackfill(c)
+    .then((added) => {
+      if (added > 0) console.log(`[voice] auto-backfill added ${added} pairs`, voiceMemory.stats());
+    })
+    .catch((err) => console.warn("[voice] backfill skipped:", err?.message || err));
+
+  // Keep rolling window fresh once a week without manual scripts.
+  setInterval(() => {
+    void voiceMemory.maybeBackfill(c).catch(() => {});
+  }, 24 * 60 * 60_000).unref();
 });
 
 // --- Slash Commands ---
@@ -69,7 +209,11 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
   try {
     if (interaction.commandName === "status") {
-      await interaction.reply({ content: runner.status(), flags: MessageFlags.Ephemeral });
+      const vs = voiceMemory.stats();
+      await interaction.reply({
+        content: `${runner.status()}\nVoice memory: ${vs.pairs} pairs, ${vs.corrections} corrections`,
+        flags: MessageFlags.Ephemeral,
+      });
       return;
     }
 
@@ -94,24 +238,15 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
     if (interaction.commandName === "submit") {
       await interaction.deferReply();
-      const url = interaction.options.getString("url", true);
-      const title = interaction.options.getString("title") || undefined;
-      const description = interaction.options.getString("description") || undefined;
       const img = interaction.options.getAttachment("image");
-      const r = await fetch(`${SITE_URL}/api/submissions`, {
-        method: "POST",
-        headers: { "content-type": "application/json", origin: SITE_URL },
-        body: JSON.stringify({
-          repo: url,
-          title,
-          description,
-          discord: username,
-          images: img?.url ? [img.url] : undefined,
-        }),
+      const data = await submitRepo({
+        url: interaction.options.getString("url", true),
+        title: interaction.options.getString("title") || undefined,
+        description: interaction.options.getString("description") || undefined,
+        discord: username,
+        imageUrl: img?.url,
       });
-      const data = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(data.error || `Submission failed (${r.status})`);
-      await interaction.editReply(`Added **${data.title}** — ${SITE_URL}${data.url}\n${data.message || ""}`);
+      await interaction.editReply(`Added **${data.title}** <${SITE_URL}${data.url}>\n${data.message || ""}`.trim());
       return;
     }
 
@@ -123,7 +258,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         description: interaction.options.getString("description") || undefined,
         news: interaction.options.getString("news") || undefined,
       });
-      await interaction.editReply(`Updated ${SITE_URL}${res.url} (\`${String(res.sha).slice(0, 7)}\`).`);
+      await interaction.editReply(`Updated <${SITE_URL}${res.url}> (\`${String(res.sha).slice(0, 7)}\`).`);
       return;
     }
 
@@ -142,7 +277,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         body: nextBody,
         summary: `Discord wiki edit by ${username}`,
       });
-      await interaction.editReply(`Updated ${SITE_URL}${saved.url} (\`${String(saved.sha).slice(0, 7)}\`).`);
+      await interaction.editReply(`Updated <${SITE_URL}${saved.url}> (\`${String(saved.sha).slice(0, 7)}\`).`);
       return;
     }
 
@@ -157,7 +292,7 @@ client.on(Events.InteractionCreate, async (interaction) => {
         title,
         body,
       });
-      await interaction.editReply(`Created ${SITE_URL}${created.url} (\`${String(created.sha).slice(0, 7)}\`).`);
+      await interaction.editReply(`Created <${SITE_URL}${created.url}> (\`${String(created.sha).slice(0, 7)}\`).`);
       return;
     }
 
@@ -186,25 +321,86 @@ client.on(Events.InteractionCreate, async (interaction) => {
   }
 });
 
-// --- Read-only Q&A on @Bot mentions or replies ---
+// --- Passive Voice Learning + Conversational Q&A ---
 client.on(Events.MessageCreate, async (msg) => {
-  if (msg.author.bot || !client.user) return;
-  const mentioned = msg.mentions.users.has(client.user.id);
-  const replied =
-    msg.reference?.messageId &&
-    (await msg.fetchReference().catch(() => null))?.author?.id === client.user.id;
-  if (!mentioned && !replied) return;
+  if (!client.user || msg.author.bot) return;
+  const botId = client.user.id;
 
-  const question = msg.content.replace(new RegExp(`<@!?${client.user.id}>`, "g"), "").trim();
-  if (!question) return;
+  const refMsg = msg.reference?.messageId
+    ? await msg.fetchReference().catch(() => null)
+    : null;
 
-  const now = Date.now();
-  if (now - (askCooldown.get(msg.author.id) ?? 0) < 12_000) return;
-  askCooldown.set(msg.author.id, now);
+  // 1. Passively observe public guild chat to auto-refresh voice pairs & implicit corrections.
+  await voiceMemory.observeMessage(msg, botId, refMsg).catch(() => {});
 
-  await msg.channel.sendTyping().catch(() => {});
-  const reply = await answerQuestion(knowledge, question);
-  await msg.reply({ content: reply, flags: MessageFlags.SuppressEmbeds }).catch(() => {});
+  // 2. Check if the bot was directly addressed (mention, bot-role mention, or reply to bot).
+  const { mentioned, text: question } = extractAddressedQuestion(msg, botId);
+  const repliedToBot = refMsg?.author?.id === botId;
+  if (!mentioned && !repliedToBot) return;
+
+  // 3. Support legacy `@Bot submit <repo>` habit alongside `/submit`.
+  const chatSubmit = parseChatSubmit(question);
+  if (chatSubmit) {
+    const stopTyping = startTypingPulse(msg.channel);
+    try {
+      const firstImg = [...msg.attachments.values()].find((a) =>
+        String(a.contentType || "").startsWith("image/"),
+      );
+      const data = await submitRepo({
+        url: chatSubmit.url,
+        description: chatSubmit.description,
+        discord: msg.author.username,
+        imageUrl: firstImg?.url,
+      });
+      await replyChunked(msg, `added **${data.title}** <${SITE_URL}${data.url}>`);
+    } catch (err) {
+      await replyChunked(msg, `couldn't submit that: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      stopTyping();
+    }
+    return;
+  }
+
+  // 4. Cooldown (bypassed for the owner so conversational steering isn't throttled).
+  const isOwner = msg.author.id === voiceMemory.ownerUserId;
+  if (!isOwner) {
+    const now = Date.now();
+    if (now - (askCooldown.get(msg.author.id) ?? 0) < ASK_COOLDOWN_MS) return;
+    askCooldown.set(msg.author.id, now);
+  }
+
+  const queued = enqueueAsk(async () => {
+    const stopTyping = startTypingPulse(msg.channel);
+    try {
+      const recentMessages = await fetchRecentChannelMessages(msg, botId, 10);
+      const teamMember = findTeamMember(teamRoster, msg.author.username);
+      const reply = await answerQuestion(knowledge, question, {
+        recentMessages,
+        asker: {
+          username: msg.author.username,
+          display: msg.member?.displayName || msg.author.globalName || msg.author.username,
+          teamRole: teamMember?.role || "",
+          isOwner,
+        },
+        voiceMemory,
+      });
+      await replyChunked(msg, reply);
+    } finally {
+      stopTyping();
+    }
+  });
+
+  if (!queued) {
+    await replyChunked(msg, "bit backed up right now, ask again in a sec");
+  }
 });
+
+// Flush rolling voice memory cleanly on launchd stop/restart.
+for (const sig of ["SIGINT", "SIGTERM"]) {
+  process.on(sig, async () => {
+    await voiceMemory.saveNow().catch(() => {});
+    process.exit(0);
+  });
+}
 
 await client.login(BOT_TOKEN);

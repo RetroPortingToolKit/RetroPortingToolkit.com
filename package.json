@@ -12,6 +12,7 @@
     "check:content": "node scripts/audit-content.mjs",
     "discord-agent": "node bot/index.mjs",
     "discord-agent:register": "node bot/commands.mjs",
+    "discord-agent:voice": "node bot/voice.mjs --backfill",
     "newsletter:send": "node --experimental-strip-types scripts/newsletter-send.ts",
     "newsletter:migrate": "node --experimental-strip-types scripts/migrate-newsletter-d1.ts",
     "video:studio": "remotion studio video/src/index.ts --public-dir video/public",
