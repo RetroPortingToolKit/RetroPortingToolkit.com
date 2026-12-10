@@ -36,7 +36,7 @@ Yes. It is a mature alpha with a public build.
 
 The game itself comes from a file you provide. Supported inputs include a Tomba! (USA) disc image and the CHD from the Steam release. Everything boots from a bundled open-source BIOS, so no extra files are needed, though the launcher accepts your own retail BIOS dump if you prefer it.
 
-![Tomba! in the psxrecomp launcher](./tomba-launcher.png)
+![Tomba! in the psxrecomp launcher](./tomba-launcher.webp)
 
 ## What the recomp adds
 

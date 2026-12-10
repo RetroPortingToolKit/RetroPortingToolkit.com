@@ -12,7 +12,7 @@ updated: "2026-10-15"
 submissionId: "90ea2c36edc71635"
 draft: false
 creator: {"github":"TheGh0stShip"}
-cover: "./submission-1.png"
+cover: "./submission-1.webp"
 release: "v0.2.5"
 download: "https://github.com/TheGh0stShip/BattleTanx-Global-Assault-PC-Port/releases/tag/v0.2.5"
 ---

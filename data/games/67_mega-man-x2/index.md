@@ -14,7 +14,7 @@ group: "Super Nintendo"
 links:
   - { label: "Project on GitHub", href: "https://github.com/mstan/MegaManX2Recomp" }
 verified: "2026-08-31"
-cover: "./mmx2-wide.png"
+cover: "./mmx2-wide.webp"
 release: "v0.2.4"
 download: "https://github.com/mstan/MegaManX2Recomp/releases/tag/v0.2.4"
 updated: "2026-12-08"
@@ -26,7 +26,7 @@ It matters because Mega Man X2 uses Capcom's Cx4 chip. That chip handles special
 
 SNESRecomp supports that path without asking the player for a separate firmware file.
 
-![Mega Man X2 running with experimental widescreen work](./mmx2-wide.png)
+![Mega Man X2 running with experimental widescreen work](./mmx2-wide.webp)
 
 ## Playable status
 

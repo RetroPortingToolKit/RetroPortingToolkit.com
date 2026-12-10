@@ -33,11 +33,11 @@ A ROM hack can still contain valuable engineering work. Study its documentation 
 
 The [Mega Man X6](/games/mega-man-x6) port shows what this separation can offer. Its launcher expects the supported USA v1.1 game revision, while the mod layer presents more than 200 individual options from the X6 Tweaks adaptation. An English retranslation is available there too. Players can choose the changes they want instead of taking one permanent patch.
 
-![Mega Man X6 presents individual changes in its tweaks launcher](./mega-man-x6-tweaks-launcher.png)
+![Mega Man X6 presents individual changes in its tweaks launcher](./mega-man-x6-tweaks-launcher.webp)
 
 [Super Mario Bros.](/games/super-mario-bros) follows the same broad idea. The stock game remains available beside optional character replacements, widescreen, and a 3D view. These experiments extend the port without redefining its original game file.
 
-![Samus appears in an optional Super Mario Bros. character replacement](./super-mario-bros-samus.png)
+![Samus appears in an optional Super Mario Bros. character replacement](./super-mario-bros-samus.webp)
 
 ## Keep common changes optional
 

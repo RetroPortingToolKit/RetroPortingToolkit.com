@@ -14,7 +14,7 @@ group: "PlayStation"
 verified: "2026-08-18"
 updated: "2026-10-29"
 added: "2026-07-22"
-cover: "./boxart.png"
+cover: "./boxart.webp"
 release: "v0.11.3"
 download: "https://github.com/OpokXeno/xenogears-recomp/releases/tag/v0.11.3"
 ---

@@ -8,7 +8,7 @@ desc: "PSXRecomp moves from a narrow Tomba proof of concept to a BIOS-first foun
 date: "2026-05-21"
 venue: "1379.tech"
 layout: "article"
-cover: "./f50d04fb-2bc2-4854-8649-4f593853ea8f.png"
+cover: "./f50d04fb-2bc2-4854-8649-4f593853ea8f.webp"
 links:
   - { label: "Read the original on 1379.tech", href: "https://1379.tech/psxrecomp-overhauled-now-bios-tomba/" }
 ---

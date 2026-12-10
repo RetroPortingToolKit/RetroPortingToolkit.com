@@ -13,7 +13,7 @@ group: "PlayStation"
 verified: "2026-08-20"
 updated: "2026-08-18"
 added: "2026-08-08"
-cover: "./boxart.png"
+cover: "./boxart.webp"
 ---
 
 Crash Bash is a work-in-progress community [PSXRecomp](/hardware/playstation) build by TechnicallyComputers.
@@ -26,7 +26,7 @@ Partial. The in-game pause menu loads no menu items, so you cannot exit or chang
 
 Builds were published for Windows, macOS, and Linux when the project was public. It builds from a disc dump you provide. OpenBIOS boots it unless you supply a retail BIOS.
 
-![A frame from the recompiled build, captured by the project's own pause-menu probe](./pause-probe-frame.png)
+![A frame from the recompiled build, captured by the project's own pause-menu probe](./pause-probe-frame.webp)
 
 ## Sources
 

@@ -13,7 +13,7 @@ repo: "https://github.com/mstan/MegaManX6Recomp"
 group: "PlayStation"
 links:
   - { label: "Watch: Mega Man X6 Recomp is out now", href: "/blog/video-mega-man-x6-out-now" }
-cover: "./mmx6-widescreen-gameplay.png"
+cover: "./mmx6-widescreen-gameplay.webp"
 videoUrl: "https://www.youtube.com/watch?v=IXMHXC2BLSc"
 verified: "2026-08-18"
 updated: "2026-10-03"
@@ -40,7 +40,7 @@ The game is built from a dump you provide. This one expects the USA v1.1 revisio
 
 The Tweaks adaptation is the main feature. It has more than 200 individual options, including timing changes, stage changes, and character adjustments. You tune the game piece by piece.
 
-![The tweaks launcher](./mmx6-tweaks-launcher.png)
+![The tweaks launcher](./mmx6-tweaks-launcher.webp)
 
 An English retranslation by DuoDynamo is included with his direct redistribution approval. The repository also tracks attribution and permission for the included mod work.
 
@@ -48,7 +48,7 @@ An English retranslation by DuoDynamo is included with his direct redistribution
 
 The framework's own additions sit alongside the mod layer. Experimental 16:9 widescreen draws more of the scene on both sides instead of stretching the 4:3 picture. FMV skips are included too.
 
-![Native 16:9 presentation](./mmx6-16x9.png)
+![Native 16:9 presentation](./mmx6-16x9.webp)
 
 
 ## Sources

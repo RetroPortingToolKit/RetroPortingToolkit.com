@@ -14,7 +14,7 @@ group: "PlayStation"
 verified: "2026-08-20"
 updated: "2026-10-01"
 added: "2026-08-10"
-cover: "./boxart.png"
+cover: "./boxart.webp"
 release: "v0.1.23"
 download: "https://github.com/TechnicallyComputers/Rampage---Through-Time-Recomp/releases/tag/v0.1.23"
 ---

@@ -14,7 +14,7 @@ group: "PlayStation"
 verified: "2026-08-20"
 updated: "2026-09-23"
 added: "2026-08-06"
-cover: "./sf2-banner.jpg"
+cover: "./sf2-banner.webp"
 release: "v0.2.0"
 download: "https://github.com/alexbeavs-ps1-ports/syphon-filter-2-recomp/releases/tag/v0.2.0"
 ---

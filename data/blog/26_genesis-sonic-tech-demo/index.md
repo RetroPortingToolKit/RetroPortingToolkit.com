@@ -8,7 +8,7 @@ desc: "The first SegaGenesisRecomp experiment gets Sonic into Green Hill Zone an
 date: "2026-03-24"
 venue: "1379.tech"
 layout: "article"
-cover: "./cover.png"
+cover: "./cover.webp"
 links:
   - { label: "Read the original on 1379.tech", href: "https://1379.tech/segagenesisrecomp-sonic-the-hedgehog-tech-demo/" }
 ---

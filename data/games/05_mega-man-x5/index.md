@@ -14,7 +14,7 @@ group: "PlayStation"
 verified: "2026-08-18"
 updated: "2026-11-23"
 added: "2026-07-05"
-cover: "./mega-man-x5.png"
+cover: "./mega-man-x5.webp"
 release: "v1.0.4"
 download: "https://github.com/mstan/MegaManX5Recomp/releases/tag/v1.0.4"
 ---

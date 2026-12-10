@@ -14,7 +14,7 @@ group: "PlayStation"
 verified: "2026-08-20"
 updated: "2026-10-01"
 added: "2026-07-21"
-cover: "./boxart.png"
+cover: "./boxart.webp"
 release: "v0.3.17"
 download: "https://github.com/TechnicallyComputers/MastersOfTerasKasiRecomp/releases/tag/v0.3.17"
 ---

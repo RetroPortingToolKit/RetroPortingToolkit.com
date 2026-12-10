@@ -8,7 +8,7 @@ desc: "The earliest PSXRecomp story: three weeks of AI-assisted experimentation 
 date: "2026-03-11"
 venue: "1379.tech"
 layout: "article"
-cover: "./cover.png"
+cover: "./cover.webp"
 links:
   - { label: "Read the original on 1379.tech", href: "https://1379.tech/i-built-a-ps1-static-recompiler-with-no-prior-experience-and-claude-code/" }
   - { label: "Watch the first Tomba! boot", href: "https://www.youtube.com/watch?v=CID9oVhgCyY" }

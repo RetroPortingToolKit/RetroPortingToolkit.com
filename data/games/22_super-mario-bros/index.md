@@ -16,7 +16,7 @@ links:
 verified: "2026-08-18"
 updated: "2026-12-02"
 added: "2026-03-15"
-cover: "./char-sonic.png"
+cover: "./char-sonic.webp"
 release: "v1.12.15"
 download: "https://github.com/mstan/SuperMarioBrosNESRecomp/releases/tag/v1.12.15"
 ---
@@ -39,23 +39,23 @@ Character replacements are the headline: five experimental swaps, enabled one at
 
 Pikachu comes with his Smash 64 moveset.
 
-![Pikachu takes the lead role at the start of World 1-1](./char-pikachu.png)
+![Pikachu takes the lead role at the start of World 1-1](./char-pikachu.webp)
 
 So does Captain Falcon.
 
-![Captain Falcon steps in, down in the World 1-2 underground](./char-captain-falcon.png)
+![Captain Falcon steps in, down in the World 1-2 underground](./char-captain-falcon.webp)
 
 Samus keeps her beams, missiles, and Morph Ball bombs.
 
-![Samus runs the course from the first hill of World 1-1](./char-samus.png)
+![Samus runs the course from the first hill of World 1-1](./char-samus.webp)
 
 Link jumps and stabs the way he does in Zelda II.
 
-![Link visits the Mushroom Kingdom, sword out](./char-link.png)
+![Link visits the Mushroom Kingdom, sword out](./char-link.webp)
 
 Sonic gets a spindash that carries momentum through brick rows.
 
-![Sonic joins the roster, underground in World 1-2](./char-sonic.png)
+![Sonic joins the roster, underground in World 1-2](./char-sonic.webp)
 
 Two display modes push further. An experimental widescreen mode fills a 16:9 frame with real level content beyond the original narrow viewport, no stretching involved. An experimental first-person Voxel 3D mode turns the flat level upright and puts the camera at Mario's eye level, with tank controls and a live numpad camera rig; Numpad 0 toggles it. The two modes are mutually exclusive.
 

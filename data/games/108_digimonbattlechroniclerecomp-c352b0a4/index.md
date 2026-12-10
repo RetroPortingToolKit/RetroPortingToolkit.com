@@ -12,7 +12,7 @@ updated: "2026-11-20"
 submissionId: "c352b0a418bcb911"
 draft: false
 creator: {"github":"aoxzh"}
-cover: "./submission-1.jpg"
+cover: "./submission-1.webp"
 release: "v1.1.1"
 download: "https://github.com/aoxzh/DigimonBattleChronicleRecomp/releases/tag/v1.1.1"
 ---

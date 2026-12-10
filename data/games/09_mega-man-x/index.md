@@ -14,7 +14,7 @@ group: "Super Nintendo"
 links:
   - { label: "Megaman X: Recompiled Release (1379.tech)", href: "https://1379.tech/megaman-x-recompiled-v1-0-0-release/" }
   - { label: "Watch: Mega Man X Recomp is out now", href: "/blog/video-mega-man-x-out-now" }
-cover: "./mmx-wide.png"
+cover: "./mmx-wide.webp"
 videoUrl: "https://www.youtube.com/watch?v=XRwKZ0_8u-c"
 verified: "2026-08-18"
 updated: "2026-12-09"
@@ -41,7 +41,7 @@ It is built from a dump you provide: on first launch the game asks for your Mega
 
 The headline is experimental true widescreen. The renderer draws real additional gameplay at the sides instead of stretching the picture.
 
-![Widescreen in play: more rooftop and more sky, at the game's own pixel scale.](./widescreen-highway.png)
+![Widescreen in play: more rooftop and more sky, at the game's own pixel scale.](./widescreen-highway.webp)
 
 It shows about one third more horizontal area than the original 4:3 presentation.
 

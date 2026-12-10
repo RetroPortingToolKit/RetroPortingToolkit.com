@@ -14,7 +14,7 @@ group: "PlayStation"
 verified: "2026-08-20"
 updated: "2026-11-07"
 added: "2026-07-29"
-cover: "./toystory2-gameplay.jpg"
+cover: "./toystory2-gameplay.webp"
 release: "v0.6.1"
 download: "https://github.com/PeriBluGaming/ToyStory2Recomp/releases/tag/v0.6.1"
 ---

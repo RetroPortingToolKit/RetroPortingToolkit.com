@@ -13,7 +13,7 @@ updated: "2026-12-01"
 submissionId: "80275d20bf1edd54"
 draft: false
 creator: {"github":"SirL0LL0","discord":"L0LL0"}
-cover: "./submission-1.png"
+cover: "./submission-1.webp"
 release: "v1.1.0"
 download: "https://github.com/SirL0LL0/TotalChaosAGA711Recomp/releases/tag/v1.1.0"
 ---

@@ -29,7 +29,7 @@ Treat it as a tech demo. It can play a CPU match on a normal monitor, but it is 
 
 Limited playable demo. A full match against the CPU can complete, with audio, video, input, and play speed wired.
 
-![A full match against the CPU, red on black, on a flat screen](/data/blog/23_virtualboy-mario-tennis/mpc-hc64_8tFh9FA05Z.png)
+![A full match against the CPU, red on black, on a flat screen](/data/blog/23_virtualboy-mario-tennis/mpc-hc64_8tFh9FA05Z.webp)
 
 Windows builds are on the Releases page, alongside experimental Linux and macOS builds. The game is built from your own cart dump.
 

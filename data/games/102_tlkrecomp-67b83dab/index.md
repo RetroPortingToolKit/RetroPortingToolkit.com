@@ -22,7 +22,7 @@ TLKRecomp is a static recompilation of The Lion King \(SNES\), built with [SNESR
 
 ![Recompilation status: routines compiled 100%, game code run compiled 94.5%, functions found 93.9%, tapes matching the interpreter 100%, speedruns in s](./submission-2.png)
 
-![The settings menu over the game, Display section](./submission-3.png)
+![The settings menu over the game, Display section](./submission-3.webp)
 
 ![Practice mode: level timer, TAS split and input display over Can](./submission-4.png)
 

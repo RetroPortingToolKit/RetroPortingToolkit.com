@@ -13,20 +13,20 @@ updated: "2026-09-17"
 submissionId: "1bdbebefc9dd9af5"
 draft: false
 creator: {"github":"Cellenseres"}
-cover: "./images.png"
+cover: "./images.webp"
 release: "v0.9.2"
 download: "https://github.com/Cellenseres/Lufia2SNESRecomp/releases/tag/v0.9.2"
 ---
 
-![](./submission-1.png)
+![](./submission-1.webp)
 
 A [SNESRecomp](/hardware/super-nintendo) port of the SNES RPG, playable from start to finish, with widescreen, rewind, and Windows and Linux builds that run on the Steam Deck.
 
-![The Mode 7 intro flyover rendered at 16:9](./submission-2.png)
+![The Mode 7 intro flyover rendered at 16:9](./submission-2.webp)
 
-![The Mode 7 overworld in Lufia II Recompiled](./submission-3.png)
+![The Mode 7 overworld in Lufia II Recompiled](./submission-3.webp)
 
-![A town in Lufia II Recompiled](./submission-4.png)
+![A town in Lufia II Recompiled](./submission-4.webp)
 
 ## Project
 

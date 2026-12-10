@@ -8,7 +8,7 @@ desc: "NESRecomp reaches ten commercial games and begins to look like a framewor
 date: "2026-05-21"
 venue: "1379.tech"
 layout: "article"
-cover: "./d769b12d-1234-49a2-b285-cb1674ab31fd.png"
+cover: "./d769b12d-1234-49a2-b285-cb1674ab31fd.webp"
 links:
   - { label: "Read the original on 1379.tech", href: "https://1379.tech/nesrecomp-achieves-10-commercial-titles/" }
 ---

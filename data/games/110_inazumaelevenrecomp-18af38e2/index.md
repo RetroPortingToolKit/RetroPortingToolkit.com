@@ -13,18 +13,18 @@ updated: "2026-12-07"
 submissionId: "18af38e279eaf228"
 draft: false
 creator: {"github":"2002-source","discord":"dosmildos."}
-cover: "./submission-1.png"
+cover: "./submission-1.webp"
 release: "v2.0.1"
 download: "https://github.com/2002-source/InazumaElevenRecomp/releases/tag/v2.0.1"
 ---
 
 Native PC port of Inazuma Eleven \(Nintendo DS, Europe\) built with [NDSRecomp](/hardware/nintendo-ds) static recompilation. Full game at 60 FPS with a launcher and in-game menu in English and Spanish, window/fullscreen and scaling options, remappable keys and gamepad support, Spanish text and voices from your own Spanish ROM, mods \(free training, IE2-style special move levels, Japanese voices\) and experimental local wireless play between two PCs. Alpha. Bring your own ROM; no game data is included.
 
-![Special move](./submission-2.png)
+![Special move](./submission-2.webp)
 
-![Match](./submission-3.png)
+![Match](./submission-3.webp)
 
-![Overworld](./submission-4.png)
+![Overworld](./submission-4.webp)
 
 ## Project
 

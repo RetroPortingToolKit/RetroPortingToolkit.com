@@ -13,7 +13,7 @@ updated: "2026-09-23"
 submissionId: "db227f9cc77f609d"
 draft: false
 creator: {"github":"blackerking"}
-cover: "./submission-1.png"
+cover: "./submission-1.webp"
 release: "v1.1.1"
 download: "https://github.com/blackerking/UrbanRecomp/releases/tag/v1.1.1"
 ---

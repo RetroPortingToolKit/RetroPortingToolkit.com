@@ -13,16 +13,16 @@ updated: "2026-10-08"
 submissionId: "56608d3b7c1a711a"
 draft: false
 creator: {"github":"kirby1237","discord":"kirbygurll1237"}
-cover: "./submission-1.png"
+cover: "./submission-1.webp"
 release: "v0.1.1"
 download: "https://github.com/kirby1237/PaRappaTheRapperRecomp/releases/tag/v0.1.1"
 ---
 
 a static recompilation of PaRappa the Rapper made with [PSXRecomp](/hardware/playstation)
 
-![Retro hub with a background build, next to a title’s recomp-ui launcher](./submission-2.jpg)
+![Retro hub with a background build, next to a title’s recomp-ui launcher](./submission-2.webp)
 
-![Background cmake build with titles queued](./submission-3.jpg)
+![Background cmake build with titles queued](./submission-3.webp)
 
 ## Project
 

@@ -8,7 +8,7 @@ desc: "Super Mario World becomes the first SNESRecomp title and establishes the 
 date: "2026-05-21"
 venue: "1379.tech"
 layout: "article"
-cover: "./cover.png"
+cover: "./cover.webp"
 links:
   - { label: "Read the original on 1379.tech", href: "https://1379.tech/snesrecomps-first-title-super-mario-world/" }
 ---

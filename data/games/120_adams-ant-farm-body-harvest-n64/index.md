@@ -15,18 +15,18 @@ updated: "2026-12-11"
 submissionId: "5c3b06978c42b1a4"
 draft: false
 creator: {"github":"LunarLaurus","discord":"lunarlaurus"}
-cover: "./submission-1.jpg"
+cover: "./submission-1.webp"
 release: "v0.11.148"
 download: "https://github.com/LunarLaurus/adams-ant-farm-recomp/releases/tag/v0.11.148"
 ---
 
 Adam's Ant Farm \(Body Harvest\): a native PC port of Body Harvest \(N64\), built on the decompilation.
 
-![America, as the console drew it](./submission-2.jpg)
+![America, as the console drew it](./submission-2.webp)
 
-![America in 16:9](./submission-3.jpg)
+![America in 16:9](./submission-3.webp)
 
-![America in ultrawide](./submission-4.jpg)
+![America in ultrawide](./submission-4.webp)
 
 ## Project
 

@@ -14,7 +14,7 @@ group: "Super Nintendo"
 links:
   - { label: "Project on GitHub", href: "https://github.com/mstan/MegamanX3SNESRecomp" }
 verified: "2026-08-31"
-cover: "./mmx3-wide.png"
+cover: "./mmx3-wide.webp"
 release: "v0.1.1"
 download: "https://github.com/mstan/MegamanX3SNESRecomp/releases/tag/v0.1.1"
 updated: "2026-11-01"
@@ -24,7 +24,7 @@ Mega Man X3 is a [SNESRecomp](/hardware/super-nintendo) project for the third SN
 
 Like Mega Man X2, it uses Capcom's Cx4 chip. SNESRecomp supports that path without asking the player for a separate firmware file.
 
-![Mega Man X3 running with experimental widescreen work](./mmx3-wide.png)
+![Mega Man X3 running with experimental widescreen work](./mmx3-wide.webp)
 
 ## Playable status
 

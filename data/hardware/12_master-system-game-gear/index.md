@@ -30,7 +30,7 @@ You provide your own cartridge dump.
 
 [Sonic Blast](/games/sonic-blast) on Game Gear reaches its title screen.
 
-![Sonic Blast running through the early Game Gear recompilation work](./sonicblast-gameplay.png)
+![Sonic Blast running through the early Game Gear recompilation work](./sonicblast-gameplay.webp)
 
 That is the current scope. These are narrow demos, not end-to-end releases, and they do not include major enhancements yet.
 

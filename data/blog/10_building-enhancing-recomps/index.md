@@ -8,7 +8,7 @@ desc: "An ecosystem update spanning shared mod loading, adaptive widescreen, new
 date: "2026-08-03"
 venue: "1379.tech"
 layout: "article"
-cover: "./cover.jpg"
+cover: "./cover.webp"
 links:
   - { label: "Read the original on 1379.tech", href: "https://1379.tech/building-enhancing-recomps-ecosystem-updates/" }
 ---

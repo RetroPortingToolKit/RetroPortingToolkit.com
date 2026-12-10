@@ -8,7 +8,7 @@ desc: "Mario's Tennis becomes the first Virtual Boy recompilation target and tes
 date: "2026-05-21"
 venue: "1379.tech"
 layout: "article"
-cover: "./cover.png"
+cover: "./cover.webp"
 links:
   - { label: "Read the original on 1379.tech", href: "https://1379.tech/virtualboy-recomp-gets-its-first-title-mario-tennis/" }
 ---

@@ -8,7 +8,7 @@ desc: "NESRecomp grows from its Faxanadu proof of concept into a framework teste
 date: "2026-03-28"
 venue: "1379.tech"
 layout: "article"
-cover: "./cover.png"
+cover: "./cover.webp"
 links:
   - { label: "Read the original on 1379.tech", href: "https://1379.tech/nesrecomp-from-faxanadu-to-4-supported-commercial-titles/" }
 ---

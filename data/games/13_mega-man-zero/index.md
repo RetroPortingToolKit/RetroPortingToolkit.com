@@ -14,7 +14,7 @@ group: "Game Boy Advance"
 verified: "2026-08-18"
 updated: "2026-12-05"
 added: "2026-07-14"
-cover: "./mmz-gameplay.png"
+cover: "./mmz-gameplay.webp"
 release: "v0.0.14"
 download: "https://github.com/mstan/MegaManZeroRecomp/releases/tag/v0.0.14"
 ---
@@ -29,7 +29,7 @@ Yes, as an in-development preview. Windows builds are on the GitHub releases pag
 
 It boots into gameplay with working controls, audio, and persistent saves. The opening mission has the most coverage; the rest of the game still needs broader verification.
 
-![The opening stage, the stretch the tested routes cover end to end.](./mmz-opening.png)
+![The opening stage, the stretch the tested routes cover end to end.](./mmz-opening.webp)
 
 ## What the recomp adds
 

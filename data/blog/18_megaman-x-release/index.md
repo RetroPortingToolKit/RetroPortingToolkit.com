@@ -8,7 +8,7 @@ desc: "Mega Man X reaches a complete playable release and proves SNESRecomp can 
 date: "2026-05-29"
 venue: "1379.tech"
 layout: "article"
-cover: "./maxresdefault.jpg"
+cover: "./maxresdefault.webp"
 links:
   - { label: "Read the original on 1379.tech", href: "https://1379.tech/megaman-x-recompiled-v1-0-0-release/" }
 ---

@@ -16,7 +16,7 @@ updated: "2026-12-10"
 submissionId: "da6839e94543f808"
 draft: false
 creator: {"github":"saftle","discord":"saftle"}
-cover: "./Screenshot_2026-12-04_18-09-48.png"
+cover: "./Screenshot_2026-12-04_18-09-48.webp"
 release: "v1.0.1"
 download: "https://github.com/saftle/Super-Dodge-Ball-Recomp/releases/tag/v1.0.1"
 ---

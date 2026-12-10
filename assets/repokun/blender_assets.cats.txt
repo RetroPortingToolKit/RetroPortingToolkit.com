@@ -1,3 +1,0 @@
-# Blender Asset Browser catalog. Add this folder as an Asset Library.
-VERSION 1
-b5e628d8-d2f5-43d1-b9cf-08dd5dbd2a92:Characters:Characters

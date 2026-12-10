@@ -14,7 +14,7 @@ group: "PlayStation"
 verified: "2026-08-20"
 updated: "2026-10-01"
 added: "2026-08-07"
-cover: "./boxart.png"
+cover: "./boxart.webp"
 release: "v0.3.19"
 download: "https://github.com/TechnicallyComputers/Marvel-vs.-Capcom-Clash-of-Super-Heroes-Recomp/releases/tag/v0.3.19"
 ---

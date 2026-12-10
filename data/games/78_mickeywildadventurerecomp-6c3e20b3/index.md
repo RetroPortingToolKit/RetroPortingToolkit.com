@@ -18,7 +18,7 @@ cover: "./submission-1.webp"
 
 🐭 MICKEY'S WILD ADVENTURE — RECOMPILED It all started with a mouse... Mickey's Wild Adventure Recompiled is a native PC recompilation of the original PlayStation release of Mickey's Wild Adventure, powered by [PSXRecomp](/hardware/playstation). This is NOT an emulator and NOT a remake. The original PS1 game code is statically recompiled into native code, with additional modern features built around the original game. ✨ FEATURES • Native Windows & Linux builds • Custom frontend and main menu • Story profiles & Cont
 
-![Mickey's Wild Adventure Recompiled gameplay](./submission-2.png)
+![Mickey's Wild Adventure Recompiled gameplay](./submission-2.webp)
 
 ## Project
 

@@ -14,7 +14,7 @@ group: "PlayStation"
 verified: "2026-08-18"
 updated: "2026-11-22"
 added: "2026-06-07"
-cover: "./ape-escape.png"
+cover: "./ape-escape.webp"
 release: "v0.5.11"
 download: "https://github.com/mstan/ApeEscapeRecomp/releases/tag/v0.5.11"
 ---
@@ -33,7 +33,7 @@ It has been played end to end. Treat it as an alpha, but not just a boot demo.
 
 Widescreen is the headline, in 16:9, 21:9, and Adaptive modes. Adaptive follows the live window shape from 4:3 through 21:9, opening up the 3D field of view rather than stretching the picture.
 
-![Running at 21:9](./ape-escape-21x9.png)
+![Running at 21:9](./ape-escape-21x9.webp)
 
 The rest of the additions:
 

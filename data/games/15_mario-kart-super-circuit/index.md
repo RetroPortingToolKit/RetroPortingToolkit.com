@@ -14,7 +14,7 @@ group: "Game Boy Advance"
 verified: "2026-08-18"
 updated: "2026-12-05"
 added: "2026-07-30"
-cover: "./super-circuit-widescreen.jpg"
+cover: "./super-circuit-widescreen.webp"
 release: "v0.1.19"
 download: "https://github.com/mstan/MarioKartSuperCircuitRecomp/releases/tag/v0.1.19"
 ---

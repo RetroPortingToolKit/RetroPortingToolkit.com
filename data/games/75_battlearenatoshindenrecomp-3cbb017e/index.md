@@ -13,14 +13,14 @@ updated: "2026-11-23"
 submissionId: "3cbb017e983d38ac"
 draft: false
 creator: {"github":"mstan","discord":"gameamster"}
-cover: "./submission-1.png"
+cover: "./submission-1.webp"
 release: "v0.1.5"
 download: "https://github.com/mstan/BattleArenaToshindenRecomp/releases/tag/v0.1.5"
 ---
 
 Battle Arena Toshinden is a Playstation 1 3D fighter that's been recompiled and enhanced with widescreen support, netplay, and selectors for two previously hidden characters: Gaia and Sho
 
-![Gaia versus Sho in 21:9 adaptive ultrawide, with gauges extended to the edges](./submission-2.png)
+![Gaia versus Sho in 21:9 adaptive ultrawide, with gauges extended to the edges](./submission-2.webp)
 
 ## Project
 

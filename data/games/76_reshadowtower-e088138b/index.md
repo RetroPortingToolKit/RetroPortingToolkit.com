@@ -12,7 +12,7 @@ updated: "2026-11-29"
 submissionId: "e088138b7a320e6a"
 draft: false
 creator: {"github":"JFryy"}
-cover: "./submission-1.png"
+cover: "./submission-1.webp"
 release: "v0.4.0"
 download: "https://github.com/JFryy/reshadowtower/releases/tag/v0.4.0"
 ---

@@ -14,7 +14,7 @@ group: "Game Gear"
 verified: "2026-08-20"
 updated: "2026-12-07"
 added: "2026-06-23"
-cover: "./title-screen.png"
+cover: "./title-screen.webp"
 release: "v0.0.5"
 download: "https://github.com/mstan/SonicBlastGGRecomp/releases/tag/v0.0.5"
 ---
@@ -29,7 +29,7 @@ Tech demo. An early Windows build is on the releases page. There is no launcher:
 
 The checked path is narrow. It boots through the intro to the title screen, and gameplay beyond that is largely unexercised. Expect bugs.
 
-![Knuckles in the recompiled build](./gameplay.png)
+![Knuckles in the recompiled build](./gameplay.webp)
 
 ## Sources
 

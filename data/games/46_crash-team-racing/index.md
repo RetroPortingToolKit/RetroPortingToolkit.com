@@ -13,7 +13,7 @@ group: "PlayStation"
 verified: "2026-08-20"
 updated: "2026-08-18"
 added: "2026-08-07"
-cover: "./boxart.png"
+cover: "./boxart.webp"
 ---
 
 Crash Team Racing has a community [PSXRecomp](/hardware/playstation) build by TechnicallyComputers.

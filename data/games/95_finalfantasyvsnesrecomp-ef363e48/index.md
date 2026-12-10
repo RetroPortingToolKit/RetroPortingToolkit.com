@@ -12,7 +12,7 @@ updated: "2026-11-29"
 submissionId: "ef363e48e16d9847"
 draft: false
 creator: {"github":"brainWave4","discord":"brainWave4"}
-cover: "./submission-1.png"
+cover: "./submission-1.webp"
 release: "v0.3.0"
 download: "https://github.com/brainWave4/FinalFantasyVSNESRecomp/releases/tag/v0.3.0"
 ---

@@ -8,7 +8,7 @@ desc: "A retrospective on the first multi-console wave of recompilers and the ro
 date: "2026-05-21"
 venue: "1379.tech"
 layout: "article"
-cover: "./a6893449-0849-4595-b593-07d71016d856.png"
+cover: "./a6893449-0849-4595-b593-07d71016d856.webp"
 links:
   - { label: "Read the original on 1379.tech", href: "https://1379.tech/nes-snes-genesis-virtualboy-and-psx-a-journey-with-ai-and-recompilation/" }
 ---

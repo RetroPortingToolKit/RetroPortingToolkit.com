@@ -14,7 +14,7 @@ group: "Super Nintendo"
 verified: "2026-08-18"
 updated: "2026-12-09"
 added: "2026-05-19"
-cover: "./alttp-adaptive.png"
+cover: "./alttp-adaptive.webp"
 release: "v0.6.8"
 download: "https://github.com/mstan/ZeldaAlttPSNESRecomp/releases/tag/v0.6.8"
 ---
@@ -31,7 +31,7 @@ Windows and Linux builds are on the GitHub releases page. It is built from a dum
 
 Adaptive widescreen follows your window or fullscreen shape, so resizing wider reveals more of the overworld or dungeon instead of stretching the image.
 
-![The standard presentation: the same rain-soaked overworld at 256 pixels across.](./alttp-standard.png)
+![The standard presentation: the same rain-soaked overworld at 256 pixels across.](./alttp-standard.webp)
 
 The other headline is MSU-1 audio: CD-quality streaming music from a pack you supply. Without a pack, the game plays its normal soundtrack, and sound effects stay on the original sound engine.
 

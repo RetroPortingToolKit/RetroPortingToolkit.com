@@ -13,14 +13,14 @@ updated: "2026-12-02"
 submissionId: "87d17311e2cec2ce"
 draft: false
 creator: {"github":"mstan"}
-cover: "./submission-1.png"
+cover: "./submission-1.webp"
 release: "v0.2.0"
 download: "https://github.com/mstan/ZeroRacersVirtualBoyRecomp/releases/tag/v0.2.0"
 ---
 
 Zero Racers Virtual Boy native recompilation with recomp-ui and independent cosimulation
 
-![Yellow repair lanes and beams inside the silver tunnel](./submission-2.png)
+![Yellow repair lanes and beams inside the silver tunnel](./submission-2.webp)
 
 ## Project
 

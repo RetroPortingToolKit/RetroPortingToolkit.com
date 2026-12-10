@@ -14,7 +14,7 @@ group: "PlayStation"
 verified: "2026-08-18"
 updated: "2026-11-23"
 added: "2026-07-07"
-cover: "./boxart.jpg"
+cover: "./boxart.webp"
 release: "v0.1.2"
 download: "https://github.com/mstan/TsumuLightRecomp/releases/tag/v0.1.2"
 ---

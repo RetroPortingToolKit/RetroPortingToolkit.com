@@ -8,7 +8,7 @@ desc: "Sonic 2 tests whether the Genesis framework can move beyond assumptions l
 date: "2026-05-21"
 venue: "1379.tech"
 layout: "article"
-cover: "./cover.png"
+cover: "./cover.webp"
 links:
   - { label: "Read the original on 1379.tech", href: "https://1379.tech/segagenesisrecomp-gets-game-2-sonic-the-hedgehog-2/" }
 ---

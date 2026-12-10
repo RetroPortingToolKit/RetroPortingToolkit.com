@@ -12,7 +12,7 @@ updated: "2026-11-30"
 submissionId: "86077a95b3f6e06e"
 draft: false
 creator: {"github":"aoxzh"}
-cover: "./submission-1.jpg"
+cover: "./submission-1.webp"
 release: "v0.5.1"
 download: "https://github.com/aoxzh/bayo3-recomp/releases/tag/v0.5.1"
 ---

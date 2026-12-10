@@ -11,19 +11,19 @@
     "status": "confirmed",
     "images": [
       {
-        "path": "./submission-1.png",
+        "path": "./submission-1.webp",
         "alt": "The Lufia II title screen rendered at 16:9"
       },
       {
-        "path": "./submission-2.png",
+        "path": "./submission-2.webp",
         "alt": "The Mode 7 intro flyover rendered at 16:9"
       },
       {
-        "path": "./submission-3.png",
+        "path": "./submission-3.webp",
         "alt": "The Mode 7 overworld in Lufia II Recompiled"
       },
       {
-        "path": "./submission-4.png",
+        "path": "./submission-4.webp",
         "alt": "A town in Lufia II Recompiled"
       }
     ],
@@ -88,11 +88,11 @@
     "status": "confirmed",
     "images": [
       {
-        "path": "./submission-1.png",
+        "path": "./submission-1.webp",
         "alt": "Original Battle Arena Toshinden title screen in 4:3"
       },
       {
-        "path": "./submission-2.png",
+        "path": "./submission-2.webp",
         "alt": "Gaia versus Sho in 21:9 adaptive ultrawide, with gauges extended to the edges"
       }
     ],
@@ -118,7 +118,7 @@
     "status": "confirmed",
     "images": [
       {
-        "path": "./submission-1.png",
+        "path": "./submission-1.webp",
         "alt": "Project banner"
       }
     ],
@@ -177,7 +177,7 @@
         "alt": "Project banner"
       },
       {
-        "path": "./submission-2.png",
+        "path": "./submission-2.webp",
         "alt": "Mickey's Wild Adventure Recompiled gameplay"
       }
     ],
@@ -213,7 +213,7 @@
     "status": "confirmed",
     "images": [
       {
-        "path": "./submission-1.png",
+        "path": "./submission-1.webp",
         "alt": "Urban Recomp"
       }
     ],
@@ -414,11 +414,11 @@
     "status": "confirmed",
     "images": [
       {
-        "path": "./submission-1.png",
+        "path": "./submission-1.webp",
         "alt": "Colored machines on the Zero Racers starting grid"
       },
       {
-        "path": "./submission-2.png",
+        "path": "./submission-2.webp",
         "alt": "Yellow repair lanes and beams inside the silver tunnel"
       }
     ],
@@ -603,7 +603,7 @@
         "alt": "Native mod profiles, asset packs, saves and recovery"
       },
       {
-        "path": "./submission-3.png",
+        "path": "./submission-3.webp",
         "alt": "EarthBound Companion red-cap planet icon"
       },
       {
@@ -639,15 +639,15 @@
     },
     "images": [
       {
-        "path": "./submission-1.png",
+        "path": "./submission-1.webp",
         "alt": "PaRappaTheRapper box art"
       },
       {
-        "path": "./submission-2.jpg",
+        "path": "./submission-2.webp",
         "alt": "Retro hub with a background build, next to a title’s recomp-ui launcher"
       },
       {
-        "path": "./submission-3.jpg",
+        "path": "./submission-3.webp",
         "alt": "Background cmake build with titles queued"
       }
     ],
@@ -678,7 +678,7 @@
     },
     "images": [
       {
-        "path": "./submission-1.png",
+        "path": "./submission-1.webp",
         "alt": "Project banner"
       }
     ],
@@ -741,7 +741,7 @@
     },
     "images": [
       {
-        "path": "./submission-1.png",
+        "path": "./submission-1.webp",
         "alt": "BattleTanx: Global Assault PC port with the No Fog and Increased Draw Distance mod enabled"
       }
     ],
@@ -925,7 +925,7 @@
         "alt": "Recompilation status: routines compiled 100%, game code run compiled 94.5%, functions found 93.9%, tapes matching the interpreter 100%, speedruns in s"
       },
       {
-        "path": "./submission-3.png",
+        "path": "./submission-3.webp",
         "alt": "The settings menu over the game, Display section"
       },
       {
@@ -1018,15 +1018,15 @@
     },
     "images": [
       {
-        "path": "./submission-1.jpg",
+        "path": "./submission-1.webp",
         "alt": "Blinx exploring a street in adaptive ultrawide, with the HUD at the edges"
       },
       {
-        "path": "./submission-2.png",
+        "path": "./submission-2.webp",
         "alt": "Native Blinx gameplay in 16:9 with adaptive widescreen enabled"
       },
       {
-        "path": "./submission-3.png",
+        "path": "./submission-3.webp",
         "alt": "Native Blinx gameplay in 21:9 with adaptive widescreen enabled"
       }
     ],
@@ -1078,7 +1078,7 @@
     },
     "images": [
       {
-        "path": "./submission-1.jpg",
+        "path": "./submission-1.webp",
         "alt": "Project banner"
       }
     ],
@@ -1102,7 +1102,7 @@
     },
     "images": [
       {
-        "path": "./submission-1.jpg",
+        "path": "./submission-1.webp",
         "alt": "Project banner"
       }
     ],
@@ -1153,19 +1153,19 @@
     },
     "images": [
       {
-        "path": "./submission-1.png",
+        "path": "./submission-1.webp",
         "alt": "Project banner"
       },
       {
-        "path": "./submission-2.png",
+        "path": "./submission-2.webp",
         "alt": "Special move"
       },
       {
-        "path": "./submission-3.png",
+        "path": "./submission-3.webp",
         "alt": "Match"
       },
       {
-        "path": "./submission-4.png",
+        "path": "./submission-4.webp",
         "alt": "Overworld"
       }
     ],
@@ -1283,19 +1283,19 @@
     },
     "images": [
       {
-        "path": "./submission-1.png",
+        "path": "./submission-1.webp",
         "alt": "Project banner"
       },
       {
-        "path": "./submission-2.png",
+        "path": "./submission-2.webp",
         "alt": "The start screen"
       },
       {
-        "path": "./submission-3.png",
+        "path": "./submission-3.webp",
         "alt": "The Settings page"
       },
       {
-        "path": "./submission-4.png",
+        "path": "./submission-4.webp",
         "alt": "The Controls page"
       }
     ],
@@ -1350,7 +1350,7 @@
     },
     "images": [
       {
-        "path": "./submission-1.png",
+        "path": "./submission-1.webp",
         "alt": "Project banner"
       }
     ],

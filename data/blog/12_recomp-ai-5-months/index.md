@@ -8,7 +8,7 @@ desc: "Five months of AI-assisted recompilation work, and the point where repeat
 date: "2026-07-19"
 venue: "1379.tech"
 layout: "article"
-cover: "./cover.jpg"
+cover: "./cover.webp"
 links:
   - { label: "Read the original on 1379.tech", href: "https://1379.tech/recomp-ai-5-months-later/" }
 ---

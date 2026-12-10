@@ -78,7 +78,7 @@ Bring your favorite supported hacks together instead of keeping each in a separa
 
 Create courses in F-Zero Edit and import them to race, or install a drop-in pack that keeps its **courses, cups, scenery, music, and supported mechanics** together. Track Pack Loader loads compatible installed packs alongside the original courses.
 
-![Import supported content and browse your installed packs.](./17-Custom-Content-importer.png)
+![Import supported content and browse your installed packs.](./17-Custom-Content-importer.webp)
 
 **Already have a compatible pack?** Drop its folder or ZIP into [`mods/packs`](https://github.com/RetroPortingToolKit/F-ZeroForever/blob/main/mods/README.md) and restart. BS Satellaview Tracks and Track Pack Loader are mutually exclusive; vehicle options remain separate.
 
@@ -94,7 +94,7 @@ Create courses in F-Zero Edit and import them to race, or install a drop-in pack
 - **Controls that fit your setup.** SDL gamepad support, configurable keyboard/controller bindings, and host shortcuts.
 - **Satellaview on your PC.** Optional BS F-Zero Deluxe courses and vehicles, included with their authors' permission.
 
-![The save-state browser](./09-Save-state-browser.png)
+![The save-state browser](./09-Save-state-browser.webp)
 
 For save slots, shaders, HD Mode 7, music, and configuration details, see the [player guide](https://github.com/RetroPortingToolKit/F-ZeroForever/blob/main/docs/PLAYER_GUIDE.md).
 

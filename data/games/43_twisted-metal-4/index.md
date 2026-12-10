@@ -16,7 +16,7 @@ links:
 verified: "2026-08-18"
 updated: "2026-10-11"
 added: "2026-08-07"
-cover: "./boxart.png"
+cover: "./boxart.webp"
 release: "v0.3.37"
 download: "https://github.com/TechnicallyComputers/TwistedMetal4Recomp/releases/tag/v0.3.37"
 ---

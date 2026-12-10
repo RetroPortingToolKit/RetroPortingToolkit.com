@@ -13,16 +13,16 @@ updated: "2026-12-08"
 submissionId: "7f8296d8c2fd7c20"
 draft: false
 creator: {"github":"mstan","discord":"gamemaster"}
-cover: "./submission-1.jpg"
+cover: "./submission-1.webp"
 release: "v0.5.9"
 download: "https://github.com/mstan/BlinxRecomp/releases/tag/v0.5.9"
 ---
 
 A recompilation of Blinx the Timesweeper using Xbox Low Level Recompiler \(xboxllr\)
 
-![Native Blinx gameplay in 16:9 with adaptive widescreen enabled](./submission-2.png)
+![Native Blinx gameplay in 16:9 with adaptive widescreen enabled](./submission-2.webp)
 
-![Native Blinx gameplay in 21:9 with adaptive widescreen enabled](./submission-3.png)
+![Native Blinx gameplay in 21:9 with adaptive widescreen enabled](./submission-3.webp)
 
 ## Project
 

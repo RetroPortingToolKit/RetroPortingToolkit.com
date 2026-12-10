@@ -16,7 +16,7 @@ links:
 verified: "2026-08-18"
 updated: "2026-12-05"
 added: "2026-05-29"
-cover: "./boxart.png"
+cover: "./boxart.webp"
 release: "v0.8.24"
 download: "https://github.com/mstan/Sonic3AndKnucklesRecomp/releases/tag/v0.8.24"
 ---

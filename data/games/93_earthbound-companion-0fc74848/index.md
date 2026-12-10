@@ -21,7 +21,7 @@ Experimental native Windows EarthBound built on BrianPugh/earthbound and Herring
 
 ![Native mod profiles, asset packs, saves and recovery](./submission-2.png)
 
-![EarthBound Companion red-cap planet icon](./submission-3.png)
+![EarthBound Companion red-cap planet icon](./submission-3.webp)
 
 ![MaternalBound Redux native port status](./submission-4.png)
 
