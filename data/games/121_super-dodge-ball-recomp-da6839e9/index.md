@@ -12,13 +12,13 @@ status: "Community submission"
 platform: "nes"
 links: [{"label":"Project on GitHub","href":"https://github.com/saftle/Super-Dodge-Ball-Recomp"}]
 added: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-10"
 submissionId: "da6839e94543f808"
 draft: false
 creator: {"github":"saftle","discord":"saftle"}
 cover: "./Screenshot_2026-12-04_18-09-48.png"
-release: "v1.0.0"
-download: "https://github.com/saftle/Super-Dodge-Ball-Recomp/releases/tag/v1.0.0"
+release: "v1.0.1"
+download: "https://github.com/saftle/Super-Dodge-Ball-Recomp/releases/tag/v1.0.1"
 ---
 
 ![](./submission-1.png)
