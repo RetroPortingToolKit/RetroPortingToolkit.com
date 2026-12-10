@@ -28,12 +28,11 @@ section become the page's project summary (`record.summary`); toolkit names
 link to their platform pages. Existing pages are not refreshed by repeat
 submissions.
 
-The team receives a Discord moderation notice and can confirm or unlist the
-page. The page credits the repository owner with a link to their GitHub or
-GitLab profile, without asserting that an anonymous submitter owns it. The
-response message includes an edit link: the repository owner can sign in to
-`/admin` with that GitHub account and edit their own page, including its
-cover, and nothing else. [Submission guide](/docs/start/submit-a-recomp).
+The page publishes immediately and credits the repository owner with a link to
+their GitHub or GitLab profile, without asserting that an anonymous submitter
+owns it. The response message includes an edit link: the repository owner can
+sign in to `/admin` with that GitHub account and edit their own page, including
+its cover, and nothing else. [Submission guide](/docs/start/submit-a-recomp).
 
 ## Contribute documentation
 
@@ -227,8 +226,8 @@ string works when there is no language.
 
 ## Drafts
 
-A draft keeps its public address — `https://retroportingtoolkit.com/blog/<slug>`
-for a post — and anyone with the link can read it, but it is on no listing,
+A draft keeps its public address (`https://retroportingtoolkit.com/blog/<slug>`
+for a post) and anyone with the link can read it, but it is on no listing,
 no feed and not in the sitemap, and search engines are told to ignore it.
 That link is the one to share for feedback before publishing.
 

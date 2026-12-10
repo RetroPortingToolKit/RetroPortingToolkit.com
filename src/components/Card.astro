@@ -1,0 +1,61 @@
+---
+import type { CardMedia } from "@/lib/types";
+
+interface Props {
+  media: CardMedia;
+  eager?: boolean;
+}
+
+const { media, eager = false } = Astro.props;
+const look = media.look ?? media.kind;
+---
+
+<a
+  href={media.href}
+  class={`tvcard tvcard--${look}`}
+  data-card-video={media.video || undefined}
+  data-group={media.group || undefined}
+  data-added={media.added || ""}
+  data-updated={media.updated || ""}
+  data-title={media.title}
+>
+  <span class="tvcard-inner">
+    <span class="tvcard-tilt">
+      <span class="tvcard-media">
+        <img
+          class="tvcard-cover"
+          src={media.image}
+          alt={media.title}
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+        />
+        {media.video && (
+          <video
+            class="tvcard-video"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-hidden="true"
+            data-src={media.video}
+          />
+        )}
+        <span class="tvcard-sheen" aria-hidden="true" />
+      </span>
+      <span class="tvcard-body">
+        {look === "blog" && media.kicker && (
+          <span class="tvcard-chip" style={`background:${media.color}`}>{media.kicker}</span>
+        )}
+        <span class="tvcard-title">{media.title}</span>
+        {media.chips && media.chips.length > 0 && (
+          <span class="tvcard-chips">
+            {media.chips.map((c) => (
+              <span class="tvcard-metachip" style={`background:${c.color}`}>{c.label}</span>
+            ))}
+          </span>
+        )}
+        <span class="tvcard-desc">{media.desc}</span>
+      </span>
+    </span>
+  </span>
+</a>

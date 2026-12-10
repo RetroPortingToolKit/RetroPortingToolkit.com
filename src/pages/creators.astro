@@ -1,0 +1,65 @@
+---
+import "@/styles/home.css";
+import "@/styles/detail.css";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { creatorProfile, getSiteData, pathFor, titleForCreators } from "@/lib/content";
+
+const { creators } = getSiteData();
+---
+
+<BaseLayout title={titleForCreators()} activeNav="none" canonicalPath="/creators">
+  <main class="hn-section hn-subpage-section" aria-label="Creators">
+    <div class="hn-container">
+      <header class="hn-tab-head">
+        <h1 class="hn-tab-title">Creators</h1>
+        <span class="hn-tab-count">{creators.length}</span>
+      </header>
+      <p class="blog-tab-sub">
+        The people who made the projects on this site, and every page of theirs. Submit a repository you own and your page joins the list.
+      </p>
+      <div class="team-list">
+        {creators.map((entry) => {
+          const name = entry.creator.github ?? entry.creator.gitlab ?? entry.creator.discord ?? entry.login;
+          const profile = creatorProfile(entry.creator);
+          return (
+            <article class="team-card creator-card" id={entry.login}>
+              <div class="team-body">
+                <h2 class="team-name">
+                  {profile ? <a href={profile} target="_blank" rel="noopener noreferrer">{name}</a> : name}
+                </h2>
+                <ul class="team-handles">
+                  {entry.creator.github && (
+                    <li class="team-handle">
+                      <span class="team-handle-label">GitHub</span>
+                      <a href={`https://github.com/${entry.creator.github}`} target="_blank" rel="noopener noreferrer">{entry.creator.github}</a>
+                    </li>
+                  )}
+                  {entry.creator.gitlab && (
+                    <li class="team-handle">
+                      <span class="team-handle-label">GitLab</span>
+                      <a href={`https://gitlab.com/${entry.creator.gitlab}`} target="_blank" rel="noopener noreferrer">{entry.creator.gitlab}</a>
+                    </li>
+                  )}
+                  {entry.creator.discord && (
+                    <li class="team-handle">
+                      <span class="team-handle-label">Discord</span>
+                      <span>{entry.creator.discord}</span>
+                    </li>
+                  )}
+                </ul>
+                <ul class="creator-pages">
+                  {entry.items.map((item) => (
+                    <li>
+                      <a href={pathFor(item.kind, item.slug)}>{item.title}</a>
+                      {item.status && <span class="creator-page-status">{item.status}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </main>
+</BaseLayout>

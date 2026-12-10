@@ -1,10 +1,10 @@
-/assets/*
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/media/*
   Cache-Control: public, max-age=31536000, immutable
 /fonts/*
-  Cache-Control: public, max-age=31536000
+  Cache-Control: public, max-age=31536000, immutable
 /previews/*
-  Cache-Control: public, max-age=600, stale-while-revalidate=604800
-/lab-media/*
   Cache-Control: public, max-age=600, stale-while-revalidate=604800
 /consoles/*
   Cache-Control: public, max-age=600, stale-while-revalidate=604800
@@ -12,6 +12,8 @@
   Cache-Control: public, max-age=600, stale-while-revalidate=604800
 /og/*
   Cache-Control: public, max-age=600, stale-while-revalidate=604800
+/search-index.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
 /rss
   Content-Type: application/rss+xml; charset=utf-8
 /rss.xml

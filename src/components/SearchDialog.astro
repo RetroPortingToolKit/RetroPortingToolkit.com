@@ -1,0 +1,35 @@
+---
+---
+
+<dialog class="palette-dialog" id="search-palette-dialog" aria-label="Search and commands">
+  <div class="palette-panel">
+    <div class="palette-input-row">
+      <svg class="palette-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
+        <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.6" />
+        <path d="M10.7 10.7 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <input
+        type="search"
+        id="palette-input"
+        class="palette-input"
+        placeholder="Search games, platforms, docs, or type a command…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd class="palette-esc">Esc</kbd>
+    </div>
+    <div class="palette-list" id="palette-results" role="listbox"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>↵</kbd> open</span>
+      <span><kbd>Esc</kbd> close</span>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="video-dialog" id="video-lightbox-dialog" aria-label="Video player">
+  <div class="video-dialog-frame">
+    <button type="button" class="video-dialog-close" data-close-dialog aria-label="Close video">&times;</button>
+    <div id="video-lightbox-mount" style="width:100%;height:100%;"></div>
+  </div>
+</dialog>

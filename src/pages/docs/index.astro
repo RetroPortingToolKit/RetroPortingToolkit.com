@@ -1,0 +1,63 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import DocsShell from "@/components/DocsShell.astro";
+import { COLLECTION_TITLE, getSiteData, pathFor, titleForCollection } from "@/lib/content";
+import { SITE } from "@/lib/site";
+
+const data = getSiteData();
+---
+
+<BaseLayout title={titleForCollection("docs")} activeNav="docs" canonicalPath="/docs">
+  <DocsShell data={data}>
+    <article class="docs-article docs-landing">
+      <h1 class="docs-title">{COLLECTION_TITLE.docs}</h1>
+      <p class="docs-lede">
+        This is the documentation for {SITE.title}: the shared vocabulary behind static recompilation, the techniques the toolchains have in common, and the map that says which repository to open next. Each section below is a different job, so start with the one that matches yours.
+      </p>
+
+      {data.docsQuickLinks.length > 0 && (
+        <ul class="docs-quicklinks">
+          {data.docsQuickLinks.map((link) => (
+            <li>
+              <a href={link.path} class="docs-quicklink">
+                <span class="docs-quicklink-label">{link.label}</span>
+                <span class="docs-quicklink-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <ul class="docs-cards">
+        {data.docsSections.map((sec) => {
+          const count = sec.pages.length;
+          const meta = count === 1 ? "1 page" : `${count} pages`;
+          return sec.index ? (
+            <li class="docs-card">
+              <a href={sec.path} class="docs-card-link">
+                <span class="docs-card-title">{sec.title}</span>
+                {sec.summary && <span class="docs-card-desc">{sec.summary}</span>}
+                {count > 0 && <span class="docs-card-meta">{meta}</span>}
+              </a>
+            </li>
+          ) : (
+            <li class="docs-card docs-card--plain">
+              <span class="docs-card-link">
+                <span class="docs-card-title">{sec.title}</span>
+                {sec.summary && <span class="docs-card-desc">{sec.summary}</span>}
+                {count > 0 && <span class="docs-card-meta">{meta}</span>}
+              </span>
+              {count > 0 && (
+                <ul class="docs-card-pages">
+                  {sec.pages.map((p) => (
+                    <li><a href={pathFor("docs", p.slug)}>{p.title}</a></li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </article>
+  </DocsShell>
+</BaseLayout>

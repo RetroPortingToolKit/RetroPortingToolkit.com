@@ -1,0 +1,41 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ItemDetail from "@/components/ItemDetail.astro";
+import { getSiteData, titleForItem } from "@/lib/content";
+import { SITE } from "@/lib/site";
+
+export function getStaticPaths() {
+  const data = getSiteData();
+  return data.allItems
+    .filter((i) => i.kind === "blog")
+    .map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const data = getSiteData();
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: item.title,
+  description: item.desc,
+  url: `${SITE.url}/blog/${item.slug}`,
+  ...(item.date ? { datePublished: item.date } : {}),
+  author: (item.authors?.length ? item.authors : [item.author || SITE.author]).map((name) => ({
+    "@type": "Person",
+    name,
+  })),
+};
+---
+
+<BaseLayout
+  title={titleForItem(item)}
+  description={item.desc || SITE.description}
+  canonicalPath={`/blog/${item.slug}`}
+  ogImage={item.ogImage}
+  ogType="article"
+  activeNav="blog"
+  noindex={item.draft}
+  jsonLd={jsonLd}
+>
+  <ItemDetail item={item} data={data} />
+</BaseLayout>

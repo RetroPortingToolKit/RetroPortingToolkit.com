@@ -1,0 +1,140 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import DocsShell from "@/components/DocsShell.astro";
+import {
+  COLLECTION_TITLE,
+  docsNeighbours,
+  formatArticleDate,
+  getSiteData,
+  pathFor,
+  titleForItem,
+} from "@/lib/content";
+import { SITE } from "@/lib/site";
+
+export function getStaticPaths() {
+  const data = getSiteData();
+  return data.allItems
+    .filter((i) => i.kind === "docs")
+    .map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const data = getSiteData();
+const summary = item.summary || item.desc || "";
+const isIndex = !item.slug.includes("/");
+const section = data.docsSections.find((s) => s.slug === (item.section ?? item.slug.split("/")[0]));
+const { prev, next } = docsNeighbours(data, item.slug);
+
+const sectionPages = isIndex && section ? section.pages : [];
+const linkedCount = sectionPages.filter((p) => item.body.includes(pathFor("docs", p.slug))).length;
+const showSectionContents = sectionPages.length > 0 && linkedCount * 2 < sectionPages.length;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  headline: item.title,
+  description: summary || SITE.description,
+  url: `${SITE.url}/docs/${item.slug}`,
+  ...(item.updated ? { dateModified: item.updated } : {}),
+};
+---
+
+<BaseLayout
+  title={titleForItem(item)}
+  description={summary || SITE.description}
+  canonicalPath={`/docs/${item.slug}`}
+  ogType="article"
+  activeNav="docs"
+  noindex={item.draft}
+  jsonLd={jsonLd}
+>
+  <DocsShell data={data} currentSlug={item.slug} headings={item.headings}>
+    <article
+      class="docs-article"
+      style={item.kickerColor ? `--article-accent:${item.kickerColor}` : undefined}
+    >
+      <nav class="docs-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/docs">{COLLECTION_TITLE.docs}</a></li>
+          {section && !isIndex && (
+            <li>
+              {section.index ? <a href={section.path}>{section.title}</a> : <span>{section.title}</span>}
+            </li>
+          )}
+          <li><span aria-current="page">{item.title}</span></li>
+        </ol>
+      </nav>
+
+      <nav aria-label="Page actions" class="wiki-actions">
+        <a href={`/admin?at=${encodeURIComponent(`/docs/${item.slug}`)}`}>Edit this page</a>
+        <button type="button" data-wiki-history={`/docs/${item.slug}`}>History</button>
+        <a href="/admin/docs">Create a page</a>
+        {!item.draft && <a href={`/docs/${item.slug}.md`}>Markdown</a>}
+      </nav>
+
+      <h1 class="docs-title">
+        {item.title}
+        {item.draft && <span class="article-draft-badge">Draft</span>}
+      </h1>
+      {summary && <p class="docs-summary">{summary}</p>}
+
+      {item.headings.length >= 2 && (
+        <details class="docs-toc-inline">
+          <summary>On this page</summary>
+          <ol class="docs-toc-list">
+            {item.headings.map((h) => (
+              <li class:list={[{ "docs-toc-sub": h.depth === 3 }]}>
+                <a href={`#${h.id}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+
+      {item.html && <div class="modal-content docs-prose" set:html={item.html} />}
+
+      {showSectionContents && (
+        <section class="docs-contents">
+          <h2 class="docs-contents-title">In this section</h2>
+          <ul class="docs-section-pages">
+            {sectionPages.map((p) => (
+              <li>
+                <a href={pathFor("docs", p.slug)} class="docs-section-page">
+                  <span class="docs-section-page-title">{p.title}</span>
+                  {(p.summary || p.desc) && (
+                    <span class="docs-section-page-desc">{p.summary || p.desc}</span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {item.updated && (
+        <footer class="docs-article-foot">
+          <p class="docs-updated">
+            Last updated <time datetime={item.updated} class="docs-updated-date">{formatArticleDate(item.updated)}</time>
+          </p>
+        </footer>
+      )}
+
+      {(prev || next) && (
+        <nav class="docs-pager" aria-label="Docs pages">
+          {prev ? (
+            <a href={prev.path} class="docs-pager-link docs-pager-prev">
+              <span class="docs-pager-dir">Previous</span>
+              <span class="docs-pager-title">{prev.title}</span>
+            </a>
+          ) : <span />}
+          {next ? (
+            <a href={next.path} class="docs-pager-link docs-pager-next">
+              <span class="docs-pager-dir">Next</span>
+              <span class="docs-pager-title">{next.title}</span>
+            </a>
+          ) : <span />}
+        </nav>
+      )}
+    </article>
+  </DocsShell>
+</BaseLayout>

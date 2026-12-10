@@ -1,0 +1,349 @@
+---
+import "@/styles/detail.css";
+import "@/styles/home.css";
+import Card from "./Card.astro";
+import { SITE } from "@/lib/site";
+import { chipColorFor, CHIP_PALETTE } from "@/lib/chipColor";
+import {
+  catalogNeighbours,
+  creatorLogin,
+  creatorOf,
+  creatorProfile,
+  formatArticleDate,
+  pathFor,
+  teamMemberByName,
+  type SiteData,
+} from "@/lib/content";
+import { cardForItem } from "@/lib/cards";
+import { isVideoUrl, readingTimeMin, youtubeEmbedUrl, youtubeId } from "@/lib/markdown";
+import type { CatalogKind, Item } from "@/lib/types";
+
+interface Props {
+  item: Item;
+  data: SiteData;
+}
+
+const { item, data } = Astro.props;
+const kind = item.kind as CatalogKind;
+const backHref = kind === "game" ? "/games" : kind === "hardware" ? "/hardware" : "/blog";
+const backLabel = kind === "game" ? "Games" : kind === "hardware" ? "Platforms" : "Blog";
+
+const creator = kind !== "blog" ? creatorOf(item, data.team) : null;
+const creatorName = creator?.github ?? creator?.gitlab ?? creator?.discord ?? "";
+const creatorUrl = creator ? creatorProfile(creator) : "";
+
+const isVideoBlog = kind === "blog" && item.kicker === "Video" && !!youtubeId(item.videoUrl);
+const isHardware = kind === "hardware";
+
+const authors = item.authors?.length
+  ? item.authors
+  : item.author
+    ? [item.author]
+    : (item.kicker === "Press" || item.kicker === "Video") && item.venue
+      ? [item.venue]
+      : [SITE.author];
+
+const showsEndCard = kind === "blog" && (Boolean(item.authors?.length || item.author) || authors[0] === SITE.author);
+const bylineMeta = [formatArticleDate(item.date || item.year), item.body ? `${readingTimeMin(item.body)} min read` : ""]
+  .filter(Boolean)
+  .join(" · ");
+
+const platformGames = isHardware
+  ? data.games.filter((g) => g.platform === item.slug && g.showOnPlatform !== false)
+  : [];
+
+const relatedGames =
+  kind === "game" && item.platform
+    ? data.games.filter((g) => g.platform === item.platform && g.slug !== item.slug).slice(0, 6)
+    : [];
+
+const { prev, next } = catalogNeighbours(data, kind, item.slug);
+const startLinksAt = kind === "blog" && item.venue && item.links[0] ? 1 : 0;
+const extraLinks = item.links.slice(startLinksAt);
+const chipBg = item.kickerColor ?? chipColorFor(item.kicker) ?? CHIP_PALETTE[0];
+---
+
+<main class="item-page-shell">
+  <div class="item-page-bar">
+    <a class="item-back-link" href={backHref}>← All {backLabel}</a>
+    {item.draft && <span class="article-draft-badge">Draft</span>}
+  </div>
+
+  {isHardware ? (
+    <div class="project-split lab-split project-split--hardware">
+      <aside class="project-split-left">
+        <div class="project-split-inner">
+          <h1 class="modal-title">{item.title}</h1>
+          <div class="modal-meta">
+            {item.maturity && <span class="pill">{item.maturity}</span>}
+            {item.status && <span class="pill">{item.status}</span>}
+            {item.arch && <span class="pill">{item.arch}</span>}
+          </div>
+          {creator && (
+            <p class="creator-line">
+              <span class="creator-label">Made by</span>{" "}
+              {creatorUrl ? (
+                <a class="creator-login" href={creatorUrl} target="_blank" rel="noopener noreferrer">{creatorName}</a>
+              ) : (
+                <span class="creator-login">{creatorName}</span>
+              )}
+              {creator.discord && creator.discord !== creatorName && (
+                <span class="creator-discord">({creator.discord})</span>
+              )}
+              <a href={`/creators#${creatorLogin(creator)}`} class="creator-all">All pages</a>
+            </p>
+          )}
+          {item.repo && (
+            <a class="project-cta" href={item.repo} target="_blank" rel="noopener noreferrer">
+              Get the project on GitHub <span class="ext">↗</span>
+            </a>
+          )}
+          {item.html && <div class="modal-content" set:html={item.html} />}
+          {extraLinks.length > 0 && (
+            <div class="modal-links">
+              {extraLinks.map((l) => {
+                const yt = youtubeId(l.href);
+                if (yt) {
+                  return <a href={l.href} data-yt-lightbox={yt}>{l.label} <span class="ext">▶</span></a>;
+                }
+                const ext = /^https?:/.test(l.href);
+                return ext ? (
+                  <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label} <span class="ext">↗</span></a>
+                ) : (
+                  <a href={l.href}>{l.label}</a>
+                );
+              })}
+            </div>
+          )}
+          <p class="game-data-notice">
+            Game files not included. This project requires a dump you provide yourself.
+          </p>
+          {(prev || next) && (
+            <nav class="adjacent-row" aria-label="Adjacent platforms">
+              {prev ? (
+                <a class="adjacent-link" href={pathFor(kind, prev.slug)}>
+                  <span class="adjacent-label">Previous</span>
+                  <span class="adjacent-title">{prev.title}</span>
+                </a>
+              ) : <span />}
+              {next ? (
+                <a class="adjacent-link adjacent-link--next" href={pathFor(kind, next.slug)}>
+                  <span class="adjacent-label">Next</span>
+                  <span class="adjacent-title">{next.title}</span>
+                </a>
+              ) : <span />}
+            </nav>
+          )}
+        </div>
+      </aside>
+      <section class="project-split-right" aria-label={`Games on ${item.title}`}>
+        <div class="platform-games">
+          <h2 class="platform-games-title">
+            {platformGames.length} {platformGames.length === 1 ? "game" : "games"} on {item.title}
+          </h2>
+          <div class="tv-grid">
+            {platformGames.map((g, idx) => <Card media={cardForItem(data, g, idx)} />)}
+          </div>
+        </div>
+      </section>
+    </div>
+  ) : isVideoBlog ? (
+    <article class="modal-article">
+      <div class="talk-detail">
+        <div class="talk-detail-stage">
+          <iframe
+            class="talk-detail-iframe"
+            src={youtubeEmbedUrl(item.videoUrl)!}
+            title={item.title}
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            allowfullscreen
+          />
+        </div>
+        <div class="talk-detail-meta">
+          <h1 class="talk-detail-title">{item.title}</h1>
+          {(item.venue || item.date || item.year) && (
+            <div class="talk-detail-date">
+              {[item.venue, formatArticleDate(item.date || item.year)].filter(Boolean).join(" · ")}
+            </div>
+          )}
+          {item.html && <div class="talk-detail-desc modal-content" set:html={item.html} />}
+        </div>
+        {(prev || next) && (
+          <nav class="adjacent-row" aria-label="Adjacent posts">
+            {prev ? (
+              <a class="adjacent-link" href={pathFor(kind, prev.slug)}>
+                <span class="adjacent-label">Previous</span>
+                <span class="adjacent-title">{prev.title}</span>
+              </a>
+            ) : <span />}
+            {next ? (
+              <a class="adjacent-link adjacent-link--next" href={pathFor(kind, next.slug)}>
+                <span class="adjacent-label">Next</span>
+                <span class="adjacent-title">{next.title}</span>
+              </a>
+            ) : <span />}
+          </nav>
+        )}
+      </div>
+    </article>
+  ) : (
+    <article class={`modal-body modal-body--${kind} modal-body--article`}>
+      <header class:list={["article-masthead", { "article-masthead--band": !item.cover }]}>
+        {kind === "blog" && item.kicker && <div class="modal-kicker">{item.kicker}</div>}
+        <h1 class="modal-title">{item.title}</h1>
+
+        {kind === "blog" && (
+          <div class="article-byline">
+            <span class="article-avatar" aria-hidden="true">{authors[0]?.charAt(0) || "?"}</span>
+            <span class="article-byline-text">
+              <span class="article-author">
+                {authors.map((name, i) => {
+                  const member = teamMemberByName(data.team, name);
+                  return (
+                    <>
+                      {i > 0 && (i === authors.length - 1 ? " and " : ", ")}
+                      {member ? <a href={`/team#${member.slug}`} class="article-author-link">{name}</a> : name}
+                    </>
+                  );
+                })}
+                {item.draft && <span class="article-draft-badge">Draft</span>}
+              </span>
+              {bylineMeta && <span class="article-meta">{bylineMeta}</span>}
+            </span>
+          </div>
+        )}
+
+        {(kind === "game" || item.repo) && (
+          <div class="article-projectmeta">
+            {kind === "game" && item.kicker && item.platform && (
+              <a class="tvcard-chip tvcard-chip--link" href={`/hardware/${item.platform}`}>
+                <span class="tvcard-chip-bg" style={`background:${chipBg}`}>{item.kicker}</span>
+              </a>
+            )}
+            {kind === "game" && item.status && <span class="pill">{item.status}</span>}
+            {item.release && <span class="pill">{item.release}</span>}
+            {creator && (
+              <p class="creator-line">
+                <span class="creator-label">Made by</span>{" "}
+                {creatorUrl ? (
+                  <a class="creator-login" href={creatorUrl} target="_blank" rel="noopener noreferrer">{creatorName}</a>
+                ) : (
+                  <span class="creator-login">{creatorName}</span>
+                )}
+                {creator.discord && creator.discord !== creatorName && (
+                  <span class="creator-discord">({creator.discord})</span>
+                )}
+                <a href={`/creators#${creatorLogin(creator)}`} class="creator-all">All pages</a>
+              </p>
+            )}
+            {kind === "game" && item.download && (
+              <a class="project-cta project-cta--download" href={item.download} target="_blank" rel="noopener noreferrer">
+                Download <span class="ext">↗</span>
+              </a>
+            )}
+            {item.repo && (
+              <a class="project-cta" href={item.repo} target="_blank" rel="noopener noreferrer">
+                Get the project on GitHub <span class="ext">↗</span>
+              </a>
+            )}
+          </div>
+        )}
+
+        {kind === "blog" && item.venue && item.links[0] && (
+          <div class="modal-meta">
+            <a href={item.links[0].href} target="_blank" rel="noopener noreferrer" class="modal-published-link">
+              {item.kicker === "Video" ? "Watch on" : "Originally published on"} {item.venue} <span class="ext">↗</span>
+            </a>
+          </div>
+        )}
+
+        {item.cover && (
+          <figure class="article-cover">
+            {isVideoUrl(item.cover) ? (
+              <video class="img" src={item.cover} muted loop playsinline autoplay preload="metadata" />
+            ) : (
+              <img class="img" src={item.cover} alt={item.title} decoding="async" fetchpriority="high" />
+            )}
+            {item.coverCaption && <figcaption class="article-cover-cap md-figcaption">{item.coverCaption}</figcaption>}
+          </figure>
+        )}
+      </header>
+
+      {item.html && <div class="modal-content" set:html={item.html} />}
+
+      {item.updates && item.updates.length > 0 && (
+        <section class="page-updates" aria-label="What's new">
+          <h3 class="page-updates-title">What&rsquo;s new</h3>
+          <ul class="page-updates-list">
+            {item.updates.slice(0, 5).map((u) => (
+              <li>
+                <time datetime={u.date}>{u.date}</time>
+                <span>{u.text}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {extraLinks.length > 0 && (
+        <div class="modal-links">
+          {extraLinks.map((l) => {
+            const yt = youtubeId(l.href);
+            if (yt) {
+              return <a href={l.href} data-yt-lightbox={yt}>{l.label} <span class="ext">▶</span></a>;
+            }
+            const ext = /^https?:/.test(l.href);
+            return ext ? (
+              <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label} <span class="ext">↗</span></a>
+            ) : (
+              <a href={l.href}>{l.label}</a>
+            );
+          })}
+        </div>
+      )}
+
+      {kind !== "blog" && (
+        <p class="game-data-notice">
+          Game files not included. This project requires a dump you provide yourself.
+        </p>
+      )}
+
+      {showsEndCard && (
+        <div class="article-endcard">
+          <span class="article-endcard-avatar" aria-hidden="true">{authors[0]?.charAt(0) || "?"}</span>
+          <div class="article-endcard-text">
+            <div class="article-endcard-name">{authors.join(", ")}</div>
+            {item.authorBio && <div class="article-endcard-line">{item.authorBio}</div>}
+            {item.date && <div class="article-endcard-date">{formatArticleDate(item.date)}</div>}
+          </div>
+        </div>
+      )}
+
+      {relatedGames.length > 0 && (
+        <section class="related-games" aria-label="More games on this platform">
+          <h2 class="platform-games-title">More on {item.kicker || item.platform}</h2>
+          <div class="tv-grid">
+            {relatedGames.map((g, idx) => <Card media={cardForItem(data, g, idx)} />)}
+          </div>
+        </section>
+      )}
+
+      {(prev || next) && (
+        <nav class="adjacent-row" aria-label="Adjacent items">
+          {prev ? (
+            <a class="adjacent-link" href={pathFor(kind, prev.slug)}>
+              <span class="adjacent-label">Previous</span>
+              <span class="adjacent-title">{prev.title}</span>
+            </a>
+          ) : <span />}
+          {next ? (
+            <a class="adjacent-link adjacent-link--next" href={pathFor(kind, next.slug)}>
+              <span class="adjacent-label">Next</span>
+              <span class="adjacent-title">{next.title}</span>
+            </a>
+          ) : <span />}
+        </nav>
+      )}
+    </article>
+  )}
+</main>

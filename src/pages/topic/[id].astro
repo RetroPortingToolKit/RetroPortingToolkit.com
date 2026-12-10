@@ -1,0 +1,30 @@
+---
+import "@/styles/home.css";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Card from "@/components/Card.astro";
+import { getSiteData, itemsForTopic, TOPICS } from "@/lib/content";
+import { cardForItem } from "@/lib/cards";
+import { SITE } from "@/lib/site";
+
+export function getStaticPaths() {
+  return TOPICS.map((topic) => ({ params: { id: topic.id }, props: { topic } }));
+}
+
+const { topic } = Astro.props;
+const data = getSiteData();
+const items = itemsForTopic(data, topic);
+---
+
+<BaseLayout title={`${topic.label} · ${SITE.title}`} canonicalPath={`/topic/${topic.id}`}>
+  <main class="hn-section hn-subpage-section">
+    <div class="hn-container">
+      <header class="hn-tab-head">
+        <h1 class="hn-tab-title" style="text-transform:capitalize">{topic.label}</h1>
+        <span class="hn-tab-count">{items.length}</span>
+      </header>
+      <div class="tv-grid">
+        {items.map((item, idx) => <Card media={cardForItem(data, item, idx)} />)}
+      </div>
+    </div>
+  </main>
+</BaseLayout>

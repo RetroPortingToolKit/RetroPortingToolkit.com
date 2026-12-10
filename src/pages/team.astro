@@ -1,0 +1,50 @@
+---
+import "@/styles/home.css";
+import "@/styles/detail.css";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getSiteData, titleForTeam } from "@/lib/content";
+
+const { team } = getSiteData();
+---
+
+<BaseLayout title={titleForTeam()} description={team.intro} activeNav="team" canonicalPath="/team">
+  <main class="hn-section hn-subpage-section" aria-label={team.title}>
+    <div class="hn-container">
+      <header class="hn-tab-head">
+        <h1 class="hn-tab-title">{team.title}</h1>
+        <span class="hn-tab-count">{team.members.length}</span>
+      </header>
+      <p class="blog-tab-sub">{team.intro}</p>
+      <div class="team-list">
+        {team.members.map((m) => (
+          <article class="team-card" id={m.slug}>
+            {m.photo ? (
+              <img class="team-photo" src={m.photo} alt={m.name} width="460" height="460" loading="lazy" decoding="async" />
+            ) : (
+              <div class="team-photo team-photo--placeholder">
+                <span aria-hidden="true">{m.name.slice(0, 1).toUpperCase()}</span>
+              </div>
+            )}
+            <div class="team-body">
+              <h2 class="team-name">{m.name}</h2>
+              <p class="team-role">{m.role}</p>
+              <ul class="team-handles">
+                {m.handles.map((h) => (
+                  <li class="team-handle">
+                    <span class="team-handle-label">{h.label}</span>
+                    {h.href ? (
+                      <a href={h.href} target="_blank" rel="noopener noreferrer">{h.value}</a>
+                    ) : (
+                      <span>{h.value}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              {m.bio.map((p) => <p class="team-bio">{p}</p>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </main>
+</BaseLayout>

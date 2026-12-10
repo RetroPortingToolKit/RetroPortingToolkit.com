@@ -1,0 +1,27 @@
+---
+import "@/styles/home.css";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Card from "@/components/Card.astro";
+import { getSiteData, titleForCollection } from "@/lib/content";
+import { hardwareCards } from "@/lib/cards";
+
+const data = getSiteData();
+const cards = hardwareCards(data);
+---
+
+<BaseLayout title={titleForCollection("hardware")} activeNav="hardware" canonicalPath="/hardware">
+  <main class="hn-section hn-subpage-section" aria-label="Platforms">
+    <div class="hn-container">
+      <header class="hn-tab-head">
+        <h1 class="hn-tab-title">Platforms</h1>
+        <span class="hn-tab-count">{cards.length}</span>
+      </header>
+      <p class="blog-tab-sub">
+        One toolset per console: a static recompiler that translates its games ahead of time, plus a runtime that provides the services those games expect. Sorted by how many games run on each.
+      </p>
+      <div class="news-list">
+        {cards.map((m, idx) => <Card media={m} eager={idx < 3} />)}
+      </div>
+    </div>
+  </main>
+</BaseLayout>

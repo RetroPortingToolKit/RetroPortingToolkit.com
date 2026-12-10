@@ -124,8 +124,13 @@ embedded, never re-hosted:
 ```
 
 `public/previews/<slug>.mp4` plus `<slug>.webp` drive an animated card in place
-of a static cover. Those are produced locally by `scripts/gen-previews.mjs`;
-`docs/HANDOFF.md` has the encoding requirements, which are exact.
+of a static cover. Encode clips as silent 720p H.264 with `faststart` and a
+first-frame WebP poster:
+
+```sh
+ffmpeg -i clip.mov -vf "scale=1280:-2" -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -an -movflags +faststart public/previews/<slug>.mp4
+ffmpeg -i public/previews/<slug>.mp4 -vframes 1 -f image2pipe -vcodec png - | cwebp -quiet -q 82 -m 6 -sharp_yuv -o public/previews/<slug>.webp -- -
+```
 
 Do not put media in a clump. Each figure sits next to the sentence it supports.
 
@@ -240,11 +245,11 @@ test` cover the rest.
 
 ## Community-submitted games
 
-Pages created by `/api/submissions` carry `submissionId`. Preserve it when
-editing: Discord moderation verifies that identity before changing the page.
-The corresponding record lives in `data/submissions.json`. Confirming updates
-its review status; removing sets `draft: true` and preserves the page content.
-The public form cannot replace an existing page or resubmit a removed repo.
+Pages created by `/api/submissions` carry `submissionId` and publish immediately
+with `status: "confirmed"` in `data/submissions.json`. Preserve `submissionId`
+when editing. Setting a record's status to `"removed"` (or deleting the page)
+prevents repeat submissions of that repository URL. The public form cannot
+replace an existing page or resubmit a removed repo.
 
 Any game page may name its maker with `creator: { github: "login", discord: "name" }`
 (`gitlab` instead of `github` for GitLab projects). The page shows "Made by"

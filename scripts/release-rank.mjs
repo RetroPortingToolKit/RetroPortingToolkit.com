@@ -111,6 +111,7 @@ export function pickRelease(list) {
  *   seen   — the page is already right
  *   review — leave the page alone; a person decides
  */
+/** @param {{ recorded?: string; recordedUrl?: string; pick: { tag: string; url: string; date?: string } | null; feedTags?: string[] }} opts */
 export function releaseDecision({ recorded, recordedUrl, pick, feedTags = [] }) {
   if (!pick?.tag) return "review";
   if (!recorded) return "write"; // first sighting: nothing to protect

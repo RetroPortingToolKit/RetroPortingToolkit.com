@@ -1,0 +1,54 @@
+---
+import "@/styles/home.css";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Card from "@/components/Card.astro";
+import { getSiteData, pathFor } from "@/lib/content";
+import { blogCards, gameCards, hardwareCards } from "@/lib/cards";
+import { SITE } from "@/lib/site";
+
+export function getStaticPaths() {
+  return [
+    { params: { segment: "hardware" }, props: { title: "All Platforms" } },
+    { params: { segment: "games" }, props: { title: "All Games" } },
+    { params: { segment: "blog" }, props: { title: "All Blog Posts" } },
+    { params: { segment: "docs" }, props: { title: "All Documentation" } },
+  ];
+}
+
+const { segment } = Astro.params;
+const { title } = Astro.props;
+const data = getSiteData();
+const cards =
+  segment === "hardware"
+    ? hardwareCards(data)
+    : segment === "games"
+      ? gameCards(data)
+      : segment === "blog"
+        ? blogCards(data)
+        : [];
+---
+
+<BaseLayout title={`${title} · ${SITE.title}`} canonicalPath={`/all/${segment}`} noindex>
+  <main class="hn-section hn-subpage-section">
+    <div class="hn-container">
+      <header class="hn-tab-head">
+        <h1 class="hn-tab-title">{title}</h1>
+        <span class="hn-tab-count">{segment === "docs" ? data.docs.length : cards.length}</span>
+      </header>
+      {segment === "docs" ? (
+        <ul class="creator-pages">
+          {data.docsOrder.map((d) => (
+            <li>
+              <a href={d.path}>{d.title}</a>
+              {d.summary && <span class="creator-page-status">{d.summary}</span>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class={segment === "games" ? "tv-grid" : "news-list"}>
+          {cards.map((m) => <Card media={m} />)}
+        </div>
+      )}
+    </div>
+  </main>
+</BaseLayout>

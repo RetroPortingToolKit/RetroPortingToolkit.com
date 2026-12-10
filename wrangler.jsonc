@@ -31,6 +31,11 @@
   "observability": {
     "enabled": true
   },
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  },
   "d1_databases": [
     {
       "binding": "WIKI_ACCESS",

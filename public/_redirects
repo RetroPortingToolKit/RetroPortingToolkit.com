@@ -1,4 +1,10 @@
 /about /team 308
+/work /games 301
+/projects /games 301
+/software /games 301
+/software/* /games/:splat 301
+/talks / 301
+/writing /blog 301
 /rss /rss.xml 200
 /feed /rss.xml 200
 /feed.xml /rss.xml 200

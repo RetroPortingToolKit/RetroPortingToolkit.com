@@ -1,0 +1,870 @@
+/* The command palette: the button that summons it, and the dialog itself.
+ *
+ * The last partial, imported after every other one in src/main.tsx; no existing
+ * import moved. It owns the BASE look of the trigger, which two places use (the
+ * nav bar, and the head of the documentation sidebar), so 13-docs-search.css is
+ * now only the documentation's own placement of that same button, scoped under
+ * .docs-sidebar / .docs-toolbar so it still wins here.
+ *
+ * Every colour is a token from 01-base.css, so light and dark both come for
+ * free. The two things worth saying out loud are <mark>, whose user-agent
+ * yellow belongs to neither palette, and the "tint of --ink" trick the bar
+ * already uses: --bg-soft is pure black in the dark palette, so a selected row
+ * painted with it reads as a hole rather than a lift.
+ */
+
+/* -------------------------------- the trigger ----------------------------- */
+
+.site-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  /* Tight on purpose; see the nav bar's own note below. */
+  gap: 6px;
+  height: 30px;
+  padding: 0 7px 0 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  /* the same suppression 03-nav.css gives .tab: no grey flash on tap */
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 0.15s var(--ease),
+    color 0.15s var(--ease),
+    background 0.15s var(--ease);
+}
+.site-search-trigger:hover {
+  color: var(--ink);
+  /* a tint of --ink rather than --bg-soft, which is black in the dark palette
+     and would darken the control instead of lifting it */
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.site-search-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.site-search-icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+/* The word is hidden in the nav bar (see below) and spaced by
+   13-docs-search.css where the documentation shows it, so it needs nothing
+   here beyond the flex gap above. */
+.site-search-trigger-kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  padding: 3px 4px;
+  white-space: nowrap;
+}
+/* No keyboard, no shortcut worth advertising. */
+@media (hover: none) {
+  .site-search-trigger-kbd {
+    display: none;
+  }
+}
+
+/* In the nav bar: the right-hand end of the tab row, beside the theme toggle.
+   The two share one wrapper (.tabs-actions, in Tabs.tsx) because a phone pins
+   them together; margin-left: auto is what pushes that wrapper past the tabs,
+   since the row is a flex container that packs from the left. */
+.tabs-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  margin-left: auto;
+}
+/* 06-responsive.css spaces the toggle from the last tab; inside the wrapper the
+   gap above does that job. */
+.tabs-actions .theme-toggle {
+  margin-left: 0;
+}
+.tabs .site-search-trigger {
+  flex: none;
+}
+/* In the bar, the magnifier and the shortcut ARE the button. The bar is full at
+   its widest: 03-nav.css contracts it into an 840px pill that already holds the
+   brand, five destinations and the theme control, with about 100px to spare, so
+   the word "Search" is the part that does not fit (and "Ctrl K" is wider than
+   "⌘K", so the fit has to hold for the longer one). The documentation sidebar
+   has a full-width box to fill and keeps the word. */
+.tabs .site-search-trigger-label {
+  display: none;
+}
+@media (min-width: 881px) {
+  /* 03-nav.css reserves 64px on the right for the theme toggle, which is out of
+     flow (absolute, 36px wide, 6.5px in). The trigger now ends where that
+     padding starts, so trim the reservation to what the toggle actually needs
+     plus a gap, and give the trigger the rest: the bar has about 100px of slack
+     at its widest and the shortcut hint spends most of it. */
+  .tabs {
+    padding-right: 48px;
+  }
+}
+
+/* --------------------------------- the dialog ----------------------------- */
+
+.site-search-overlay {
+  position: fixed;
+  inset: 0;
+  /* above the sticky page bar (50) and the video lightbox (400) */
+  z-index: 500;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(48px, 12vh, 140px) 16px 24px;
+  background: color-mix(in srgb, var(--bg-soft) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  backdrop-filter: blur(10px) saturate(1.3);
+  animation: site-search-fade 0.16s var(--ease) both;
+}
+@keyframes site-search-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.site-search-panel {
+  width: min(660px, 100%);
+  max-height: min(560px, calc(100vh - 140px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+  animation: site-search-rise 0.2s var(--ease) both;
+}
+@keyframes site-search-rise {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 0 16px;
+  height: 54px;
+  flex: none;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--muted);
+}
+.site-search-field .site-search-icon {
+  width: 16px;
+  height: 16px;
+}
+.site-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  /* 16px so an iPhone does not zoom the page when the field takes focus */
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.site-search-input::placeholder {
+  color: var(--muted);
+}
+.site-search-input:focus {
+  outline: none;
+}
+.site-search-esc {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+.site-search-esc:hover {
+  color: var(--ink);
+}
+.site-search-esc:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.site-search-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.site-search-list {
+  padding: 6px;
+}
+
+/* "Commands" / "Results". Small, quiet, and sticky so the list still says
+   which half is being walked once it has scrolled. */
+.site-search-group-label {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 12px 4px;
+  background: var(--bg);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.site-search-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+}
+.site-search-row--active {
+  /* NOT --bg-soft: in the dark palette that is pure black, and the panel is
+     #1d1d1f, so a selected row painted with it reads as a hole punched in the
+     list rather than as a lift. */
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  border-left-color: var(--accent);
+}
+.site-search-row-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.site-search-row-title {
+  /* takes the free space, so the two labels below sit at the end of the row
+     whether or not there is a section between them */
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  line-height: 1.3;
+}
+/* The docs section, and then the kind: "Start here", then "Docs". */
+.site-search-row-section {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.site-search-row-kind {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.site-search-row-heading {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.site-search-row-heading::before {
+  content: "#";
+  padding-right: 3px;
+  opacity: 0.6;
+}
+.site-search-row-desc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  overflow-wrap: break-word;
+  /* two lines is enough to see why something surfaced, and keeps a screenful
+     of rows visible at once */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* "Link copied", for the second the palette stays open to say so. */
+.site-search-row-done {
+  color: var(--accent);
+  font-weight: 550;
+}
+.site-search-mark {
+  /* the user-agent yellow belongs to neither palette */
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--ink);
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+.site-search-empty {
+  margin: 0;
+  padding: 26px 18px 30px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.site-search-foot {
+  flex: none;
+  display: flex;
+  gap: 16px;
+  padding: 9px 16px;
+  border-top: 1px solid var(--hairline);
+  /* same reason as the active row above: --bg-soft is black in dark */
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.site-search-foot kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 1px 4px;
+  margin-right: 3px;
+  background: var(--bg);
+}
+
+/* --------------------------------- narrow --------------------------------- */
+
+/* At the width where 06-responsive.css drops the theme toggle into the tab row,
+   the trigger becomes the toggle's twin: a 36px circle carrying just the
+   magnifier. The word and the shortcut hint are what a phone has no room for. */
+@media (max-width: 880px) {
+  .tabs .site-search-trigger {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+    border-color: transparent;
+    border-radius: 999px;
+    color: var(--ink-2);
+  }
+  .tabs .site-search-trigger:hover {
+    background: var(--bg-soft);
+    color: var(--ink);
+  }
+  .tabs .site-search-trigger .site-search-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .tabs .site-search-trigger-kbd {
+    display: none;
+  }
+}
+
+/* Below 761px the tab row scrolls sideways (it is wider than a phone), and a
+   search button you have to scroll to find is not a search button. Pin the two
+   controls to the right edge of the scrollport and let the tabs pass under
+   them. Safe at exactly this width and no wider: the floating-pill treatment in
+   03-nav.css, which makes the bar's own background transparent, starts at
+   761px, and these need something opaque behind them. */
+@media (max-width: 760px) {
+  /* The row's right padding moves INTO the pinned wrapper. A sticky box is held
+     inside its containing block, which is the row's content box, so as long as
+     the padding is the row's the wrapper cannot reach the last 22px and a tab
+     label shows through beside the toggle. Same inset either way, and now the
+     opaque box goes all the way to the edge. */
+  .tabs {
+    padding-right: 0;
+  }
+  .tabs-actions {
+    position: sticky;
+    right: 0;
+    z-index: 1;
+    background: var(--bg);
+    padding: 0 22px 0 10px;
+  }
+  /* The tabs pass behind it, so they fade out rather than being sliced. */
+  .tabs-actions::before {
+    content: "";
+    position: absolute;
+    right: 100%;
+    top: 0;
+    bottom: 0;
+    width: 26px;
+    background: linear-gradient(to right, transparent, var(--bg));
+    pointer-events: none;
+  }
+}
+
+/* The panel goes near full screen: a phone has no use for a dialog floating in
+   the middle of a page it has covered anyway. */
+@media (max-width: 700px) {
+  .site-search-overlay {
+    padding: 12px 12px 16px;
+  }
+  .site-search-panel {
+    max-height: calc(100vh - 28px);
+  }
+  .site-search-foot {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-search-overlay,
+  .site-search-panel {
+    animation: none;
+  }
+  .site-search-trigger {
+    transition: none;
+  }
+}
+
+
+.subscribe {
+  margin: 56px auto 8px;
+  padding: 28px;
+  max-width: 34rem;
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  background: var(--surface, transparent);
+}
+.subscribe-title {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.subscribe-sub {
+  margin: 0 0 18px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.subscribe-sub a {
+  color: var(--ink);
+}
+.subscribe-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.subscribe-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.subscribe-input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+.subscribe-input:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+}
+.subscribe-button {
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s var(--ease);
+}
+.subscribe-button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+.subscribe-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.subscribe-done,
+.subscribe-error {
+  margin: 12px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.subscribe-done {
+  margin-top: 0;
+  color: var(--ink);
+}
+.subscribe-error {
+  color: #c0392b;
+}
+@media (prefers-color-scheme: dark) {
+  .subscribe-error {
+    color: #ff6b5a;
+  }
+}
+/* The honeypot: out of sight, out of the tab order, still filled in by bots. */
+.subscribe-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+
+/* --------------------------------------------------- corner subscribe box --- */
+/* The small dismissible offer, bottom-right. Sits above the page but below the
+   nav (100/101), the search palette (200) and anything modal (400/500): it is
+   an aside, and it must never be the thing covering something the reader was
+   trying to use. */
+.subbox {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 120;
+  width: min(21rem, calc(100vw - 40px));
+  padding: 18px 18px 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  background: var(--surface, var(--bg));
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 12px 32px rgb(0 0 0 / 0.16);
+  animation: subbox-in 0.28s var(--ease, ease) both;
+}
+@keyframes subbox-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .subbox {
+    animation: none;
+  }
+}
+
+.subbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s var(--ease, ease), background 0.15s var(--ease, ease);
+}
+.subbox-close:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.subbox-close:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.subbox-title {
+  margin: 0 28px 4px 0; /* clear of the close button */
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.subbox-sub {
+  margin: 0 0 12px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.subbox-form {
+  display: grid;
+  gap: 8px;
+}
+.subbox-label,
+.subbox-hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.subbox-input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 13px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+}
+.subbox-input:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+}
+.subbox-button {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s var(--ease, ease);
+}
+.subbox-button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+.subbox-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.subbox-error {
+  margin: 2px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #c0392b;
+}
+
+/* On a phone it spans the width, sitting above the thumb rather than in a
+   corner it cannot comfortably reach. */
+@media (max-width: 640px) {
+  .subbox {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    width: auto;
+  }
+}
+
+
+.submit-recomp-link { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); font-size: 14px; white-space: nowrap; text-decoration: none; }
+.submit-recomp-link:hover { text-decoration: underline; }
+.hn-tab-head .submit-recomp-link { margin-left: auto; border-radius: 999px; background: var(--accent); color: white; padding: 10px 17px; font-weight: 500; }
+.hn-hero-actions .submit-recomp-link { align-self: center; padding: 12px 0; }
+.recomp-dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--hairline-2); border-radius: 24px; background: var(--bg); color: var(--ink); box-shadow: 0 24px 100px #0004; overflow-y: auto; margin: auto; }
+.recomp-dialog::backdrop { background: #0007; backdrop-filter: blur(8px); }
+.recomp-dialog-inner { padding: 44px 40px 32px; position: relative; }
+.recomp-close { position: absolute; top: 14px; right: 16px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--bg-soft); color: var(--muted); font-size: 25px; cursor: pointer; }
+.recomp-eyebrow { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+.recomp-dialog h2 { font-size: clamp(28px, 5vw, 36px); letter-spacing: -.04em; line-height: 1.1; margin: 0 0 14px; }
+#recomp-intro { color: var(--muted); font-size: 15px; line-height: 1.5; margin-bottom: 26px; }
+.recomp-dialog label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin: 18px 0 8px; }
+.recomp-dialog label span { font-weight: 400; color: var(--muted); }
+.recomp-dialog input, .recomp-dialog textarea { display: block; box-sizing: border-box; width: 100%; font: inherit; font-size: 16px; border: 1px solid var(--hairline); background: var(--bg-soft); color: var(--ink); border-radius: 10px; padding: 12px 14px; }
+.recomp-dialog textarea { resize: vertical; min-height: 90px; }
+.recomp-dialog :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.recomp-help, .recomp-note { font-size: 12px; line-height: 1.5; color: var(--muted); }
+.recomp-help { margin: 7px 0 0; }
+.recomp-note { margin: 20px 0; }
+.recomp-primary { display: block; text-align: center; width: 100%; box-sizing: border-box; border: 0; border-radius: 999px; background: var(--accent); color: white; padding: 13px 20px; font: inherit; font-size: 15px; cursor: pointer; text-decoration: none; }
+.recomp-primary:disabled { opacity: .6; cursor: wait; }
+.recomp-guide, .recomp-another { display: block; text-align: center; color: var(--accent); font-size: 13px; margin: 16px auto 0; }
+.recomp-another { border: 0; background: transparent; cursor: pointer; }
+.recomp-error { font-size: 14px; color: var(--ink); border-left: 3px solid #d64c35; padding-left: 12px; line-height: 1.5; }
+.recomp-result p { color: var(--muted); line-height: 1.5; margin: 12px 0 24px; }
+@media (max-width: 520px) { .recomp-dialog-inner { padding: 44px 24px 26px; } .hn-tab-head { flex-wrap: wrap; } .hn-tab-head .submit-recomp-link { padding: 9px 12px; font-size: 12px; } }
+
+
+/* Native <dialog> command & search palette */
+dialog.palette-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: min(640px, calc(100vw - 24px));
+  max-width: none;
+  max-height: min(76vh, 620px);
+  margin: min(12vh, 96px) auto auto;
+  overflow: visible;
+  color: var(--ink);
+}
+dialog.palette-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+}
+.palette-dialog .palette-panel {
+  position: static;
+  transform: none;
+  width: 100%;
+  max-height: min(76vh, 620px);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+}
+.palette-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--hairline-2);
+}
+.palette-icon {
+  color: var(--muted);
+  flex: none;
+}
+.palette-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.palette-esc {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--hairline);
+  color: var(--muted);
+}
+.palette-list {
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.palette-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.palette-item.is-active,
+.palette-item:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.palette-item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.palette-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.palette-item-meta {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.palette-item-snippet {
+  font-size: 12.5px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.palette-empty {
+  padding: 24px 12px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+.palette-foot {
+  display: flex;
+  gap: 16px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--hairline-2);
+  background: var(--bg-soft);
+  font-size: 12px;
+  color: var(--muted);
+}
+.palette-foot kbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  margin-right: 4px;
+}
+.palette-item mark {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+.video-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: min(960px, calc(100vw - 32px));
+  max-width: none;
+  margin: auto;
+  overflow: visible;
+}
+.video-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+}
+.video-dialog-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.video-dialog-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-dialog-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+}

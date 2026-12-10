@@ -1,0 +1,171 @@
+---
+import "@/styles/home.css";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import HeroReel from "@/components/HeroReel.astro";
+import Card from "@/components/Card.astro";
+import SubscribeBox from "@/components/SubscribeBox.astro";
+import { getSiteData, titleForHome } from "@/lib/content";
+import { blogCards, homeCard } from "@/lib/cards";
+import { chipColorFor, CHIP_PALETTE } from "@/lib/chipColor";
+
+const data = getSiteData();
+const { about, home, games, hardware } = data;
+const glueOrphan = (t: string) => t.replace(/ (\S+)$/, "\u00A0$1");
+
+const stories = home.stories
+  .map((st) => {
+    const slug = st.href.split("/").pop() ?? "";
+    return homeCard(data, slug, st.body, st.image, { title: st.title });
+  })
+  .filter((x): x is NonNullable<typeof x> => x !== null);
+
+const featured = home.featured
+  .map((fp) =>
+    homeCard(data, fp.slug, fp.capability, fp.cover, {
+      forceStill: fp.still === true,
+      title: fp.headline,
+    }),
+  )
+  .filter((x): x is NonNullable<typeof x> => x !== null);
+
+const action = home.action
+  .map((a) => {
+    const slug = a.page.split("/").pop() ?? "";
+    const kind = a.page.startsWith("/blog/") ? "blog" : "game";
+    return homeCard(data, slug, a.blurb, a.poster, {
+      kind,
+      title: a.headline ?? a.videoTitle,
+      look: "game",
+    });
+  })
+  .filter((x): x is NonNullable<typeof x> => x !== null);
+
+const featuredPostCard = home.featuredPost
+  ? {
+      href: `/blog/${home.featuredPost.slug}`,
+      slug: home.featuredPost.slug,
+      title: home.featuredPost.headline ?? home.featuredPost.title,
+      kicker: home.featuredPost.eyebrow,
+      desc: home.featuredPost.blurb,
+      kind: "blog" as const,
+      color: chipColorFor("1379.tech") ?? CHIP_PALETTE[0],
+      image: home.featuredPost.cover,
+    }
+  : null;
+---
+
+<BaseLayout title={titleForHome()} activeNav="home" subpage={false} canonicalPath="/">
+  <header class="hn-hero">
+    <HeroReel />
+    <div class="hn-hero-overlay" aria-hidden="true" />
+    <div class="hn-hero-inner">
+      {about.role && <div class="hn-hero-eyebrow">{about.role}</div>}
+      <h1 class="hn-title">{about.heroTitle || about.headerName}</h1>
+      {(about.tagline || about.bio) && (
+        <div class="hn-bio">
+          <p>{glueOrphan(about.tagline)}</p>
+        </div>
+      )}
+      <div class="hn-hero-actions">
+        <a class="hn-hero-cta hn-hero-cta--primary" href="/games">Explore games</a>
+        <a class="hn-hero-cta hn-hero-cta--ghost" href="/hardware">Explore platforms</a>
+        <button type="button" class="submit-recomp-link" data-open-submit>Submit a recomp</button>
+      </div>
+      <p class="hn-hero-note">
+        You provide your own game files. No copyrighted game data is included.{" "}
+        <a href="/docs/start/submit-a-recomp">How to submit your project</a>.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section class="hn-section" aria-label={home.sectionTitles.proof}>
+      <div class="hn-container">
+        <h2 class="hn-h2">{home.sectionTitles.proof}</h2>
+        <div class="hn-proof">
+          {home.proof.map((line) => <p>{line}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="hn-section" aria-label={home.sectionTitles.constraints}>
+      <div class="hn-container">
+        <h2 class="hn-h2">{home.sectionTitles.constraints}</h2>
+        <div class="hn-proof">
+          <p>{home.constraintsIntro}</p>
+        </div>
+        <div class="story-grid">
+          {stories.map((m) => <Card media={m} />)}
+        </div>
+        {(home.platformNote.title || home.platformNote.body) && (
+          <p class="hn-note">
+            {home.platformNote.title && <strong>{home.platformNote.title}</strong>}{" "}
+            {home.platformNote.body}
+          </p>
+        )}
+      </div>
+    </section>
+
+    {featuredPostCard && (
+      <section class="hn-section" aria-label="From the build log">
+        <div class="hn-container">
+          <div class="hn-section-head">
+            <h2 class="hn-h2">
+              <a href="/blog" class="hn-head-link" aria-label={`All ${blogCards(data).length} posts`}>
+                {featuredPostCard.kicker}
+                <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2.5 8H12M8.5 4.5 12 8 8.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </h2>
+          </div>
+          <div class="buildlog-card">
+            <Card media={featuredPostCard} />
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="hn-section" aria-label={home.sectionTitles.featured}>
+      <div class="hn-container">
+        <div class="hn-section-head">
+          <h2 class="hn-h2">
+            <a href="/games" class="hn-head-link" aria-label={`All ${games.length} games`}>
+              {home.sectionTitles.featured}
+              <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2.5 8H12M8.5 4.5 12 8 8.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </h2>
+        </div>
+        <div class="home-strip">
+          {featured.map((m) => <Card media={m} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="hn-section" aria-label={home.sectionTitles.action} id="action">
+      <div class="hn-container">
+        <h2 class="hn-h2">{home.sectionTitles.action}</h2>
+        <div class="home-strip">
+          {action.map((m) => <Card media={m} />)}
+        </div>
+        <p class="hn-index-links">
+          <a href="/blog" class="hn-rec-link">See all posts</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="hn-section" aria-label="Browse the catalogs">
+      <div class="hn-container">
+        <p class="hn-index-links">
+          Browse the full catalogs: <a href="/games" class="hn-rec-link">all {games.length} projects</a> ·{" "}
+          <a href="/hardware" class="hn-rec-link">all {hardware.length} platforms</a>
+        </p>
+        <p class="hn-note">You provide your own game files. No copyrighted game data is included.</p>
+      </div>
+    </section>
+  </main>
+
+  <SubscribeBox variant="corner" />
+</BaseLayout>

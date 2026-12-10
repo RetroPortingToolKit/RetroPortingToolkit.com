@@ -1,0 +1,48 @@
+---
+import "@/styles/home.css";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Card from "@/components/Card.astro";
+import { getSiteData, titleForCollection } from "@/lib/content";
+import { gameCards } from "@/lib/cards";
+
+const data = getSiteData();
+const cards = gameCards(data).sort((a, b) => (b.updated ?? "").localeCompare(a.updated ?? ""));
+const groups = [...new Set(cards.map((c) => c.group).filter((g): g is string => Boolean(g)))];
+---
+
+<BaseLayout title={titleForCollection("game")} activeNav="game" canonicalPath="/games">
+  <main class="hn-section hn-subpage-section" aria-label="Games">
+    <div class="hn-container">
+      <header class="hn-tab-head">
+        <h1 class="hn-tab-title">Games</h1>
+        <span class="hn-tab-count" data-games-count>{cards.length}</span>
+        <button type="button" class="submit-recomp-link" data-open-submit>Submit a recomp</button>
+      </header>
+      <p class="blog-tab-sub">
+        Game projects and community ports, from the core team and the community. You provide your own legally dumped game files; nothing here includes game data.
+      </p>
+      {groups.length > 1 && (
+        <div class="tab-controls">
+          <label class="tab-control">
+            <span class="tab-control-label">Platform</span>
+            <select data-games-filter>
+              <option value="All">All</option>
+              {groups.map((label) => <option value={label}>{label}</option>)}
+            </select>
+          </label>
+          <label class="tab-control">
+            <span class="tab-control-label">Sort by</span>
+            <select data-games-sort>
+              <option value="updated">Recently updated</option>
+              <option value="added">Recently added</option>
+              <option value="name">Name (A to Z)</option>
+            </select>
+          </label>
+        </div>
+      )}
+      <div class="tv-grid" data-games-grid>
+        {cards.map((m, idx) => <Card media={m} eager={idx < 6} />)}
+      </div>
+    </div>
+  </main>
+</BaseLayout>

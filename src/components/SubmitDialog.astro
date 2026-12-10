@@ -1,0 +1,41 @@
+---
+---
+
+<dialog class="recomp-dialog" id="submit-recomp-dialog" aria-labelledby="recomp-heading" aria-describedby="recomp-intro">
+  <div class="recomp-dialog-inner">
+    <button type="button" class="recomp-close" data-close-dialog aria-label="Close">&times;</button>
+    <p class="recomp-eyebrow">Community catalog</p>
+    <h2 id="recomp-heading">Submit a recomp</h2>
+    <p id="recomp-intro">
+      Share a public GitHub or GitLab repository for a static recompilation or native port. The site creates its page automatically from the repository README.
+    </p>
+
+    <form id="submit-recomp-form" novalidate>
+      <label for="sr-repo">Repository URL <span>GitHub or GitLab</span></label>
+      <input id="sr-repo" name="repo" type="url" required placeholder="https://github.com/owner/project" />
+      <p class="recomp-help">Must be a public repository with no copyrighted game files.</p>
+
+      <label for="sr-title">Title <span>Optional</span></label>
+      <input id="sr-title" name="title" type="text" maxlength="120" placeholder="Game name" />
+
+      <label for="sr-desc">Short description <span>Optional</span></label>
+      <textarea id="sr-desc" name="description" maxlength="400" placeholder="One or two sentences about status and enhancements"></textarea>
+
+      <label for="sr-discord">Discord username <span>Optional</span></label>
+      <input id="sr-discord" name="discord" type="text" maxlength="64" placeholder="For credit & self-service updates" />
+
+      <input type="text" name="company" tabindex="-1" autocomplete="off" class="subscribe-hp" aria-hidden="true" />
+
+      <p class="recomp-error" id="sr-error" hidden></p>
+      <p class="recomp-note">Repository owners can sign in to /admin with GitHub later to edit their page.</p>
+      <button type="submit" class="recomp-primary" id="sr-submit">Submit project</button>
+      <a class="recomp-guide" href="/docs/start/submit-a-recomp">Read the submission guide</a>
+    </form>
+
+    <div class="recomp-result" id="sr-result" hidden>
+      <p id="sr-result-msg"></p>
+      <a class="recomp-primary" id="sr-result-link" href="/games">Open page</a>
+      <button type="button" class="recomp-another" id="sr-another">Submit another</button>
+    </div>
+  </div>
+</dialog>

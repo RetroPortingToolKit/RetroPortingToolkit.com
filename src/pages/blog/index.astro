@@ -1,0 +1,30 @@
+---
+import "@/styles/home.css";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Card from "@/components/Card.astro";
+import SubscribeBox from "@/components/SubscribeBox.astro";
+import { getSiteData, titleForCollection } from "@/lib/content";
+import { blogCards } from "@/lib/cards";
+
+const data = getSiteData();
+const cards = blogCards(data);
+---
+
+<BaseLayout title={titleForCollection("blog")} activeNav="blog" canonicalPath="/blog">
+  <main class="hn-section hn-subpage-section" aria-label="Blog">
+    <div class="hn-container">
+      <header class="hn-tab-head">
+        <h1 class="hn-tab-title">Blog</h1>
+        <span class="hn-tab-count">{cards.length}</span>
+        <a href="/rss.xml" class="feed-button">RSS feed</a>
+      </header>
+      <p class="blog-tab-sub">
+        Project updates from the team, plus press and videos from the wider community.
+      </p>
+      <div class="news-list">
+        {cards.map((m, idx) => <Card media={m} eager={idx < 3} />)}
+      </div>
+      <SubscribeBox variant="inline" />
+    </div>
+  </main>
+</BaseLayout>

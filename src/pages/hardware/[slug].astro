@@ -1,0 +1,36 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ItemDetail from "@/components/ItemDetail.astro";
+import { getSiteData, titleForItem } from "@/lib/content";
+import { SITE } from "@/lib/site";
+
+export function getStaticPaths() {
+  const data = getSiteData();
+  return data.allItems
+    .filter((i) => i.kind === "hardware")
+    .map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const data = getSiteData();
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: item.title,
+  description: item.desc,
+  url: `${SITE.url}/hardware/${item.slug}`,
+  ...(item.repo ? { codeRepository: item.repo } : {}),
+};
+---
+
+<BaseLayout
+  title={titleForItem(item)}
+  description={item.desc || SITE.description}
+  canonicalPath={`/hardware/${item.slug}`}
+  ogImage={item.ogImage}
+  activeNav="hardware"
+  noindex={item.draft}
+  jsonLd={jsonLd}
+>
+  <ItemDetail item={item} data={data} />
+</BaseLayout>

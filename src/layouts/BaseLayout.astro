@@ -1,0 +1,99 @@
+---
+import "@/styles/base.css";
+import "@/styles/nav.css";
+import "@/styles/markdown.css";
+import "@/styles/overlays.css";
+import Nav, { type NavActive } from "@/components/Nav.astro";
+import Footer from "@/components/Footer.astro";
+import SearchDialog from "@/components/SearchDialog.astro";
+import SubmitDialog from "@/components/SubmitDialog.astro";
+import { SITE } from "@/lib/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: "website" | "article";
+  activeNav?: NavActive;
+  subpage?: boolean;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description = SITE.description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = "/og/default.jpg",
+  ogType = "website",
+  activeNav = "none",
+  subpage = true,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = `${SITE.url}${canonicalPath === "/" ? "/" : canonicalPath.replace(/\/$/, "")}`;
+const absOgImage = ogImage.startsWith("http") ? ogImage : `${SITE.url}${ogImage}`;
+const defaultJsonLd = jsonLd ?? {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE.title,
+  url: SITE.url,
+  description: SITE.description,
+};
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1d1d1f" media="(prefers-color-scheme: dark)" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/site-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.title} RSS`} href="/rss.xml" />
+    <link rel="alternate" type="application/atom+xml" title={`${SITE.title} Atom`} href="/atom.xml" />
+    <link rel="alternate" type="application/feed+json" title={`${SITE.title} JSON Feed`} href="/feed.json" />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={absOgImage} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absOgImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(defaultJsonLd)} />
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.setAttribute("data-theme", t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <div class:list={["home-next-page", { "is-subpage": subpage }]}>
+      <Nav active={activeNav} />
+      <slot />
+      <Footer />
+    </div>
+    <SearchDialog />
+    <SubmitDialog />
+    <script src="../lib/client.ts"></script>
+  </body>
+</html>

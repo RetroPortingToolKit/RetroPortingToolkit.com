@@ -1,0 +1,57 @@
+---
+interface Props {
+  variant?: "inline" | "corner";
+}
+const { variant = "inline" } = Astro.props;
+---
+
+{variant === "inline" ? (
+  <section class="subscribe" aria-label="Email updates">
+    <h2 class="subscribe-title">Get new posts by email</h2>
+    <p class="subscribe-sub">
+      Low volume — only when there is something worth reading. Prefer a feed reader?{" "}
+      <a href="/rss.xml">RSS</a> · <a href="/atom.xml">Atom</a>
+    </p>
+    <form class="subscribe-form" data-subscribe-form novalidate>
+      <label class="subscribe-label">
+        <span class="sr-only">Email address</span>
+        <div class="subscribe-row">
+          <input
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="subscribe-input"
+          />
+          <input type="text" name="company" tabindex="-1" autocomplete="off" class="subscribe-hp" aria-hidden="true" />
+          <button type="submit" class="subscribe-button">Subscribe</button>
+        </div>
+      </label>
+      <p class="subscribe-done" data-subscribe-status hidden></p>
+      <p class="subscribe-error" data-subscribe-error hidden></p>
+    </form>
+  </section>
+) : (
+  <aside class="subscribe-corner" data-subscribe-corner aria-label="Email updates" hidden>
+    <button type="button" class="subscribe-corner-close" data-subscribe-dismiss aria-label="Dismiss">&times;</button>
+    <p class="subscribe-corner-title">Get release &amp; build-log updates</p>
+    <form data-subscribe-form novalidate>
+      <div class="subscribe-corner-row">
+        <input
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+          aria-label="Email address"
+          class="subscribe-input"
+        />
+        <input type="text" name="company" tabindex="-1" autocomplete="off" class="subscribe-hp" aria-hidden="true" />
+        <button type="submit" class="subscribe-button">Join</button>
+      </div>
+      <p class="subscribe-done" data-subscribe-status hidden></p>
+      <p class="subscribe-error" data-subscribe-error hidden></p>
+    </form>
+  </aside>
+)}

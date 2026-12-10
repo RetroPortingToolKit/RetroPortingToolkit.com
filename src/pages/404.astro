@@ -1,0 +1,14 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SITE } from "@/lib/site";
+---
+
+<BaseLayout title={`Not Found · ${SITE.title}`} noindex>
+  <main class="hn-section hn-subpage-section">
+    <div class="hn-container" style="padding:120px 0;">
+      <h1 class="hn-tab-title">404</h1>
+      <p class="blog-tab-sub" style="margin-top:16px;">Nothing here.</p>
+      <a href="/" class="btn btn-secondary" style="margin-top:24px;">← Home</a>
+    </div>
+  </main>
+</BaseLayout>

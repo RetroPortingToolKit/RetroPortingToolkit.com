@@ -1,55 +1,85 @@
-/** What the editor must refuse before it reaches main.
- *
- * The CMS commits straight to main, and every commit to main is a production
- * build. It validated YAML syntax and nothing else, so on 2026-10-03 a creator
- * editing their own page replaced a screenshot, left the old `![](./…)` line
- * behind, and seven commits later the repository's own checks were failing on
- * main. The bot runs those checks before it publishes, so it stopped — and
- * nothing could reach the site until a person looked.
- *
- * The bot cannot publish without passing the checks. The editor could not even
- * see them. These are the content rules that the checks enforce, applied at
- * the point the content is written rather than discovered afterwards.
- */
+// Shared content integrity rules enforced by BOTH /admin + /api/cms + /api/submissions
+// AND the repo-wide `npm run check:content` audit.
+import yaml from "js-yaml";
 
-/** File types an item folder holds. The quoted form below is matched only for
- * these, so a save is never refused over a "./something" that is not an asset. */
-const ASSET = /\.(png|jpe?g|webp|gif|avif|svg|mp4|webm|mov|m4v|pdf)$/i;
+const MEDIA_EXT_RE = /\.(?:avif|gif|jpe?g|mov|mp4|png|svg|webm|webp)$/i;
+const LOCAL_MD_MEDIA_RE = /!\[[^\]]*\]\(\s*<?(\.\/[^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
+const LOCAL_HTML_SRC_RE = /\b(?:src|poster)=["'](\.\/[^"']+)["']/gi;
 
-/** Co-located assets a page refers to: in markdown, in HTML, or as a quoted
- * frontmatter value such as `cover: "./shot.png"`. */
-export function referencedAssets(body) {
-  const text = String(body ?? "");
-  const found = new Set();
-  const add = (raw) => {
-    let name;
-    try { name = decodeURIComponent(raw); } catch { name = raw; }
-    found.add(name);
+export function splitFrontmatterRaw(raw) {
+  const m = String(raw ?? "").match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!m) return { frontmatterText: "", frontmatter: {}, body: String(raw ?? ""), hasFrontmatter: false };
+  const frontmatter = yaml.load(m[1]) ?? {};
+  return {
+    frontmatterText: m[1],
+    frontmatter: typeof frontmatter === "object" && frontmatter !== null ? frontmatter : {},
+    body: m[2] ?? "",
+    hasFrontmatter: true,
   };
-  for (const m of text.matchAll(/!\[[^\]]*\]\(\s*\.\/([^)\s"']+)/g)) add(m[1]);
-  for (const m of text.matchAll(/(?:src|href)\s*=\s*["']\.\/([^"']+)["']/g)) add(m[1]);
-  for (const m of text.matchAll(/["']\.\/([^"'\s]+)["']/g)) if (ASSET.test(m[1])) add(m[1]);
-  return [...found];
 }
 
-/** Those the folder does not actually hold. `present` is the item's own files,
- * named relative to its folder, which is what the CMS's asset list gives. */
-export function missingAssets(body, present = []) {
-  const have = new Set(present.map((p) => String(p).replace(/^\.\//, "")));
-  return referencedAssets(body).filter((ref) => !have.has(ref));
+/** Extract all relative `./file` media references from frontmatter + markdown body. */
+export function localAssetReferences(raw) {
+  const { frontmatter, body } = splitFrontmatterRaw(raw);
+  const refs = new Set();
+  const add = (value) => {
+    if (typeof value !== "string") return;
+    const clean = value.trim().replace(/^<|>$/g, "").split(/[?#]/, 1)[0];
+    if (!clean.startsWith("./") || !MEDIA_EXT_RE.test(clean)) return;
+    const name = clean.slice(2);
+    if (name && !name.includes("/") && !name.includes("..")) refs.add(name);
+  };
+
+  add(frontmatter.cover);
+  for (const m of body.matchAll(LOCAL_MD_MEDIA_RE)) add(m[1]);
+  for (const m of body.matchAll(LOCAL_HTML_SRC_RE)) add(m[1]);
+  return [...refs];
 }
 
-/** The one-line refusal an editor sees, or null when the page is publishable.
+/**
+ * Validate a markdown page before committing it to main.
+ * Returns a human-readable error string, or null when valid.
  *
- * It names the file and says what to do, because the person reading it is a
- * creator editing their own page, not someone who can read a test failure.
+ * @param {string} raw Full markdown content (frontmatter + body)
+ * @param {Iterable<string>} folderFiles Filenames present in the page's folder after the commit
+ * @param {{ requireTitle?: boolean }} [opts]
  */
-export function contentProblem({ body, assets = [], frontmatter = "" }) {
-  const missing = missingAssets(`${frontmatter}\n${body}`, assets);
-  if (missing.length) {
-    const names = missing.slice(0, 3).join(", ");
-    const rest = missing.length - Math.min(missing.length, 3);
-    return `This page points at ${missing.length === 1 ? "an image" : "images"} that ${missing.length === 1 ? "is" : "are"} not on it: ${names}${rest > 0 ? ` and ${rest} more` : ""}. Upload ${missing.length === 1 ? "it" : "them"}, or remove the line that uses ${missing.length === 1 ? "it" : "them"}, and save again.`;
+export function contentProblem(raw, folderFiles, opts = {}) {
+  let parsed;
+  try {
+    parsed = splitFrontmatterRaw(raw);
+  } catch (err) {
+    return `Invalid YAML frontmatter: ${err instanceof Error ? err.message : String(err)}`;
+  }
+
+  if (opts.requireTitle && parsed.hasFrontmatter) {
+    if (typeof parsed.frontmatter.title !== "string" || !parsed.frontmatter.title.trim()) {
+      return "Frontmatter requires a non-empty title.";
+    }
+  }
+
+  const available = new Set([...folderFiles].map((f) => String(f).replace(/^\.\//, "")));
+  const missing = localAssetReferences(raw).filter((name) => !available.has(name));
+  if (missing.length > 0) {
+    return `Missing local asset${missing.length === 1 ? "" : "s"} referenced by this page: ${missing.join(", ")}`;
   }
   return null;
+}
+
+/** Check if deleting an item slug would break any reference in data/home.json. */
+export function homeJsonReferencesSlug(homeJsonRaw, kind, slug) {
+  const urlPath = kind === "game" ? `/games/${slug}` : kind === "hardware" ? `/hardware/${slug}` : `/blog/${slug}`;
+  if (homeJsonRaw.includes(`"${urlPath}"`)) return true;
+  try {
+    const home = JSON.parse(homeJsonRaw);
+    if (kind === "game" && Array.isArray(home.featured)) {
+      if (home.featured.some((f) => f && f.slug === slug)) return true;
+    }
+    if (kind === "blog" && home.featuredPost?.slug === slug) return true;
+    if (Array.isArray(home.stories) && home.stories.some((s) => s?.href === urlPath)) return true;
+    if (Array.isArray(home.action) && home.action.some((a) => a?.page === urlPath)) return true;
+  } catch {
+    /* ignore invalid json */
+  }
+  return false;
 }

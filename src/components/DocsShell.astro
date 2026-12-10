@@ -1,0 +1,133 @@
+---
+import "@/styles/docs.css";
+import { pathFor, type SiteData } from "@/lib/content";
+import type { TocHeading } from "@/lib/types";
+
+interface Props {
+  data: SiteData;
+  currentSlug?: string;
+  headings?: TocHeading[];
+}
+
+const { data, currentSlug, headings = [] } = Astro.props;
+const isLanding = currentSlug === undefined;
+---
+
+<main class="page-main docs-main">
+  <aside class="docs-alpha-banner" role="note">
+    <strong>Docs preview</strong>
+    <span>These pages are early and may change. For exact commands and current support, follow the linked project repository.</span>
+  </aside>
+
+  <div class="docs-toolbar">
+    <button type="button" class="docs-menu-btn" data-open-docs-nav aria-haspopup="dialog">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" class="docs-menu-icon">
+        <path d="M2 4h12M2 8h12M2 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <span>Docs</span>
+    </button>
+    <button type="button" class="search-trigger" data-open-palette>
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+        <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.6" />
+        <path d="M10.7 10.7 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <span>Search</span>
+    </button>
+  </div>
+
+  <div class:list={["docs-layout", { "docs-layout--norail": isLanding }]}>
+    <aside class="docs-sidebar docs-sidebar-desktop" aria-label="Documentation">
+      <div class="docs-sidebar-search">
+        <button type="button" class="search-trigger" data-open-palette>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.6" />
+            <path d="M10.7 10.7 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <span>Search docs</span>
+          <kbd class="search-trigger-kbd">⌘K</kbd>
+        </button>
+      </div>
+      <nav class="docs-nav">
+        <a href="/docs" class:list={["docs-nav-root", { "is-active": isLanding }]}>All documentation</a>
+        {data.docsSections.map((sec) => (
+          <div class="docs-nav-section">
+            {sec.index ? (
+              <a
+                href={sec.path}
+                class:list={["docs-nav-section-title", { "is-active": currentSlug === sec.slug }]}
+              >
+                {sec.title}
+              </a>
+            ) : (
+              <span class="docs-nav-section-title docs-nav-section-title--plain">{sec.title}</span>
+            )}
+            {sec.pages.length > 0 && (
+              <ul class="docs-nav-list">
+                {sec.pages.map((p) => (
+                  <li>
+                    <a
+                      href={pathFor("docs", p.slug)}
+                      class:list={["docs-nav-link", { "is-active": currentSlug === p.slug }]}
+                      aria-current={currentSlug === p.slug ? "page" : undefined}
+                    >
+                      {p.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </nav>
+    </aside>
+
+    <div class="docs-column">
+      <slot />
+    </div>
+
+    {!isLanding && headings.length >= 2 && (
+      <aside class="docs-toc-rail" aria-label="On this page">
+        <p class="docs-toc-title">On this page</p>
+        <ol class="docs-toc-list">
+          {headings.map((h) => (
+            <li class:list={[{ "docs-toc-sub": h.depth === 3 }]}>
+              <a href={`#${h.id}`}>{h.text}</a>
+            </li>
+          ))}
+        </ol>
+      </aside>
+    )}
+  </div>
+</main>
+
+<dialog class="docs-mobile-dialog" id="docs-mobile-dialog" aria-label="Documentation navigation">
+  <div class="docs-mobile-head">
+    <strong>Documentation</strong>
+    <button type="button" class="docs-mobile-close" data-close-dialog aria-label="Close">&times;</button>
+  </div>
+  <nav class="docs-nav">
+    <a href="/docs" class:list={["docs-nav-root", { "is-active": isLanding }]}>All documentation</a>
+    {data.docsSections.map((sec) => (
+      <div class="docs-nav-section">
+        {sec.index ? (
+          <a href={sec.path} class:list={["docs-nav-section-title", { "is-active": currentSlug === sec.slug }]}>
+            {sec.title}
+          </a>
+        ) : (
+          <span class="docs-nav-section-title docs-nav-section-title--plain">{sec.title}</span>
+        )}
+        {sec.pages.length > 0 && (
+          <ul class="docs-nav-list">
+            {sec.pages.map((p) => (
+              <li>
+                <a href={pathFor("docs", p.slug)} class:list={["docs-nav-link", { "is-active": currentSlug === p.slug }]}>
+                  {p.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    ))}
+  </nav>
+</dialog>

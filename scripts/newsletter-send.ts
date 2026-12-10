@@ -1,208 +1,120 @@
 /**
- * Sends one issue: every blog post published since the last send, to every
- * confirmed subscriber.
+ * Manual bulk newsletter sender (reads confirmed subscribers from Cloudflare D1
+ * via `wrangler d1 execute`, sends via Nodemailer SMTP, and records last_sent).
  *
- * Run by hand. There is deliberately no scheduler, cron entry or CI job here:
- * this repository's contract forbids adding one, and an unattended mailer that
- * fails silently is exactly the failure mode that rule exists to prevent.
- *
- *   npm run newsletter:send -- --dry-run     what would go out, and to how many
- *   npm run newsletter:send                  actually send
- *   npm run newsletter:send -- --since=2026-09-01   override the last-sent mark
- *
- * Env: NEWSLETTER_SECRET, NEWSLETTER_GIST_ID, GITHUB_TOKEN, NEWSLETTER_FROM,
- * the NEWSLETTER_SMTP_* transport (see src/lib/newsletterMail.ts), optionally
- * NEWSLETTER_SITE_URL, and NEWSLETTER_STORE_KEY to open the stored list (see
- * src/lib/newsletterStore.ts; without it only a plaintext list can be read).
- *
- * Addresses are never printed, only counted.
+ * Usage:
+ *   npm run newsletter:send -- --dry-run
+ *   npm run newsletter:send
+ *   npm run newsletter:send -- --since=2026-10-01
  */
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import yaml from "js-yaml";
-import {
-  confirmedEmails,
-  issueBody,
-  issueSubject,
-  postsSince,
-  signToken,
-  type FeedPost,
-  type Subscriber,
-} from "../src/lib/newsletterCore.ts";
-import { mailConfigured, sendMail } from "../src/lib/newsletterMail.ts";
-import { decryptList, storeKeyConfigured } from "../src/lib/newsletterStore.ts";
-
-const SECRET = process.env.NEWSLETTER_SECRET || "";
-const GIST_ID = process.env.NEWSLETTER_GIST_ID || "";
-const TOKEN = process.env.GITHUB_TOKEN || "";
-const STORE_KEY = process.env.NEWSLETTER_STORE_KEY || "";
-const SITE = process.env.NEWSLETTER_SITE_URL || "https://retroportingtoolkit.com";
-const SITE_TITLE = "Retro Porting Toolkit";
+import nodemailer from "nodemailer";
+import { signNewsletterToken } from "../server/newsletter.ts";
+import { SITE } from "../src/lib/site.ts";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const sinceArg = args.find((a) => a.startsWith("--since="))?.slice("--since=".length);
+const DB_NAME = process.env.NEWSLETTER_D1_NAME || "retroportingtoolkit-access";
+const SECRET = process.env.NEWSLETTER_SECRET || "";
+const SITE_URL = (process.env.NEWSLETTER_SITE_URL || SITE.url).replace(/\/$/, "");
 
-function fail(message: string): never {
-  console.error(`newsletter: ${message}`);
+function fail(msg: string): never {
+  console.error(`newsletter: ${msg}`);
   process.exit(1);
 }
 
-/* ------------------------------------------------------------------- posts */
+function d1Query<T>(sql: string): T[] {
+  const out = execFileSync(
+    "npx",
+    ["wrangler", "d1", "execute", DB_NAME, "--remote", "--json", "--command", sql],
+    { encoding: "utf8" },
+  );
+  const parsed = JSON.parse(out) as { results?: T[] }[];
+  return parsed[0]?.results ?? [];
+}
 
-function readPosts(): FeedPost[] {
+function readPublishedPosts(): { slug: string; title: string; date: string; desc: string }[] {
   const dir = path.join(process.cwd(), "data", "blog");
-  const posts: FeedPost[] = [];
-  for (const entry of fs.readdirSync(dir)) {
-    const file = path.join(dir, entry, "index.md");
+  const out: { slug: string; title: string; date: string; desc: string }[] = [];
+  for (const folder of fs.readdirSync(dir)) {
+    const file = path.join(dir, folder, "index.md");
     if (!fs.existsSync(file)) continue;
-    const raw = fs.readFileSync(file, "utf8");
-    const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    const m = fs.readFileSync(file, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
     if (!m) continue;
-    const fm = (yaml.load(m[1]) || {}) as Record<string, unknown>;
-    // Drafts are not published, so they are not mailed.
+    const fm = (yaml.load(m[1]) as Record<string, unknown>) ?? {};
     if (fm.draft === true) continue;
     const title = typeof fm.title === "string" ? fm.title : "";
     const date = typeof fm.date === "string" ? fm.date : "";
     if (!title || !date) continue;
-    posts.push({
-      slug: entry.replace(/^\d+_/, ""),
+    out.push({
+      slug: folder.replace(/^\d+_/, ""),
       title,
       date,
-      summary: typeof fm.desc === "string" ? fm.desc : undefined,
+      desc: typeof fm.desc === "string" ? fm.desc : "",
     });
   }
-  return posts;
+  return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 
-/* ------------------------------------------------------------------- state */
+async function main() {
+  if (!SECRET) fail("NEWSLETTER_SECRET is required.");
+  const stateRows = d1Query<{ value: string }>("SELECT value FROM newsletter_state WHERE key = 'last_sent'");
+  const since = sinceArg || stateRows[0]?.value || "2026-01-01";
+  const posts = readPublishedPosts().filter((p) => p.date > since);
+  const subs = d1Query<{ email: string }>("SELECT email FROM newsletter_subscribers WHERE status = 'confirmed'");
 
-interface GistFiles {
-  files?: Record<string, { content?: string }>;
-}
+  console.log(`newsletter: ${posts.length} post(s) since ${since}, ${subs.length} confirmed subscriber(s)`);
+  for (const p of posts) console.log(`  - ${p.date} ${p.title} (${SITE_URL}/blog/${p.slug})`);
 
-async function gistRead(): Promise<{ subscribers: Subscriber[]; lastSent?: string }> {
-  const r = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
-    headers: { authorization: `Bearer ${TOKEN}`, accept: "application/vnd.github+json" },
-  });
-  if (!r.ok) fail(`could not read the subscriber gist (${r.status})`);
-  const gist = (await r.json()) as GistFiles;
-  const parse = <T,>(name: string, fallback: T): T => {
-    const c = gist.files?.[name]?.content;
-    if (!c) return fallback;
-    try {
-      return JSON.parse(c) as T;
-    } catch {
-      fail(`${name} in the gist is not valid JSON; refusing to continue`);
-    }
-  };
-  // state.json is a timestamp and stays in the clear. subscribers.json is
-  // other people's addresses, so it goes through the store: that reads the
-  // encrypted envelope and a plain array left from before the key alike, and
-  // refuses rather than pretending an unreadable list is an empty one.
-  const subscribers = await decryptList(gist.files?.["subscribers.json"]?.content, STORE_KEY).catch(
-    (err: unknown) =>
-      fail(`${err instanceof Error ? err.message : "subscribers.json is unreadable"}; refusing to continue`),
-  );
-
-  return { subscribers, lastSent: parse<{ lastSent?: string }>("state.json", {}).lastSent };
-}
-
-async function gistWriteState(lastSent: string): Promise<void> {
-  const r = await fetch(`https://api.github.com/gists/${GIST_ID}`, {
-    method: "PATCH",
-    headers: {
-      authorization: `Bearer ${TOKEN}`,
-      accept: "application/vnd.github+json",
-      "content-type": "application/json",
-    },
-    body: JSON.stringify({
-      files: { "state.json": { content: JSON.stringify({ lastSent }, null, 2) } },
-    }),
-  });
-  if (!r.ok) fail(`could not record the send (${r.status}); some mail may already have gone out`);
-}
-
-/* -------------------------------------------------------------------- send */
-
-async function sendOne(
-  to: string,
-  subject: string,
-  html: string,
-  text: string,
-  unsubscribeUrl: string,
-): Promise<void> {
-  // List-Unsubscribe puts a real unsubscribe control in the mail client's own
-  // chrome, which is both kinder than hunting for the footer link and what
-  // large mailbox providers now expect from bulk senders. One-Click means the
-  // provider can honour it without the reader leaving their inbox.
-  await sendMail(to, subject, html, text, {
-    "List-Unsubscribe": `<${unsubscribeUrl}>`,
-    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-  });
-}
-
-/* -------------------------------------------------------------------- main */
-
-if (!GIST_ID || !TOKEN) fail("NEWSLETTER_GIST_ID and GITHUB_TOKEN are required");
-if (!SECRET) fail("NEWSLETTER_SECRET is required to sign unsubscribe links");
-if (!dryRun && !mailConfigured()) fail("NEWSLETTER_SMTP_* and NEWSLETTER_FROM are required to send");
-// Not fatal: the list still reads in plain. Worth saying out loud, because a
-// plaintext list in a secret gist is protected by nothing but the id.
-if (!storeKeyConfigured(STORE_KEY)) {
-  console.warn("newsletter: NEWSLETTER_STORE_KEY is not set; the subscriber list is not encrypted");
-}
-
-const { subscribers, lastSent } = await gistRead();
-const recipients = confirmedEmails(subscribers);
-const since = sinceArg || lastSent;
-const fresh = postsSince(readPosts(), since);
-
-console.log(`newsletter: ${subscribers.length} on the list, ${recipients.length} confirmed`);
-console.log(`newsletter: last sent ${since || "never"}; ${fresh.length} post(s) newer than that`);
-
-if (fresh.length === 0) {
-  console.log("newsletter: nothing new to send");
-  process.exit(0);
-}
-for (const p of fresh) console.log(`  - ${p.date}  ${p.title}`);
-
-if (recipients.length === 0) {
-  console.log("newsletter: no confirmed subscribers, so nothing was sent");
-  process.exit(0);
-}
-
-const subject = issueSubject(fresh, SITE_TITLE);
-if (dryRun) {
-  console.log(`newsletter: DRY RUN, would send "${subject}" to ${recipients.length} address(es)`);
-  process.exit(0);
-}
-
-let sent = 0;
-const failed: number[] = [];
-for (const [i, email] of recipients.entries()) {
-  const token = await signToken({ email, action: "unsubscribe", issued: Date.now() }, SECRET);
-  const unsubscribeUrl = `${SITE}/api/newsletter/unsubscribe?token=${encodeURIComponent(token)}`;
-  const { html, text } = issueBody(fresh, SITE, unsubscribeUrl);
-  try {
-    await sendOne(email, subject, html, text, unsubscribeUrl);
-    sent++;
-  } catch (err) {
-    // Index only: an address must not reach the logs.
-    failed.push(i);
-    console.error(`newsletter: recipient #${i} failed (${err instanceof Error ? err.message : "error"})`);
+  if (!posts.length || !subs.length || dryRun) {
+    console.log(dryRun ? "newsletter: dry run complete." : "newsletter: nothing to send.");
+    return;
   }
-  await new Promise((r) => setTimeout(r, 120)); // stay under provider rate limits
+
+  const host = process.env.NEWSLETTER_SMTP_HOST;
+  const user = process.env.NEWSLETTER_SMTP_USER;
+  const pass = process.env.NEWSLETTER_SMTP_PASS;
+  const from = process.env.NEWSLETTER_FROM;
+  if (!host || !user || !pass || !from) fail("NEWSLETTER_SMTP_* and NEWSLETTER_FROM env vars are required.");
+
+  const port = Number(process.env.NEWSLETTER_SMTP_PORT) || 587;
+  const transport = nodemailer.createTransport({ host, port, secure: port === 465, auth: { user, pass } });
+  const subject =
+    posts.length === 1 ? `${SITE.title}: ${posts[0].title}` : `${SITE.title}: ${posts.length} new posts`;
+
+  let sent = 0;
+  for (const { email } of subs) {
+    const token = await signNewsletterToken(SECRET, email, "unsubscribe");
+    const unsub = `${SITE_URL}/api/newsletter/unsubscribe?token=${encodeURIComponent(token)}`;
+    const text = [
+      `New on ${SITE.title}:`,
+      "",
+      ...posts.map((p) => `• ${p.title}\n  ${p.desc}\n  ${SITE_URL}/blog/${p.slug}`),
+      "",
+      `Unsubscribe: ${unsub}`,
+    ].join("\n");
+    await transport.sendMail({
+      from,
+      to: email,
+      subject,
+      text,
+      headers: {
+        "List-Unsubscribe": `<${unsub}>`,
+        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+      },
+    });
+    sent++;
+  }
+
+  const latest = posts[posts.length - 1].date;
+  d1Query(
+    `INSERT INTO newsletter_state (key, value) VALUES ('last_sent', '${latest.replace(/'/g, "")}') ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+  );
+  console.log(`newsletter: sent ${sent} email(s); recorded last_sent=${latest}.`);
 }
 
-// Only advance the mark on a clean run, so a partial failure can be retried
-// without the new posts being considered already sent.
-if (failed.length === 0) {
-  await gistWriteState(new Date().toISOString());
-  console.log(`newsletter: sent ${sent} message(s); last-sent mark updated`);
-} else {
-  console.log(
-    `newsletter: sent ${sent}, failed ${failed.length}; last-sent mark NOT updated so this can be re-run`,
-  );
-  process.exit(1);
-}
+await main();
