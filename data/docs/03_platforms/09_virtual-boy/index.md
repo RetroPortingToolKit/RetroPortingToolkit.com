@@ -6,7 +6,7 @@ tags: ["Virtual Boy", "V810", "Stereoscopy", "Oracle"]
 repos:
   - "https://github.com/mstan/vbrecomp"
   - "https://github.com/mstan/MarioTennisVirtualBoyRecomp"
-updated: "2026-08-30"
+updated: "2026-12-11"
 ---
 
 Virtual Boy is a tech demo today.
@@ -58,3 +58,14 @@ Read it as a useful technical milestone, not a platform promise.
 - No enhancement path is claimed.
 - Broad game support is not guaranteed.
 - A second game may expose missing runtime or discovery work.
+
+## Which shared cores does it use?
+
+**Last updated: 2026-12-11.** Read from the recompiler's `.gitmodules` on that date.
+
+vbrecomp pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
+
+- [Mods: recomp-mod-core](/docs/cores/recomp-mod-core)
+- [Saves: recomp-persistence-core](/docs/cores/recomp-persistence-core)
+- [Controls: recomp-input-core](/docs/cores/recomp-input-core)
+- [Diagnostics: recomp-diagnostics-core](/docs/cores/recomp-diagnostics-core)

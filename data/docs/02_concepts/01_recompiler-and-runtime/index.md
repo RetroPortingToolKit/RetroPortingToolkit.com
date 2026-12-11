@@ -3,7 +3,7 @@ title: "What are the recompiler and runtime?"
 summary: "Most recomp ports have two major parts: a tool that translates the game before launch, and a runtime that acts like the console around it."
 pageType: "concept"
 tags: ["Architecture", "Recompiler", "Runtime"]
-updated: "2026-11-04"
+updated: "2026-12-11"
 ---
 
 Most recomp ports have two major parts.
@@ -53,6 +53,12 @@ If an instruction was decoded incorrectly, that is usually a recompiler bug.
 If input, audio, graphics, saves, timing, or hardware behavior is wrong, that is usually runtime work.
 
 The split matters because a runtime fix can improve many games on the same console, while a discovery or translation fix may change the generated code for one game or one class of games.
+
+## Where do shared cores fit?
+
+Much of a runtime is not specific to one console. Saving files, reading controllers, playing sound, showing frames, applying mods and reading disc images work the same way everywhere. Several consoles also share processors, such as the Motorola 68000 or the Z80.
+
+Those parts live in [shared cores](/docs/cores): separate repositories that each recompiler pins as a submodule. A console's runtime keeps only what is truly its own, such as its video chip or memory map, and uses the shared cores for the rest. A fix in a core reaches every console that uses it.
 
 ## What does this mean for users?
 

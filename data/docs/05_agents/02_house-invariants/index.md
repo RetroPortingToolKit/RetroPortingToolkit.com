@@ -3,7 +3,7 @@ title: "Rules to give an AI agent"
 summary: "The core rules an AI agent should follow when working on recomp projects."
 pageType: "reference"
 tags: ["Agents", "Conventions", "Correctness"]
-updated: "2026-08-30"
+updated: "2026-12-11"
 ---
 
 This is the rule sheet to give an agent before it edits a recomp project.
@@ -95,6 +95,10 @@ A good recomp change leaves proof:
 - trace or TCP result
 
 The proof must match the claim. Do not use a screenshot to prove timing. Do not use a compile to prove correctness.
+
+## Use the shared cores
+
+Saves, controls, sound output, the picture, mods, disc reading, diagnostics and shared processor decoders live in [shared cores](/docs/cores). Use them. Do not copy a core into a project, fork it privately or write a second version beside it. If a core is missing something, change the core and send the change upstream, so every console gets it.
 
 ## Do not commit private inputs
 

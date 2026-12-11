@@ -10,7 +10,7 @@ repos:
   - "https://github.com/mstan/nesrecomp"
   - "https://github.com/mstan/snesrecomp"
   - "https://github.com/mstan/TombaRecomp"
-updated: "2026-08-30"
+updated: "2026-12-11"
 ---
 
 A mod manifest tells a port how to apply an optional change.
@@ -33,7 +33,7 @@ A manifest can describe:
 | Overlays | Replacement data loaded from the mod package. |
 | Built-in hooks | A selector for code already compiled into the port. |
 
-The exact schema depends on the framework and format version.
+The exact schema depends on the framework and format version. Ports that use the shared [recomp-mod-core](/docs/cores/recomp-mod-core) share its package checks, guarded operations and rollback.
 
 ## What is the safety model?
 

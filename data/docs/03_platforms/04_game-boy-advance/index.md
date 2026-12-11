@@ -7,7 +7,7 @@ repos:
   - "https://github.com/mstan/gbarecomp"
   - "https://github.com/mstan/MinishCapRecomp"
   - "https://github.com/Shy/BoktaiRecomp"
-updated: "2026-11-04"
+updated: "2026-12-11"
 ---
 
 Game Boy Advance is experimental.
@@ -98,3 +98,19 @@ As with the other frameworks, the goal is to improve the tool and the game confi
 - Enhancements need game-specific validation.
 - High internal resolution is only enabled for games that approve it, and scales above 4x are experimental.
 - Generated code is a starting point, not a finished port.
+
+## Which shared cores does it use?
+
+**Last updated: 2026-12-11.** Read from the recompiler's `.gitmodules` on that date.
+
+gbarecomp pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
+
+- [ARM: arm-recomp-core](/docs/cores/arm-recomp-core)
+- [Mods: recomp-mod-core](/docs/cores/recomp-mod-core)
+- [Sound output: recomp-audio-core](/docs/cores/recomp-audio-core)
+- [Picture: recomp-presentation-core](/docs/cores/recomp-presentation-core)
+- [Saves: recomp-persistence-core](/docs/cores/recomp-persistence-core)
+- [Controls: recomp-input-core](/docs/cores/recomp-input-core)
+- [Diagnostics: recomp-diagnostics-core](/docs/cores/recomp-diagnostics-core)
+
+The Nintendo DS and Wii recompilers share the same ARM core.

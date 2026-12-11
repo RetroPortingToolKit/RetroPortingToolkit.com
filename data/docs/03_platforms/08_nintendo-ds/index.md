@@ -6,7 +6,7 @@ tags: ["Nintendo DS", "ARM", "Dual CPU", "HLE"]
 repos:
   - "https://github.com/mstan/ndsrecomp"
   - "https://github.com/mstan/MetroidPrimeHuntersRecomp"
-updated: "2026-08-30"
+updated: "2026-12-11"
 ---
 
 Nintendo DS is an alpha-stage recomp path.
@@ -57,3 +57,18 @@ That makes DS a scheduling and hardware-model problem, not just a CPU translatio
 - Two-CPU scheduling has to be handled carefully.
 - BIOS and firmware behavior matter.
 - A working title path does not mean broad compatibility.
+
+## Which shared cores does it use?
+
+**Last updated: 2026-12-11.** Read from the recompiler's `.gitmodules` on that date.
+
+ndsrecomp pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
+
+- [ARM: arm-recomp-core](/docs/cores/arm-recomp-core)
+- [Sound output: recomp-audio-core](/docs/cores/recomp-audio-core)
+- [Saves: recomp-persistence-core](/docs/cores/recomp-persistence-core)
+- [Controls: recomp-input-core](/docs/cores/recomp-input-core)
+- [Diagnostics: recomp-diagnostics-core](/docs/cores/recomp-diagnostics-core)
+- [Mods: recomp-mod-core](/docs/cores/recomp-mod-core)
+
+The Game Boy Advance and Wii recompilers share the same ARM core.

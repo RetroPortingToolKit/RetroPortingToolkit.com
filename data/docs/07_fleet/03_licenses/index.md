@@ -10,7 +10,7 @@ repos:
   - "https://github.com/mstan/ndsrecomp"
   - "https://github.com/mstan/vbrecomp"
   - "https://github.com/mstan/segagenesisrecomp"
-updated: "2026-08-31"
+updated: "2026-12-11"
 ---
 
 Every license below was read from the license file itself, not from a README
@@ -47,13 +47,31 @@ copyright holder.
 
 ## Shared services and components
 
+These live in the [RetroPortingToolKit organization](https://github.com/RetroPortingToolKit). The sixteen [shared cores](/docs/cores) are listed with the four shared pieces that came before them.
+
 | Repository | License | Source file | Notes |
 |---|---|---|---|
-| [TechnicallyComputers/retcomm-rbengine](https://github.com/TechnicallyComputers/retcomm-rbengine) | MIT | [`LICENSE`](https://github.com/TechnicallyComputers/retcomm-rbengine/blob/main/LICENSE) | |
 | [TechnicallyComputers/retcomm-catalog](https://github.com/TechnicallyComputers/retcomm-catalog) | **None** | no license file | No README license section either |
-| [mstan/m68k-recomp-core](https://github.com/mstan/m68k-recomp-core) | PolyForm Noncommercial 1.0.0 | [`LICENSE`](https://github.com/mstan/m68k-recomp-core/blob/main/LICENSE) | Holder `Copyright (c) 2026 Matthew Stan`. Appended paragraph |
-| [mstan/z80-recomp-core](https://github.com/mstan/z80-recomp-core) | PolyForm Noncommercial 1.0.0 | [`LICENSE`](https://github.com/mstan/z80-recomp-core/blob/main/LICENSE) | Appended paragraph. Also carries `LICENSES/SUPERZAZU-MIT.txt` for the Z80 core it derives from |
-| [mstan/recomp-ui](https://github.com/mstan/recomp-ui) | MIT | [`LICENSE`](https://github.com/mstan/recomp-ui/blob/master/LICENSE) | Holder `Copyright (c) 2026 Matthew Stanley` |
+| [RetroPortingToolKit/recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) | MIT | [`LICENSE`](https://github.com/RetroPortingToolKit/recomp-ui/blob/master/LICENSE) | Holder `Copyright (c) 2026 Matthew Stanley` |
+| [RetroPortingToolKit/recomp-net](https://github.com/RetroPortingToolKit/recomp-net) | MIT | [`LICENSE`](https://github.com/RetroPortingToolKit/recomp-net/blob/main/LICENSE) |  |
+| [RetroPortingToolKit/rbengine](https://github.com/RetroPortingToolKit/rbengine) | MIT | [`LICENSE`](https://github.com/RetroPortingToolKit/rbengine/blob/main/LICENSE) | Formerly TechnicallyComputers/retcomm-rbengine |
+| [RetroPortingToolKit/recomp-qa-panel](https://github.com/RetroPortingToolKit/recomp-qa-panel) | MIT | [`LICENSE`](https://github.com/RetroPortingToolKit/recomp-qa-panel/blob/main/LICENSE) |  |
+| [RetroPortingToolKit/recomp-mod-core](https://github.com/RetroPortingToolKit/recomp-mod-core) | MIT | [`LICENSE`](https://github.com/RetroPortingToolKit/recomp-mod-core/blob/main/LICENSE) |  |
+| [RetroPortingToolKit/recomp-image-core](https://github.com/RetroPortingToolKit/recomp-image-core) | PolyForm Noncommercial 1.0.0 | [`LICENSE`](https://github.com/RetroPortingToolKit/recomp-image-core/blob/main/LICENSE) | Derived from PolyForm Noncommercial code in psxrecomp, segagenesisrecomp and smsggrecomp, with third-party contributions, so it keeps that license. No appended paragraph |
+| [RetroPortingToolKit/recomp-persistence-core](https://github.com/RetroPortingToolKit/recomp-persistence-core) | MIT | [`LICENSE`](https://github.com/RetroPortingToolKit/recomp-persistence-core/blob/main/LICENSE) |  |
+| [RetroPortingToolKit/recomp-audio-core](https://github.com/RetroPortingToolKit/recomp-audio-core) | MIT | [`LICENSE`](https://github.com/RetroPortingToolKit/recomp-audio-core/blob/main/LICENSE), [`LICENSE-SCOPE.md`](https://github.com/RetroPortingToolKit/recomp-audio-core/blob/main/LICENSE-SCOPE.md) | The portable providers are MIT. An optional Aurora backend, selected separately, is GPL-3.0-or-later |
+| [RetroPortingToolKit/recomp-input-core](https://github.com/RetroPortingToolKit/recomp-input-core) | MIT | [`LICENSE`](https://github.com/RetroPortingToolKit/recomp-input-core/blob/main/LICENSE) |  |
+| [RetroPortingToolKit/recomp-diagnostics-core](https://github.com/RetroPortingToolKit/recomp-diagnostics-core) | MIT | [`LICENSE`](https://github.com/RetroPortingToolKit/recomp-diagnostics-core/blob/main/LICENSE) |  |
+| [RetroPortingToolKit/recomp-presentation-core](https://github.com/RetroPortingToolKit/recomp-presentation-core) | MIT | [`LICENSE`](https://github.com/RetroPortingToolKit/recomp-presentation-core/blob/main/LICENSE) |  |
+| [RetroPortingToolKit/m68k-recomp-core](https://github.com/RetroPortingToolKit/m68k-recomp-core) | MIT, with four PolyForm Noncommercial 1.0.0 files | [`LICENSE`](https://github.com/RetroPortingToolKit/m68k-recomp-core/blob/main/LICENSE), [`LICENSE-SCOPE.md`](https://github.com/RetroPortingToolKit/m68k-recomp-core/blob/main/LICENSE-SCOPE.md) | Holder `Copyright (c) 2026 Matthew Stanley`. Four Genesis-profile files carry other authors' contributions and stay PolyForm Noncommercial |
+| [RetroPortingToolKit/z80-recomp-core](https://github.com/RetroPortingToolKit/z80-recomp-core) | MIT | [`LICENSE`](https://github.com/RetroPortingToolKit/z80-recomp-core/blob/main/LICENSE) | Holder `Copyright (c) 2026 Matthew Stanley` |
+| [RetroPortingToolKit/sega-psg-core](https://github.com/RetroPortingToolKit/sega-psg-core) | PolyForm Noncommercial 1.0.0 | [`LICENSE`](https://github.com/RetroPortingToolKit/sega-psg-core/blob/main/LICENSE) | Derived from PolyForm Noncommercial code in segagenesisrecomp and smsggrecomp, with third-party contributions, so it keeps that license. No appended paragraph |
+| [RetroPortingToolKit/mips-recomp-core](https://github.com/RetroPortingToolKit/mips-recomp-core) | MIT | [`LICENSE`](https://github.com/RetroPortingToolKit/mips-recomp-core/blob/main/LICENSE) |  |
+| [RetroPortingToolKit/arm-recomp-core](https://github.com/RetroPortingToolKit/arm-recomp-core) | MIT | [`LICENSE`](https://github.com/RetroPortingToolKit/arm-recomp-core/blob/master/LICENSE) |  |
+| [RetroPortingToolKit/sh2-recomp-core](https://github.com/RetroPortingToolKit/sh2-recomp-core) | MIT | [`LICENSE`](https://github.com/RetroPortingToolKit/sh2-recomp-core/blob/main/LICENSE) |  |
+| [RetroPortingToolKit/powerpc-recomp-core](https://github.com/RetroPortingToolKit/powerpc-recomp-core) | GPL-3.0 | [`LICENSE`](https://github.com/RetroPortingToolKit/powerpc-recomp-core/blob/main/LICENSE) | Adapts DolRecomp sources and keeps their GPL attribution |
+| [RetroPortingToolKit/gc-wii-core](https://github.com/RetroPortingToolKit/gc-wii-core) | GPL-3.0 | [`LICENSE`](https://github.com/RetroPortingToolKit/gc-wii-core/blob/main/LICENSE) |  |
+| [RetroPortingToolKit/gc-dsp-core](https://github.com/RetroPortingToolKit/gc-dsp-core) | GPL-3.0 | [`LICENSE`](https://github.com/RetroPortingToolKit/gc-dsp-core/blob/main/LICENSE) | Imported Dolphin sources keep their GPL-2.0-or-later notices |
 
 ## Game repositories that carry a license file
 
@@ -375,9 +393,9 @@ From [`THIRD-PARTY-LICENSES/README.md`](https://github.com/mstan/MegaManX6Recomp
 
 ## Deviations and open questions
 
-**The appended PolyForm paragraph.** Twenty-two license files in the fleet
-append this to the end of the stock PolyForm Noncommercial 1.0.0 text, two of
-them in the shared CPU cores added to the census above.
+**The appended PolyForm paragraph.** Many PolyForm license files in the fleet
+append this to the end of the stock PolyForm Noncommercial 1.0.0 text. The two
+PolyForm shared cores, recomp-image-core and sega-psg-core, do not.
 
 From [`LICENSE`](https://github.com/mstan/psxrecomp/blob/master/LICENSE):
 
@@ -435,4 +453,4 @@ not built packages.
 - [mstan/MegaManX6Recomp](https://github.com/mstan/MegaManX6Recomp): [`THIRD-PARTY-LICENSES/README.md`](https://github.com/mstan/MegaManX6Recomp/blob/master/THIRD-PARTY-LICENSES/README.md)
 - [mstan/SonicBlastGGRecomp](https://github.com/mstan/SonicBlastGGRecomp): [`README.md`](https://github.com/mstan/SonicBlastGGRecomp/blob/main/README.md)
 - [mstan/StarFoxSNESRecomp](https://github.com/mstan/StarFoxSNESRecomp): [`README.md`](https://github.com/mstan/StarFoxSNESRecomp/blob/main/README.md)
-- The shared components: [`m68k-recomp-core/LICENSE`](https://github.com/mstan/m68k-recomp-core/blob/main/LICENSE), [`z80-recomp-core/LICENSE`](https://github.com/mstan/z80-recomp-core/blob/main/LICENSE), [`recomp-ui/LICENSE`](https://github.com/mstan/recomp-ui/blob/master/LICENSE)
+- The shared components and cores: each repository's own `LICENSE`, linked in the table above, plus [`recomp-audio-core/LICENSE-SCOPE.md`](https://github.com/RetroPortingToolKit/recomp-audio-core/blob/main/LICENSE-SCOPE.md)
