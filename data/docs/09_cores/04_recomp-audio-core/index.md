@@ -16,6 +16,8 @@ Before this core existed, each recompiler carried its own copy of the audio outp
 
 ## Who uses it
 
+**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+
 | Recompiler | Console |
 |---|---|
 | [nesrecomp](https://github.com/mstan/nesrecomp) | NES |

@@ -42,6 +42,8 @@ Separately versioned repositories that other projects consume as git submodules.
 
 ### Shared cores
 
+**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+
 The sixteen [shared cores](/docs/cores). The "Consumed by" column lists public recompilers only; a recompiler built on another one, such as segacdrecomp on segagenesisrecomp or zn2llr on psxrecomp, also gets its base's cores.
 
 | Repository | What it is | Consumed by |

@@ -16,6 +16,8 @@ The Master System and Game Gear recompiler and the Genesis recompiler both neede
 
 ## Who uses it
 
+**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+
 | Recompiler | Console |
 |---|---|
 | [smsggrecomp](https://github.com/mstan/smsggrecomp) | Sega Master System / Game Gear |

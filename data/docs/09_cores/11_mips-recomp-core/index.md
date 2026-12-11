@@ -16,6 +16,8 @@ This decoder was first written inside the PlayStation recompiler. It was moved i
 
 ## Who uses it
 
+**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+
 | Recompiler | Console |
 |---|---|
 | [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp) | Sony PlayStation |

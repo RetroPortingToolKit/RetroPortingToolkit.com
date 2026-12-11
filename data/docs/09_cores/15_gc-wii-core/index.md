@@ -16,6 +16,8 @@ It was extracted from the GameCube recompiler, and the original runtime sources 
 
 ## Who uses it
 
+**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+
 | Recompiler | Console |
 |---|---|
 | [wiillr](https://github.com/mstan/wiillr) | Nintendo Wii |

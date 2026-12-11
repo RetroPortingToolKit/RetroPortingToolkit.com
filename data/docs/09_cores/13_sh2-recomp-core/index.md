@@ -16,6 +16,8 @@ The SH-2 is used in more than one Sega console, and the work of decoding and emi
 
 ## Who uses it
 
+**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+
 | Recompiler | Console |
 |---|---|
 | [saturnllr](https://github.com/mstan/saturnllr) | Sega Saturn |

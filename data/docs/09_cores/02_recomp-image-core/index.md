@@ -16,6 +16,8 @@ Before this core existed, each recompiler carried its own copy of the disc image
 
 ## Who uses it
 
+**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+
 | Recompiler | Console |
 |---|---|
 | [segacdrecomp](https://github.com/mstan/segacdrecomp) | Sega CD |

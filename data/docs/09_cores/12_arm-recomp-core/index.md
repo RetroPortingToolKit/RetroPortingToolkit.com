@@ -16,6 +16,8 @@ The recompilers for ARM consoles each needed the same arithmetic, shifts, condit
 
 ## Who uses it
 
+**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+
 | Recompiler | Console |
 |---|---|
 | [gbarecomp](https://github.com/mstan/gbarecomp) | Game Boy Advance |

@@ -16,6 +16,8 @@ The Genesis and CD-i recompilers each had their own 68000 decoder. This core kee
 
 ## Who uses it
 
+**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+
 The consoles that use a 68000 family processor:
 
 | Recompiler | Console |

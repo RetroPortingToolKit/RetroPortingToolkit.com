@@ -82,6 +82,8 @@ For a first serious attempt, PlayStation is the best place to learn the full sha
 
 ## Which shared cores does it use?
 
+**Last updated: 2026-12-11.** Read from the recompiler's `.gitmodules` on that date.
+
 psxrecomp pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
 
 - [MIPS: mips-recomp-core](/docs/cores/mips-recomp-core)

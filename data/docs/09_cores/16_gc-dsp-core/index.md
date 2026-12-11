@@ -16,6 +16,8 @@ It was extracted from the GameCube recompiler without source changes. Moving it 
 
 ## Who uses it
 
+**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+
 Public use goes through [gc-wii-core](https://github.com/RetroPortingToolKit/gc-wii-core), which pins this core as a submodule. That means [wiillr](https://github.com/mstan/wiillr) gets it too. So does the GameCube recompiler, which is in development and has no public release yet.
 
 ## Limits

@@ -109,6 +109,8 @@ To start your own game, read the [XboxLLR README](https://github.com/mstan/xboxl
 
 ## Which shared cores does it use?
 
+**Last updated: 2026-12-11.** Read from the recompiler's `.gitmodules` on that date.
+
 xboxllr pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
 
 - [Discs: recomp-image-core](/docs/cores/recomp-image-core)

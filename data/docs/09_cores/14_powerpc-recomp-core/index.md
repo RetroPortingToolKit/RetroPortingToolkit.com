@@ -16,6 +16,8 @@ Before this core existed, each recompiler carried its own copy of the PowerPC co
 
 ## Who uses it
 
+**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+
 | Recompiler | Console |
 |---|---|
 | [wiillr](https://github.com/mstan/wiillr) | Nintendo Wii |

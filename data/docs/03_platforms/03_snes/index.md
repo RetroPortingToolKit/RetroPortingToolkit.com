@@ -73,6 +73,8 @@ That is the same philosophy described in [What are HLE and LLE?](/docs/concepts/
 
 ## Which shared cores does it use?
 
+**Last updated: 2026-12-11.** Read from the recompiler's `.gitmodules` on that date.
+
 snesrecomp pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
 
 - [Mods: recomp-mod-core](/docs/cores/recomp-mod-core)

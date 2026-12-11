@@ -60,6 +60,8 @@ That makes DS a scheduling and hardware-model problem, not just a CPU translatio
 
 ## Which shared cores does it use?
 
+**Last updated: 2026-12-11.** Read from the recompiler's `.gitmodules` on that date.
+
 ndsrecomp pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
 
 - [ARM: arm-recomp-core](/docs/cores/arm-recomp-core)

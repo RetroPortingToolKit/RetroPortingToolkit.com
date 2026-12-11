@@ -76,6 +76,8 @@ That does not make widescreen impossible. It means the port has to change the ri
 
 ## Which shared cores does it use?
 
+**Last updated: 2026-12-11.** Read from the recompiler's `.gitmodules` on that date.
+
 segagenesisrecomp pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
 
 - [68000: m68k-recomp-core](/docs/cores/m68k-recomp-core)

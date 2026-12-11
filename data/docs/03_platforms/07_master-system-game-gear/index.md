@@ -73,6 +73,8 @@ This is a good example of a feature that is not only about one console. A useful
 
 ## Which shared cores does it use?
 
+**Last updated: 2026-12-11.** Read from the recompiler's `.gitmodules` on that date.
+
 smsggrecomp pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
 
 - [Z80: z80-recomp-core](/docs/cores/z80-recomp-core)

@@ -18,6 +18,8 @@ One rule matters here: a mod may write to the game's memory while it runs, and t
 
 ## Who uses it
 
+**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+
 | Recompiler | Console |
 |---|---|
 | [nesrecomp](https://github.com/mstan/nesrecomp) | NES |
