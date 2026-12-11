@@ -7,6 +7,7 @@ import { isNewsRelease, pickRelease, releaseDecision } from "../scripts/release-
 import { compareFiles, releasesFromFeed } from "../scripts/github-web.mjs";
 import { changeReport, pageChanges } from "../scripts/site-changes.mjs";
 import { SITE } from "../src/lib/site";
+import { migrateLegacyGistIfNeeded } from "./newsletter";
 
 const BATCH_SIZE = 6; // Small per-tick slice keeps CPU well inside Cloudflare Workers Free Tier
 
@@ -263,6 +264,7 @@ export async function runScheduledTasks(
 ): Promise<{ releases: number; changes: number; roles: number }> {
   if (!env.WIKI_ACCESS || !env.GITHUB_TOKEN) return { releases: 0, changes: 0, roles: 0 };
   await ensureBotState(env.WIKI_ACCESS);
+  await migrateLegacyGistIfNeeded(env).catch(() => {});
   const gh = new GitHubClient(githubConfig(env));
 
   const tick = (await getState<{ n: number }>(env.WIKI_ACCESS, "cron_tick", { n: 0 })).n + 1;

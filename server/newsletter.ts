@@ -44,9 +44,23 @@ export async function verifyNewsletterToken(
   const expected = await hmacSignB64Url(secret, encoded);
   if (!timingSafeEqual(sig, expected)) return null;
   try {
-    const data = JSON.parse(b64UrlToUtf8(encoded)) as NewsletterTokenPayload;
-    if (data.purpose !== expectedPurpose || !data.email || data.exp < now) return null;
-    return data;
+    const raw = JSON.parse(b64UrlToUtf8(encoded)) as Partial<NewsletterTokenPayload> & {
+      action?: "confirm" | "unsubscribe";
+      issued?: number;
+    };
+    const email = typeof raw.email === "string" ? raw.email.trim().toLowerCase() : "";
+    if (!email) return null;
+    // Support current { purpose, exp } tokens
+    if (raw.purpose === expectedPurpose && typeof raw.exp === "number") {
+      return raw.exp >= now ? { email, purpose: expectedPurpose, exp: raw.exp } : null;
+    }
+    // Backwards-compatible support for legacy { action, issued } email links
+    if (raw.action === expectedPurpose && typeof raw.issued === "number") {
+      const ttl = expectedPurpose === "confirm" ? CONFIRM_TTL_MS : UNSUB_TTL_MS;
+      const exp = raw.issued + ttl;
+      return exp >= now ? { email, purpose: expectedPurpose, exp } : null;
+    }
+    return null;
   } catch {
     return null;
   }
@@ -77,6 +91,117 @@ async function ensureNewsletterSchema(db: D1Database): Promise<void> {
 
 export function resetNewsletterSchemaFlag(): void {
   schemaReady = false;
+}
+
+function unb64urlBytes(value: string) {
+  const padded = value.replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(padded + "=".repeat((4 - (padded.length % 4)) % 4));
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+}
+
+async function decryptLegacyGistList(
+  stored: string,
+  storeKey: string | undefined,
+): Promise<Array<{ email?: string; added?: string; confirmed?: string; status?: string; subscribed_at?: string }>> {
+  const raw = stored.trim();
+  if (!raw) return [];
+  const parsed = JSON.parse(raw) as unknown;
+  if (Array.isArray(parsed)) return parsed;
+  if (!parsed || typeof parsed !== "object") throw new Error("Invalid legacy subscriber store.");
+  const envlp = parsed as { v?: number; iv?: string; ct?: string };
+  if (envlp.v !== 1 || typeof envlp.iv !== "string" || typeof envlp.ct !== "string") {
+    throw new Error("Unsupported legacy subscriber envelope.");
+  }
+  const secret = (storeKey || "").trim();
+  if (!secret) throw new Error("NEWSLETTER_STORE_KEY required to decrypt legacy Gist.");
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(secret));
+  const key = await crypto.subtle.importKey("raw", digest, { name: "AES-GCM" }, false, ["decrypt"]);
+  const plainBuf = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: unb64urlBytes(envlp.iv) },
+    key,
+    unb64urlBytes(envlp.ct),
+  );
+  const list = JSON.parse(new TextDecoder().decode(plainBuf)) as unknown;
+  if (!Array.isArray(list)) throw new Error("Decrypted legacy list is not an array.");
+  return list;
+}
+
+/**
+ * One-time idempotent migration of legacy GitHub Gist subscribers into D1.
+ * Runs automatically on the first newsletter request or Cron tick when
+ * NEWSLETTER_GIST_ID + GITHUB_TOKEN are still present in Worker secrets.
+ */
+export async function migrateLegacyGistIfNeeded(
+  env: Env,
+  fetcher: typeof fetch = fetch,
+): Promise<number> {
+  const db = env.WIKI_ACCESS;
+  if (!db || !env.NEWSLETTER_GIST_ID || !env.GITHUB_TOKEN) return 0;
+  await ensureNewsletterSchema(db);
+  const done = await db
+    .prepare("SELECT value FROM newsletter_state WHERE key = 'gist_migrated_at'")
+    .first<{ value: string }>();
+  if (done) return 0;
+
+  const r = await fetcher(`https://api.github.com/gists/${env.NEWSLETTER_GIST_ID}`, {
+    headers: {
+      authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      accept: "application/vnd.github+json",
+      "user-agent": "retroportingtoolkit.com",
+    },
+  });
+  if (!r.ok) throw new Error(`Legacy Gist read failed (${r.status})`);
+  const gist = (await r.json()) as {
+    files?: Record<string, { content?: string; truncated?: boolean }>;
+  };
+  const subFile = gist.files?.["subscribers.json"];
+  if (subFile?.truncated) throw new Error("Legacy Gist subscribers.json was truncated.");
+
+  const list = subFile?.content
+    ? await decryptLegacyGistList(subFile.content, env.NEWSLETTER_STORE_KEY)
+    : [];
+
+  let imported = 0;
+  const nowIso = new Date().toISOString();
+  for (const row of list) {
+    const email = typeof row.email === "string" ? row.email.trim().toLowerCase() : "";
+    if (!EMAIL_RE.test(email)) continue;
+    const confirmedAt = typeof row.confirmed === "string" && row.confirmed ? row.confirmed : null;
+    const status = confirmedAt || row.status === "confirmed" ? "confirmed" : "pending";
+    const subscribedAt = row.added || row.subscribed_at || confirmedAt || nowIso;
+    await db
+      .prepare(
+        `INSERT INTO newsletter_subscribers (email, status, subscribed_at, confirmed_at)
+         VALUES (?, ?, ?, ?)
+         ON CONFLICT(email) DO NOTHING`,
+      )
+      .bind(email, status, subscribedAt, confirmedAt)
+      .run();
+    imported++;
+  }
+
+  const sentFile = gist.files?.["sent.json"];
+  if (sentFile?.content && !sentFile.truncated) {
+    try {
+      const sent = JSON.parse(sentFile.content);
+      if (Array.isArray(sent)) {
+        await db
+          .prepare(
+            "INSERT INTO newsletter_state (key, value) VALUES ('sent_ids', ?) ON CONFLICT(key) DO NOTHING",
+          )
+          .bind(JSON.stringify(sent))
+          .run();
+      }
+    } catch {}
+  }
+
+  await db
+    .prepare(
+      "INSERT INTO newsletter_state (key, value) VALUES ('gist_migrated_at', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+    )
+    .bind(JSON.stringify({ at: nowIso, imported }))
+    .run();
+  return imported;
 }
 
 function escHtml(s: string): string {
@@ -142,6 +267,7 @@ export async function handleNewsletter(req: Request, env: Env): Promise<Response
   if (!db) throw new HttpError(503, "Newsletter database is not configured.");
   if (!secret) throw new HttpError(503, "Newsletter signing secret is not configured.");
   await ensureNewsletterSchema(db);
+  await migrateLegacyGistIfNeeded(env).catch(() => {});
 
   // --- POST /api/newsletter/subscribe ---
   if (method === "POST" && sub === "subscribe") {

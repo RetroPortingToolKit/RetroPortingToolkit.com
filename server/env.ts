@@ -35,6 +35,8 @@ export interface Env {
   DISCORD_GENERAL_CHANNEL_ID?: string;
   DISCORD_GUILD_ID?: string;
   NEWSLETTER_SECRET?: string;
+  NEWSLETTER_GIST_ID?: string;
+  NEWSLETTER_STORE_KEY?: string;
   NEWSLETTER_SMTP_HOST?: string;
   NEWSLETTER_SMTP_PORT?: string;
   NEWSLETTER_SMTP_USER?: string;
