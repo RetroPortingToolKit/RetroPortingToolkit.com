@@ -13,7 +13,7 @@ cat > "$APP_DIR/run.zsh" <<EOF
 #!/usr/bin/env zsh
 set -euo pipefail
 export DEVELOPER_DIR="/Library/Developer/CommandLineTools"
-export PATH="$(dirname "$NODE_BIN"):/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+export PATH="$(dirname "$NODE_BIN"):$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 [[ -f "$APP_DIR/config.env" ]] && source "$APP_DIR/config.env"
 export DISCORD_BOT_TOKEN="\$(security find-generic-password -s retroportingtoolkit-discord-bot -w)"
 export WIKI_BRIDGE_SECRET="\$(security find-generic-password -s retroportingtoolkit-wiki-bridge -w 2>/dev/null || echo "\$DISCORD_BOT_TOKEN")"
