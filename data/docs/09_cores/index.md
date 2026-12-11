@@ -66,6 +66,8 @@ GameCube, Wii U, 3DS, 3DO and 32X recompilers are in development and have no pub
 
 ## Which console uses which core?
 
+**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+
 Each public recompiler pins the cores below as submodules. A recompiler built on another one, such as the Sega CD on the Genesis or the Sony ZN-2 on PlayStation, also gets everything its base pulls in.
 
 | Recompiler | Console | Cores |
