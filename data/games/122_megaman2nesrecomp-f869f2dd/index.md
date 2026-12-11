@@ -1,21 +1,26 @@
 ---
-title: "Megaman 2 NES Recomp"
-desc: "Mega Man 2 (NES) static recompilation on NESRecomp (private)"
-kicker: "Community submission"
-tags: ["Community"]
-provenance: "community"
-repo: "https://github.com/mstan/MegaMan2NESRecomp"
-status: "Community submission"
-platform: "nes"
-links: [{"label":"Project on GitHub","href":"https://github.com/mstan/MegaMan2NESRecomp"}]
+title: Megaman 2 NES Recomp
+desc: Mega Man 2 (NES) static recompilation on NESRecomp (private)
+kicker: Community submission
+tags:
+  - Community
+provenance: community
+repo: https://github.com/mstan/MegaMan2NESRecomp
+status: Community submission
+platform: nes
+links:
+  - label: Project on GitHub
+    href: https://github.com/mstan/MegaMan2NESRecomp
 added: "2026-12-08"
-updated: "2026-12-10"
-submissionId: "f869f2dde6c15d14"
+updated: "2026-12-11"
+submissionId: f869f2dde6c15d14
 draft: false
-creator: {"github":"mstan","discord":"gamemaster"}
-cover: "./submission-1.png"
-release: "v1.0.1"
-download: "https://github.com/mstan/MegaMan2NESRecomp/releases/tag/v1.0.1"
+creator:
+  github: mstan
+  discord: gamemaster
+cover: ./submission-1.png
+release: v1.0.2
+download: https://github.com/mstan/MegaMan2NESRecomp/releases/tag/v1.0.2
 ---
 
 Mega Man 2 \(NES\) static recompilation on [NESRecomp](/hardware/nes) \(private\)
