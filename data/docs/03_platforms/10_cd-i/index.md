@@ -5,7 +5,7 @@ pageType: "project"
 tags: ["CD-i", "68000", "System ROM", "Research"]
 repos:
   - "https://github.com/mstan/cdirecomp"
-updated: "2026-08-30"
+updated: "2026-12-11"
 ---
 
 CD-i is a BIOS-focused research demo today.
@@ -59,3 +59,15 @@ Read it as a technical milestone, not a compatibility promise.
 - Hotel Mario only reaches an early intro path, with visual errors.
 - Gameplay does not work.
 - BIOS and system behavior are still the main problem.
+
+## Which shared cores does it use?
+
+cdirecomp pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
+
+- [68000: m68k-recomp-core](/docs/cores/m68k-recomp-core)
+- [Mods: recomp-mod-core](/docs/cores/recomp-mod-core)
+- [Saves: recomp-persistence-core](/docs/cores/recomp-persistence-core)
+- [Controls: recomp-input-core](/docs/cores/recomp-input-core)
+- [Diagnostics: recomp-diagnostics-core](/docs/cores/recomp-diagnostics-core)
+
+The Genesis and Saturn recompilers share the same 68000 core.

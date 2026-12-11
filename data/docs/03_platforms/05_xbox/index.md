@@ -7,7 +7,7 @@ repos:
   - "https://github.com/mstan/xboxllr"
   - "https://github.com/mstan/BlinxRecomp"
   - "https://github.com/mstan/JSRFRecomp"
-updated: "2026-11-04"
+updated: "2026-12-11"
 ---
 
 Original Xbox is an early beta.
@@ -106,3 +106,12 @@ xemu is a reference, not an independent check where code is shared. Real hardwar
 - Online play is not available yet.
 
 To start your own game, read the [XboxLLR README](https://github.com/mstan/xboxllr) and its build-tool guide. Send engine fixes upstream as pull requests.
+
+## Which shared cores does it use?
+
+xboxllr pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
+
+- [Discs: recomp-image-core](/docs/cores/recomp-image-core)
+- [Mods: recomp-mod-core](/docs/cores/recomp-mod-core)
+- [Saves: recomp-persistence-core](/docs/cores/recomp-persistence-core)
+- [Diagnostics: recomp-diagnostics-core](/docs/cores/recomp-diagnostics-core)

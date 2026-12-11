@@ -5,7 +5,7 @@ pageType: "project"
 tags: ["PlayStation", "MIPS R3000A", "GTE", "Overlays"]
 repos:
   - "https://github.com/mstan/psxrecomp"
-updated: "2026-08-30"
+updated: "2026-12-11"
 ---
 
 PlayStation is the strongest recomp path in this ecosystem today.
@@ -79,3 +79,18 @@ For a first serious attempt, PlayStation is the best place to learn the full sha
 - A generated game project still needs game-specific work.
 - HLE paths should be checked against the faithful low-level path.
 - Faithfulness is measured by behavior, not just by whether the game boots.
+
+## Which shared cores does it use?
+
+psxrecomp pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
+
+- [MIPS: mips-recomp-core](/docs/cores/mips-recomp-core)
+- [Discs: recomp-image-core](/docs/cores/recomp-image-core)
+- [Mods: recomp-mod-core](/docs/cores/recomp-mod-core)
+- [Saves: recomp-persistence-core](/docs/cores/recomp-persistence-core)
+- [Sound output: recomp-audio-core](/docs/cores/recomp-audio-core)
+- [Controls: recomp-input-core](/docs/cores/recomp-input-core)
+- [Diagnostics: recomp-diagnostics-core](/docs/cores/recomp-diagnostics-core)
+- [Picture: recomp-presentation-core](/docs/cores/recomp-presentation-core)
+
+The PSP and Sony ZN-2 recompilers share the same MIPS core.

@@ -1,15 +1,15 @@
 ---
 title: "Lineage and credit"
-summary: "How the projects in this fleet descend from each other: the framework the others were modelled on, the CPU cores several toolchains share, and the commit each game port pins."
+summary: "How the projects in this fleet descend from each other: the framework the others were modelled on, the shared cores several toolchains build on, and the commit each game port pins."
 pageType: "concept"
 tags: ["Lineage", "Credit", "Licensing"]
 repos:
   - "https://github.com/mstan/psxrecomp"
-  - "https://github.com/mstan/m68k-recomp-core"
-  - "https://github.com/mstan/z80-recomp-core"
-  - "https://github.com/mstan/recomp-ui"
+  - "https://github.com/RetroPortingToolKit/m68k-recomp-core"
+  - "https://github.com/RetroPortingToolKit/z80-recomp-core"
+  - "https://github.com/RetroPortingToolKit/recomp-ui"
   - "https://github.com/mstan/xboxllr"
-updated: "2026-11-04"
+updated: "2026-12-11"
 ---
 
 The toolchains here are not independent projects. One of them is the model the
@@ -43,13 +43,13 @@ The others name it as their model, by name, in their own documents.
 The copying is not only design. Every PlayStation game port builds its releases
 from a workflow copied out of psxrecomp, and the copy says so in its first line.
 
-## Two CPU cores are shared repositories now
+## The shared cores
 
-[m68k-recomp-core](https://github.com/mstan/m68k-recomp-core) is the Motorola
-68000 frontend. It did not start as a shared repository. The Genesis toolchain
-wrote it, the CD-i toolchain copied it, and the copy then went its own way.
+Work that every recompiler needed now lives in sixteen [shared cores](/docs/cores) in the RetroPortingToolKit organization. Most of them did not start as shared repositories. Each began inside one console's project, was copied into others, and was later pulled back out into one place.
 
-From [`PROVENANCE.md`](https://github.com/mstan/m68k-recomp-core/blob/main/PROVENANCE.md):
+[m68k-recomp-core](https://github.com/RetroPortingToolKit/m68k-recomp-core) is the clearest example. The Genesis toolchain wrote the Motorola 68000 frontend, the CD-i toolchain copied it, and the copy then went its own way.
+
+From [`PROVENANCE.md`](https://github.com/RetroPortingToolKit/m68k-recomp-core/blob/main/PROVENANCE.md):
 
 ```text title="PROVENANCE.md"
 The author-owned frontend originated in `segagenesisrecomp`. CD-i copied the
@@ -57,20 +57,21 @@ frontend from `segagenesisrecomp` commit `5aa0c4f` on 2026-05-28 and developed
 SCC68070/OS-9 behavior independently afterward.
 ```
 
-Both now consume the extracted repository, at `external/m68k-recomp-core`. The
-shared decoder and validator are byte-identical between the two pins. All the
-difference sits in the Genesis profile, which is the split the README asks for.
+Both now consume the extracted repository, and the Saturn recompiler uses it for its sound processor. [z80-recomp-core](https://github.com/RetroPortingToolKit/z80-recomp-core) does the same for the Zilog Z80, which is the main CPU of the Master System and Game Gear and the sound CPU of the Genesis.
 
-[z80-recomp-core](https://github.com/mstan/z80-recomp-core) does the same for
-the Zilog Z80, a chip that turns up in two different roles. On the Master System
-and Game Gear it is the console's main CPU. On the Genesis it drives the
-cartridge sound. Both toolchains pin the identical commit, which is also that
-repository's only commit.
+The other cores came out of the same consoles' projects:
 
-[recomp-ui](https://github.com/mstan/recomp-ui), the launcher and settings
-screen, began the same way, inside one console's project.
+- The feature cores (mods, discs, saves, sound output, controls, diagnostics and picture) were pulled out of whichever recompilers already did that job. Controls came from the Genesis recompiler, sound output from the NES and Genesis recompilers, and diagnostics from the SNES, Virtual Boy and Game Boy Advance recompilers. Each core's `PROVENANCE` file names its sources.
+- [sega-psg-core](https://github.com/RetroPortingToolKit/sega-psg-core), the Sega sound chip, came out of the Genesis and Master System recompilers.
+- [mips-recomp-core](https://github.com/RetroPortingToolKit/mips-recomp-core) came out of psxrecomp and is now shared with the PSP and Sony ZN-2 recompilers.
+- [powerpc-recomp-core](https://github.com/RetroPortingToolKit/powerpc-recomp-core) adapts [DolRecomp](https://github.com/ExpansionPak/DolRecomp) sources and keeps their GPL attribution.
+- [gc-dsp-core](https://github.com/RetroPortingToolKit/gc-dsp-core) carries imported Dolphin sources with their original notices.
 
-From [`README.md`](https://github.com/mstan/recomp-ui/blob/master/README.md):
+Two cores carry other authors' work and keep its license for that reason. [recomp-image-core](https://github.com/RetroPortingToolKit/recomp-image-core) includes disc reading fixes from Alexandros Mandravillis (Alexbeav) and Pegasus. [sega-psg-core](https://github.com/RetroPortingToolKit/sega-psg-core) includes rollback state work from Alex Vanderveen (TechnicallyComputers). Both stay PolyForm Noncommercial 1.0.0, the license those contributions arrived under. See [Licenses](/docs/fleet/licenses).
+
+[recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui), the launcher and settings screen, began the same way, inside one console's project.
+
+From [`README.md`](https://github.com/RetroPortingToolKit/recomp-ui/blob/master/README.md):
 
 ```text title="README.md"
 It is the reusable extraction of the SNES-recomp "launcher_ng" launcher,
@@ -125,7 +126,7 @@ repository, never in one of those copies.
 ## Source
 
 - psxrecomp as the named model: [`SNES_ACCURACY_BURNDOWN.md`](https://github.com/mstan/snesrecomp/blob/main/SNES_ACCURACY_BURNDOWN.md) and [`SNES_COSIM.md`](https://github.com/mstan/snesrecomp/blob/main/SNES_COSIM.md), [`NES_ACCURACY_BURNDOWN.md`](https://github.com/mstan/nesrecomp/blob/master/NES_ACCURACY_BURNDOWN.md) and [`docs/MULTITIER_PORT_PROPOSAL.md`](https://github.com/mstan/nesrecomp/blob/master/docs/MULTITIER_PORT_PROPOSAL.md), [`COSIM.md`](https://github.com/mstan/segagenesisrecomp/blob/master/COSIM.md), [`GBA_ACCURACY_BURNDOWN.md`](https://github.com/mstan/gbarecomp/blob/main/GBA_ACCURACY_BURNDOWN.md), [`ndsrecomp/README.md`](https://github.com/mstan/ndsrecomp/blob/main/README.md). The copied release workflow: [`TombaRecomp/.github/workflows/release.yml`](https://github.com/mstan/TombaRecomp/blob/master/.github/workflows/release.yml).
-- The shared cores: [`m68k-recomp-core/PROVENANCE.md`](https://github.com/mstan/m68k-recomp-core/blob/main/PROVENANCE.md) and [`README.md`](https://github.com/mstan/m68k-recomp-core/blob/main/README.md), [`z80-recomp-core/README.md`](https://github.com/mstan/z80-recomp-core/blob/main/README.md), [`recomp-ui/README.md`](https://github.com/mstan/recomp-ui/blob/master/README.md).
+- The shared cores: [`m68k-recomp-core/PROVENANCE.md`](https://github.com/RetroPortingToolKit/m68k-recomp-core/blob/main/PROVENANCE.md), each core's `README.md` and `LICENSE-SCOPE.md`, linked from its page under [Shared cores](/docs/cores), and [`recomp-ui/README.md`](https://github.com/RetroPortingToolKit/recomp-ui/blob/master/README.md).
 - The travelling parts: [`snesrecomp/THIRD_PARTY_ATTRIBUTION.md`](https://github.com/mstan/snesrecomp/blob/main/THIRD_PARTY_ATTRIBUTION.md), [`segagenesisrecomp/THIRD-PARTY-LICENSES.md`](https://github.com/mstan/segagenesisrecomp/blob/master/THIRD-PARTY-LICENSES.md).
 - The pins come from every `.gitmodules` file and every gitlink in the fleet, read together.
 - The Xbox credits: [`xboxllr/README.md`](https://github.com/mstan/xboxllr/blob/master/README.md) and the [XboxLLR announcement](/blog/introducing-xboxllr).

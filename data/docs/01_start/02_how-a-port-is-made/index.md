@@ -6,7 +6,7 @@ tags: ["Porting", "Pipeline", "Recompiler"]
 repos:
   - "https://github.com/mstan/psxrecomp"
   - "https://github.com/mstan/snesrecomp"
-updated: "2026-08-31"
+updated: "2026-12-11"
 ---
 
 A port starts with one exact game file. It ends as a normal program for a modern computer.
@@ -59,6 +59,8 @@ The translated game code still expects a console around it. It reads controllers
 The runtime is the library that stands in for the console. The native game code calls into it when it needs the machine around the game.
 
 That is why a port is not just generated C. It is translated game code plus a runtime that understands the original platform well enough to make the game behave.
+
+Many parts of a runtime are the same from one console to the next, such as saves, controls and sound output. Those parts are written once as [shared cores](/docs/cores) and used by many consoles.
 
 ## How is the result checked?
 

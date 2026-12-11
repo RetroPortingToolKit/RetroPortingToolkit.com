@@ -6,7 +6,7 @@ tags: ["Sega", "68000", "Dual CPU", "Audio", "Widescreen"]
 repos:
   - "https://github.com/mstan/segagenesisrecomp"
   - "https://github.com/mstan/smsggrecomp"
-updated: "2026-08-30"
+updated: "2026-12-11"
 ---
 
 Sega Genesis is an experimental recomp path.
@@ -73,3 +73,19 @@ That does not make widescreen impossible. It means the port has to change the ri
 - Z80 behavior is shared with another framework but used differently here.
 - Widescreen is per game, not a universal switch.
 - A successful build is only the start of bring-up.
+
+## Which shared cores does it use?
+
+segagenesisrecomp pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
+
+- [68000: m68k-recomp-core](/docs/cores/m68k-recomp-core)
+- [Z80: z80-recomp-core](/docs/cores/z80-recomp-core)
+- [Sega sound chip: sega-psg-core](/docs/cores/sega-psg-core)
+- [Mods: recomp-mod-core](/docs/cores/recomp-mod-core)
+- [Saves: recomp-persistence-core](/docs/cores/recomp-persistence-core)
+- [Sound output: recomp-audio-core](/docs/cores/recomp-audio-core)
+- [Controls: recomp-input-core](/docs/cores/recomp-input-core)
+- [Diagnostics: recomp-diagnostics-core](/docs/cores/recomp-diagnostics-core)
+- [Picture: recomp-presentation-core](/docs/cores/recomp-presentation-core)
+
+The Sega CD recompiler builds on this one and adds Discs. The Master System and Game Gear recompiler shares the Z80 and sound chip cores, and the CD-i and Saturn recompilers share the 68000 core.

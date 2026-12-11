@@ -6,7 +6,7 @@ tags: ["Sega", "Z80", "Flat step", "Accuracy"]
 repos:
   - "https://github.com/mstan/smsggrecomp"
   - "https://github.com/mstan/segagenesisrecomp"
-updated: "2026-08-30"
+updated: "2026-12-11"
 ---
 
 Master System and Game Gear share a useful recomp path.
@@ -70,3 +70,18 @@ This is a good example of a feature that is not only about one console. A useful
 - Mapper behavior and timing need game-by-game testing.
 - Some debug surfaces are still developer tools, not polished user features.
 - Genesis uses the Z80 work differently than Master System and Game Gear do.
+
+## Which shared cores does it use?
+
+smsggrecomp pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
+
+- [Z80: z80-recomp-core](/docs/cores/z80-recomp-core)
+- [Sega sound chip: sega-psg-core](/docs/cores/sega-psg-core)
+- [Mods: recomp-mod-core](/docs/cores/recomp-mod-core)
+- [Sound output: recomp-audio-core](/docs/cores/recomp-audio-core)
+- [Picture: recomp-presentation-core](/docs/cores/recomp-presentation-core)
+- [Saves: recomp-persistence-core](/docs/cores/recomp-persistence-core)
+- [Controls: recomp-input-core](/docs/cores/recomp-input-core)
+- [Diagnostics: recomp-diagnostics-core](/docs/cores/recomp-diagnostics-core)
+
+The Genesis recompiler shares the same Z80 and sound chip cores.

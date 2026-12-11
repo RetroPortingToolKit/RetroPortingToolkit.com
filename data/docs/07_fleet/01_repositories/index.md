@@ -8,16 +8,16 @@ repos:
   - "https://github.com/mstan/nesrecomp"
   - "https://github.com/mstan/snesrecomp"
   - "https://github.com/mstan/gbarecomp"
-  - "https://github.com/mstan/recomp-ui"
-  - "https://github.com/mstan/m68k-recomp-core"
-  - "https://github.com/mstan/z80-recomp-core"
+  - "https://github.com/RetroPortingToolKit/recomp-ui"
+  - "https://github.com/RetroPortingToolKit/m68k-recomp-core"
+  - "https://github.com/RetroPortingToolKit/z80-recomp-core"
   - "https://github.com/mstan/xboxllr"
-updated: "2026-11-04"
+updated: "2026-12-11"
 ---
 
 The fleet includes per-console projects, shared components and game ports. Each one is listed here with its role and the toolchain it belongs to. That attribution is usually the first fact you need, and no single repository states it. For what a console's toolchain does rather than where it lives, read the [platform pages](/docs/platforms).
 
-Three shared components turned up only by resolving relative submodule URLs: `m68k-recomp-core`, `z80-recomp-core` and `recomp-ui`. No listing in the fleet shows them, and nothing else on this site links to them.
+The shared components, including the sixteen [shared cores](/docs/cores), live in the [RetroPortingToolKit organization](https://github.com/RetroPortingToolKit). Each core has its own page describing what it does and who uses it.
 
 ## Per-console projects
 
@@ -38,14 +38,39 @@ Most of these are a recompiler and a runtime for one machine. A game port is a t
 
 ## Shared components
 
-Separately versioned repositories that other projects consume as git submodules. The first three are the ones no listing shows.
+Separately versioned repositories that other projects consume as git submodules. All of them live in the RetroPortingToolKit organization.
+
+### Shared cores
+
+The sixteen [shared cores](/docs/cores). The "Consumed by" column lists public recompilers only; a recompiler built on another one, such as segacdrecomp on segagenesisrecomp or zn2llr on psxrecomp, also gets its base's cores.
 
 | Repository | What it is | Consumed by |
 |---|---|---|
-| [mstan/m68k-recomp-core](https://github.com/mstan/m68k-recomp-core) | "Shared clean-room Motorola 68000-family static-recompiler frontend". A shared decoder, validator and annotation reader, plus two platform profiles, `genesis` and `scc68070`. Shipped as a source package, not a library, because it depends on consumer-owned headers | segagenesisrecomp, cdirecomp |
-| [mstan/z80-recomp-core](https://github.com/mstan/z80-recomp-core) | "Shared Zilog Z80 static-recompiler runtime contract and verified instruction semantics". The decoder and C emitter still live in smsggrecomp; this is the platform-neutral layer their output consumes | segagenesisrecomp, smsggrecomp |
-| [mstan/recomp-ui](https://github.com/mstan/recomp-ui) | "A shared, **console-agnostic launcher and in-game settings UI** for static-recompilation game ports." One Dear ImGui core, composed per console from a single profile row | 58 game ports across eight consoles |
-| [TechnicallyComputers/retcomm-rbengine](https://github.com/TechnicallyComputers/retcomm-rbengine) | Portable snapshot and rollback helpers used for save states and rewind | psxrecomp |
+| [RetroPortingToolKit/recomp-mod-core](https://github.com/RetroPortingToolKit/recomp-mod-core) | Mods. Mod packages, content identity checks and guarded activation with rollback. [Docs](/docs/cores/recomp-mod-core) | nesrecomp, snesrecomp, vbrecomp, gbcllr, gbarecomp, ndsrecomp, segagenesisrecomp, smsggrecomp, cdirecomp, saturnllr, psxrecomp, pspllr, xboxllr |
+| [RetroPortingToolKit/recomp-image-core](https://github.com/RetroPortingToolKit/recomp-image-core) | Discs. Read-only disc containers, tracks, sectors and ISO9660. [Docs](/docs/cores/recomp-image-core) | psxrecomp, segacdrecomp, saturnllr, xboxllr |
+| [RetroPortingToolKit/recomp-persistence-core](https://github.com/RetroPortingToolKit/recomp-persistence-core) | Saves. Native saves, atomic file writes and snapshot storage for save states and rewind. [Docs](/docs/cores/recomp-persistence-core) | Every public recompiler listed on [Shared cores](/docs/cores) |
+| [RetroPortingToolKit/recomp-audio-core](https://github.com/RetroPortingToolKit/recomp-audio-core) | Sound output. Buffering and resampling from the game to the host audio device. [Docs](/docs/cores/recomp-audio-core) | nesrecomp, gbarecomp, ndsrecomp, segagenesisrecomp, smsggrecomp, psxrecomp |
+| [RetroPortingToolKit/recomp-input-core](https://github.com/RetroPortingToolKit/recomp-input-core) | Controls. Controller selection, remapping and input settings. [Docs](/docs/cores/recomp-input-core) | nesrecomp, snesrecomp, vbrecomp, gbarecomp, ndsrecomp, wiillr, segagenesisrecomp, smsggrecomp, cdirecomp, saturnllr, psxrecomp |
+| [RetroPortingToolKit/recomp-diagnostics-core](https://github.com/RetroPortingToolKit/recomp-diagnostics-core) | Diagnostics. Loopback debug commands and bounded input recording and replay. [Docs](/docs/cores/recomp-diagnostics-core) | Every public recompiler listed on [Shared cores](/docs/cores) |
+| [RetroPortingToolKit/recomp-presentation-core](https://github.com/RetroPortingToolKit/recomp-presentation-core) | Picture. Image presentation, capture and frame pacing. [Docs](/docs/cores/recomp-presentation-core) | nesrecomp, gbarecomp, segagenesisrecomp, smsggrecomp, psxrecomp |
+| [RetroPortingToolKit/m68k-recomp-core](https://github.com/RetroPortingToolKit/m68k-recomp-core) | Motorola 68000 frontend with `genesis` and `scc68070` profiles. [Docs](/docs/cores/m68k-recomp-core) | segagenesisrecomp, cdirecomp, saturnllr |
+| [RetroPortingToolKit/z80-recomp-core](https://github.com/RetroPortingToolKit/z80-recomp-core) | Zilog Z80 runtime contract and verified instruction semantics. [Docs](/docs/cores/z80-recomp-core) | segagenesisrecomp, smsggrecomp |
+| [RetroPortingToolKit/sega-psg-core](https://github.com/RetroPortingToolKit/sega-psg-core) | The Sega sound chip used by the Master System, Game Gear and Genesis. [Docs](/docs/cores/sega-psg-core) | segagenesisrecomp, smsggrecomp |
+| [RetroPortingToolKit/mips-recomp-core](https://github.com/RetroPortingToolKit/mips-recomp-core) | R3000 MIPS instruction decoder and target classification. [Docs](/docs/cores/mips-recomp-core) | psxrecomp, pspllr |
+| [RetroPortingToolKit/arm-recomp-core](https://github.com/RetroPortingToolKit/arm-recomp-core) | ARM and Thumb decoding with per-console profiles. [Docs](/docs/cores/arm-recomp-core) | gbarecomp, ndsrecomp, wiillr |
+| [RetroPortingToolKit/sh2-recomp-core](https://github.com/RetroPortingToolKit/sh2-recomp-core) | SH-2 recompiler and execution core. [Docs](/docs/cores/sh2-recomp-core) | saturnllr |
+| [RetroPortingToolKit/powerpc-recomp-core](https://github.com/RetroPortingToolKit/powerpc-recomp-core) | PowerPC recompiler core for GameCube and Wii, adapted from DolRecomp. [Docs](/docs/cores/powerpc-recomp-core) | wiillr |
+| [RetroPortingToolKit/gc-wii-core](https://github.com/RetroPortingToolKit/gc-wii-core) | GameCube and Wii hardware: graphics and the other devices those consoles need. [Docs](/docs/cores/gc-wii-core) | wiillr |
+| [RetroPortingToolKit/gc-dsp-core](https://github.com/RetroPortingToolKit/gc-dsp-core) | The GameCube and Wii audio DSP. [Docs](/docs/cores/gc-dsp-core) | gc-wii-core |
+
+### Other shared components
+
+| Repository | What it is | Consumed by |
+|---|---|---|
+| [RetroPortingToolKit/recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) | "A shared, **console-agnostic launcher and in-game settings UI** for static-recompilation game ports." One Dear ImGui core, composed per console from a single profile row | Game ports across many consoles |
+| [RetroPortingToolKit/recomp-net](https://github.com/RetroPortingToolKit/recomp-net) | Portable delay-sync and rollback netcode library for recompilation hosts | nesrecomp, snesrecomp, vbrecomp, gbcllr, gbarecomp, segagenesisrecomp, psxrecomp |
+| [RetroPortingToolKit/rbengine](https://github.com/RetroPortingToolKit/rbengine) | "A platform agnostic rollback engine." Portable snapshot and rollback helpers used for save states and rewind. Formerly TechnicallyComputers/retcomm-rbengine | nesrecomp, snesrecomp, vbrecomp, gbarecomp, segagenesisrecomp, psxrecomp, gbrecompiled |
+| [RetroPortingToolKit/recomp-qa-panel](https://github.com/RetroPortingToolKit/recomp-qa-panel) | Shared native QA review panel for recomp titles | Developer builds |
 | [TechnicallyComputers/retcomm-catalog](https://github.com/TechnicallyComputers/retcomm-catalog) | JSON manifests of supported titles, downloaded by the RetComM Launcher independently of app updates. Twelve titles at the time of this survey, all PlayStation | The launcher, over HTTP |
 
 ## Game ports
@@ -170,24 +195,25 @@ Some repositories declare no submodules at all. The rest declare at least one, a
 
 | Component | Consumers | Who |
 |---|---|---|
-| [recomp-ui](https://github.com/mstan/recomp-ui) | Many gitlinks, plus vendored trees and broken declarations | Game ports on PlayStation, SNES, GBA, NES, Genesis and Virtual Boy |
+| [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) | Many gitlinks, plus vendored trees and broken declarations | Game ports on PlayStation, SNES, GBA, NES, Genesis and Virtual Boy |
 | [psxrecomp](https://github.com/mstan/psxrecomp) | 18 | The PlayStation ports, at path `psxrecomp` or `psxrecomp-v4` |
 | [gbarecomp](https://github.com/mstan/gbarecomp) | 14 | Every Game Boy Advance port |
 | [nesrecomp](https://github.com/mstan/nesrecomp) | 10 | Every NES port |
 | [snesrecomp](https://github.com/mstan/snesrecomp) | 7 gitlinks plus 1 vendored tree | Every SNES port |
 | [segagenesisrecomp](https://github.com/mstan/segagenesisrecomp) | 3 | Every Genesis port |
-| [m68k-recomp-core](https://github.com/mstan/m68k-recomp-core) | 2 | segagenesisrecomp and cdirecomp, both at `external/m68k-recomp-core` |
-| [z80-recomp-core](https://github.com/mstan/z80-recomp-core) | 2 | segagenesisrecomp and smsggrecomp, both at `external/z80-recomp-core` |
+| [m68k-recomp-core](https://github.com/RetroPortingToolKit/m68k-recomp-core) | 3 | segagenesisrecomp, cdirecomp and saturnllr |
+| [z80-recomp-core](https://github.com/RetroPortingToolKit/z80-recomp-core) | 2 | segagenesisrecomp and smsggrecomp |
+| The other fourteen [shared cores](/docs/cores) | 1 to 13 each | See the shared cores table above |
 | [smsggrecomp](https://github.com/mstan/smsggrecomp) | 2 | Both Sega 8-bit ports |
 | [vbrecomp](https://github.com/mstan/vbrecomp) | 1 | The Virtual Boy port |
-| [retcomm-rbengine](https://github.com/TechnicallyComputers/retcomm-rbengine) | 1 | psxrecomp, at `lib/retcomm-rbengine` |
+| [rbengine](https://github.com/RetroPortingToolKit/rbengine) | 7 | See the table above |
 | [xboxllr](https://github.com/mstan/xboxllr) | 2 | BlinxRecomp and JSRFRecomp |
 
 A shared component is not the same everywhere it is used. Three details.
 
 **recomp-ui is shared in intent and fanned out in practice.** Its 55 gitlinks pin 18 different commits. The closest is one commit behind its default branch, the furthest 231 behind. Two consumers point their submodule URL at a fork instead of the original, three suppress status reporting with `ignore = all`, and three pin a named feature branch.
 
-**The two CPU cores are in much better shape.** Both z80-recomp-core consumers pin the identical commit, which is that repository's only commit. The two m68k-recomp-core consumers are 14 commits apart on one line of development, with cdirecomp behind rather than forked. Their shared decoder and validator are byte-identical between the two pins. All the drift sits in the Genesis profile, which is the split that repository's README asks for.
+**The shared cores are pinned, not copied.** Each consumer pins a commit of the core as a submodule. A project that needs a change sends it to the core instead of keeping its own copy, so the next pin bump brings every console the same fix.
 
 **A vendored copy inside a game port is not the framework.** `PeriBluGaming/ToyStory2Recomp` and `Team-Resurgent/MegaManX-X` each carry a partial snapshot of a framework instead of a submodule, including older attribution files that say different things. For any statement about a framework, read the framework repository.
 
@@ -200,4 +226,4 @@ A shared component is not the same everywhere it is used. Three details.
 - The repository list, the toolchain attribution per game port and the canonical port layout come from each repository's `.gitmodules`, from the `*.pin` files used where a framework is not a submodule, and from each README.
 - The dependency map comes from every `.gitmodules` file and every gitlink in the fleet, read together.
 - Status quotations come from the README of the repository being quoted. Toolchain READMEs: [psxrecomp](https://github.com/mstan/psxrecomp/blob/master/README.md), [nesrecomp](https://github.com/mstan/nesrecomp/blob/master/README.md), [snesrecomp](https://github.com/mstan/snesrecomp/blob/main/README.md), [gbarecomp](https://github.com/mstan/gbarecomp/blob/main/README.md), [segagenesisrecomp](https://github.com/mstan/segagenesisrecomp/blob/master/README.md), [smsggrecomp](https://github.com/mstan/smsggrecomp/blob/main/README.md), [vbrecomp](https://github.com/mstan/vbrecomp/blob/master/README.md), [ndsrecomp](https://github.com/mstan/ndsrecomp/blob/main/README.md), [cdirecomp](https://github.com/mstan/cdirecomp/blob/master/README.md), [xboxllr](https://github.com/mstan/xboxllr/blob/master/README.md).
-- Shared component descriptions: [`m68k-recomp-core/README.md`](https://github.com/mstan/m68k-recomp-core/blob/main/README.md), [`z80-recomp-core/README.md`](https://github.com/mstan/z80-recomp-core/blob/main/README.md), [`recomp-ui/README.md`](https://github.com/mstan/recomp-ui/blob/master/README.md), [`retcomm-rbengine/README.md`](https://github.com/TechnicallyComputers/retcomm-rbengine/blob/main/README.md), [`retcomm-catalog/README.md`](https://github.com/TechnicallyComputers/retcomm-catalog/blob/main/README.md).
+- Shared component descriptions: each shared core's `README.md`, linked from its page under [Shared cores](/docs/cores), [`recomp-ui/README.md`](https://github.com/RetroPortingToolKit/recomp-ui/blob/master/README.md), [`rbengine/README.md`](https://github.com/RetroPortingToolKit/rbengine/blob/main/README.md), [`retcomm-catalog/README.md`](https://github.com/TechnicallyComputers/retcomm-catalog/blob/main/README.md).

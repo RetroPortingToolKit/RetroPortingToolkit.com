@@ -5,7 +5,7 @@ pageType: "project"
 tags: ["NES", "6502", "Mappers"]
 repos:
   - "https://github.com/mstan/nesrecomp"
-updated: "2026-08-30"
+updated: "2026-12-11"
 ---
 
 NES is a useful early toolchain to understand because the machine is small and the problems are easy to see.
@@ -68,3 +68,14 @@ Booting is only a milestone. Faithfulness still needs testing.
 - Mapper support is central, and not every mapper or game pattern is equally mature.
 - Some discovery still needs per-game configuration.
 - Correctness depends on testing, not just a successful build.
+
+## Which shared cores does it use?
+
+nesrecomp pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
+
+- [Mods: recomp-mod-core](/docs/cores/recomp-mod-core)
+- [Saves: recomp-persistence-core](/docs/cores/recomp-persistence-core)
+- [Sound output: recomp-audio-core](/docs/cores/recomp-audio-core)
+- [Controls: recomp-input-core](/docs/cores/recomp-input-core)
+- [Diagnostics: recomp-diagnostics-core](/docs/cores/recomp-diagnostics-core)
+- [Picture: recomp-presentation-core](/docs/cores/recomp-presentation-core)

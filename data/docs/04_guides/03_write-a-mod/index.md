@@ -11,7 +11,7 @@ repos:
   - "https://github.com/mstan/nesrecomp"
   - "https://github.com/mstan/snesrecomp"
   - "https://github.com/mstan/FaxanaduRecomp"
-updated: "2026-08-31"
+updated: "2026-12-11"
 ---
 
 A mod changes how a port behaves.
@@ -35,6 +35,8 @@ If you are only installing a mod, use the port's launcher or the port's own inst
 | Operation | The actual change the runtime applies, such as a guarded byte write, overlay, or built-in plugin toggle. |
 
 A feature is the user-facing unit. A package is the delivery unit. An operation is the low-level work.
+
+Ports apply mods through one shared core, [recomp-mod-core](/docs/cores/recomp-mod-core). It checks that a package is meant for this exact game, applies guarded writes to guest RAM and the loaded game image, and rolls the whole change back if any step fails. Because it is shared, a mod behaves the same way on every console that uses it.
 
 Do not make one package per checkbox unless the package really has only one feature.
 

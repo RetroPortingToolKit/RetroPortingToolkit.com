@@ -12,7 +12,7 @@ repos:
   - "https://github.com/mstan/smsggrecomp"
   - "https://github.com/mstan/ndsrecomp"
   - "https://github.com/mstan/cdirecomp"
-updated: "2026-08-31"
+updated: "2026-12-11"
 ---
 
 These are the words this site uses often.
@@ -218,6 +218,10 @@ Translating code while the game is running because the code was not available ea
 ### Save state
 
 A snapshot of the machine that can be restored later.
+
+### Shared core
+
+One job, such as saves, controls or a processor decoder, written once in its own repository and used by many recompilers as a submodule. See [Shared cores](/docs/cores).
 
 ### Static recompilation
 

@@ -12,7 +12,7 @@ repos:
   - "https://github.com/mstan/vbrecomp"
   - "https://github.com/mstan/cdirecomp"
   - "https://github.com/mstan/ndsrecomp"
-updated: "2026-08-30"
+updated: "2026-12-11"
 ---
 
 A toolchain is the developer side of a port.
@@ -56,6 +56,8 @@ Usually two things:
 The recompiler translates the original machine code into host code.
 
 The runtime models the console around that translated code: memory, video, audio, input, timing, storage, and other hardware behavior.
+
+You do not write all of the runtime yourself. Saves, controls, sound output, the picture, mods, disc reading and diagnostics already exist as [shared cores](/docs/cores), and so do decoders for processors that several consoles share. Pin the cores your console needs as submodules and spend your time on the parts that are new for that machine. When a core is missing something, add it to the core so every other console can use it too.
 
 A clean toolchain build only proves the tools compile. It does not prove a game works.
 

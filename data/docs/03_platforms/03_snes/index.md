@@ -7,7 +7,7 @@ repos:
   - "https://github.com/mstan/snesrecomp"
   - "https://github.com/mstan/SuperMarioWorldRecomp"
   - "https://github.com/mstan/MegaManXSNESRecomp"
-updated: "2026-08-30"
+updated: "2026-12-11"
 ---
 
 SNES is the next strongest recomp path after PlayStation.
@@ -70,3 +70,12 @@ That is the same philosophy described in [What are HLE and LLE?](/docs/concepts/
 - Enhancement chips vary by game and are not all equal.
 - Timing and interrupt behavior are advanced areas that need careful testing.
 - Some game support depends on strong per-game knowledge.
+
+## Which shared cores does it use?
+
+snesrecomp pins these [shared cores](/docs/cores) as submodules, so a fix in any of them reaches this console too:
+
+- [Mods: recomp-mod-core](/docs/cores/recomp-mod-core)
+- [Saves: recomp-persistence-core](/docs/cores/recomp-persistence-core)
+- [Controls: recomp-input-core](/docs/cores/recomp-input-core)
+- [Diagnostics: recomp-diagnostics-core](/docs/cores/recomp-diagnostics-core)
