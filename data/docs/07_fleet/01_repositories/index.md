@@ -12,7 +12,13 @@ repos:
   - "https://github.com/RetroPortingToolKit/m68k-recomp-core"
   - "https://github.com/RetroPortingToolKit/z80-recomp-core"
   - "https://github.com/mstan/xboxllr"
-updated: "2026-12-11"
+  - "https://github.com/mstan/gbcllr"
+  - "https://github.com/mstan/wiillr"
+  - "https://github.com/mstan/pspllr"
+  - "https://github.com/mstan/segacdrecomp"
+  - "https://github.com/mstan/saturnllr"
+  - "https://github.com/mstan/zn2llr"
+updated: "2026-12-12"
 ---
 
 The fleet includes per-console projects, shared components and game ports. Each one is listed here with its role and the toolchain it belongs to. That attribution is usually the first fact you need, and no single repository states it. For what a console's toolchain does rather than where it lives, read the [platform pages](/docs/platforms).
@@ -35,6 +41,12 @@ Most of these are a recompiler and a runtime for one machine. A game port is a t
 | [mstan/ndsrecomp](https://github.com/mstan/ndsrecomp) | Nintendo DS | Both DS processors lifted to C ahead of time and interleaved on one event scheduler | "Status: very early pre-alpha (v0.0.1)" |
 | [mstan/cdirecomp](https://github.com/mstan/cdirecomp) | CD-i | SCC68070 to C, recompiling and running the console's entire CD-RTOS system ROM rather than stubbing it | "Very early development" and "**Gameplay is not yet reachable.**" |
 | [mstan/xboxllr](https://github.com/mstan/xboxllr) | Original Xbox | x86 to C ahead of time, with no fallback interpreter, plus shared native console services set by low-level reference paths, a native title host and an Xbox-style launcher. Formerly xboxlle | "**XboxLLR is an early beta**" |
+| [mstan/gbcllr](https://github.com/mstan/gbcllr) | Game Boy, Game Boy Color | A shared engine with DMG and CGB machines and specialized native code. A linked, counted interpreter runs anything it has not covered. Titles pin an exact engine revision. Replaced an earlier gb-recompiled fork for the ports | "Coverage depends on the selected cartridge and qualified system profile." |
+| [mstan/wiillr](https://github.com/mstan/wiillr) | Wii | PowerPC code run as compiled code when its live identity matches, with a linked, counted interpreter for misses. IOS, DSP and graphics are host services | The engine carries no status banner. Its Mega Man 9 consumer says "Build success is separate from gameplay acceptance." |
+| [mstan/pspllr](https://github.com/mstan/pspllr) | PSP | Allegrex (MIPS) to C++, with a host runtime adapted from PPSSPP and a built-in interpreter for code not found ahead of time | "**PSPLLR is immature.**" |
+| [mstan/segacdrecomp](https://github.com/mstan/segacdrecomp) | Sega CD | A shared engine on top of segagenesisrecomp. Coordinates the main and sub 68000 and the Z80, with the CD drive, PCM, stamp graphics and backup RAM | The engine carries no status banner. Its Sonic CD consumer says "This is an early release." |
+| [mstan/saturnllr](https://github.com/mstan/saturnllr) | Saturn | A shared engine with SH-2 and 68000 translation from the shared cores, and counted fallbacks for every CPU | The engine carries no status banner. "Sonic R is the first retail consumer." |
+| [mstan/zn2llr](https://github.com/mstan/zn2llr) | Sony ZN-2 | The Sony ZN-2 arcade board on top of psxrecomp, with CAT702 security, a serial MCU model, ROM banking and EEPROM. Formerly sonyzn2 | "An early Sony ZN-2 recompilation framework" and "a **proof of concept**" |
 
 ## Shared components
 
@@ -191,18 +203,72 @@ Two public repositories. Each pins xboxllr as a submodule, at path `xboxlle` in 
 | [mstan/BlinxRecomp](https://github.com/mstan/BlinxRecomp) | The first publicly supported title. Owns the exact-revision bindings, mods and the tested framework pin |
 | [mstan/JSRFRecomp](https://github.com/mstan/JSRFRecomp) | Supports the USA standalone release and NTSC-U certificate revision 4 |
 
+### Game Boy and Game Boy Color, on gbcllr
+
+Four public repositories, all pinning gbcllr as a submodule at path `gbcllr`. The engine README also names a Pokémon Crystal port, and that repository is not public. These ports used a fork of gb-recompiled before they moved to the shared engine.
+
+| Repository | Note |
+|---|---|
+| [mstan/PokemonRedAndBlueRecomp](https://github.com/mstan/PokemonRedAndBlueRecomp) | One app for both cartridges. Kept its history from the gb-recompiled releases, up to v0.1.1 |
+| [mstan/PokemonYellowRecomp](https://github.com/mstan/PokemonYellowRecomp) | Optional Gen 2 mod that reads an original Pokémon Crystal cartridge |
+| [mstan/TetrisGBRecomp](https://github.com/mstan/TetrisGBRecomp) | Holds identity and presentation data only |
+| [mstan/SuperMarioLand2Recomp](https://github.com/mstan/SuperMarioLand2Recomp) | Widescreen and DX colour, with DX artwork by toruzz |
+
+### Wii, on wiillr
+
+Two public repositories, each pinning wiillr as a submodule at path `wiillr`.
+
+| Repository | Note |
+|---|---|
+| [mstan/wii-menu-recomp](https://github.com/mstan/wii-menu-recomp) | The Wii Menu as a native desktop application |
+| [mstan/MegaMan9Recomp](https://github.com/mstan/MegaMan9Recomp) | Mega Man 9 (USA), with optional DLC import |
+
+### PSP, on pspllr
+
+Two public repositories, each pinning pspllr as a submodule at path `engine`.
+
+| Repository | Note |
+|---|---|
+| [mstan/MaverickHunterXRecomp](https://github.com/mstan/MaverickHunterXRecomp) | The only game the engine runs |
+| [mstan/psp-xmb-recomp](https://github.com/mstan/psp-xmb-recomp) | The PSP system menu (XMB, firmware 6.61) |
+
+### Sega CD, on segacdrecomp
+
+One public repository, pinning segacdrecomp as a submodule at path `external/segacdrecomp`. It also pins smsggrecomp, for the Z80 generation frontend.
+
+| Repository | Note |
+|---|---|
+| [mstan/SonicCDRecomp](https://github.com/mstan/SonicCDRecomp) | The first consumer. Needs a US disc image and a Sega CD BIOS |
+
+### Saturn, on saturnllr
+
+Two public repositories, each pinning saturnllr as a submodule at path `saturnllr`.
+
+| Repository | Note |
+|---|---|
+| [mstan/SonicRRecomp](https://github.com/mstan/SonicRRecomp) | The first retail consumer |
+| [mstan/SaturnBIOSRecomp](https://github.com/mstan/SaturnBIOSRecomp) | The Saturn boot screen and system menu. Needs a BIOS and no disc |
+
+### Sony ZN-2, on zn2llr
+
+One public repository, pinning the engine as a submodule at path `sonyzn2`, the repository's former name.
+
+| Repository | Note |
+|---|---|
+| [mstan/TGMRecomp](https://github.com/mstan/TGMRecomp) | Tetris The Grand Master. The only supported title, and a proof of concept |
+
 ## What consumes what
 
 Some repositories declare no submodules at all. The rest declare at least one, and this table collapses every declaration to one row per shared component. It tells you how far a change to a shared repository reaches.
 
 | Component | Consumers | Who |
 |---|---|---|
-| [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) | Many gitlinks, plus vendored trees and broken declarations | Game ports on PlayStation, SNES, GBA, NES, Genesis and Virtual Boy |
-| [psxrecomp](https://github.com/mstan/psxrecomp) | 18 | The PlayStation ports, at path `psxrecomp` or `psxrecomp-v4` |
+| [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) | Many gitlinks, plus vendored trees and broken declarations | Game ports on PlayStation, SNES, GBA, NES, Genesis, Virtual Boy, Sega CD, Saturn and Sony ZN-2, plus the Game Boy and Wii engines |
+| [psxrecomp](https://github.com/mstan/psxrecomp) | 18 ports, plus 1 recompiler | The PlayStation ports, at path `psxrecomp` or `psxrecomp-v4`. zn2llr builds on it |
 | [gbarecomp](https://github.com/mstan/gbarecomp) | 14 | Every Game Boy Advance port |
 | [nesrecomp](https://github.com/mstan/nesrecomp) | 10 | Every NES port |
 | [snesrecomp](https://github.com/mstan/snesrecomp) | 7 gitlinks plus 1 vendored tree | Every SNES port |
-| [segagenesisrecomp](https://github.com/mstan/segagenesisrecomp) | 3 | Every Genesis port |
+| [segagenesisrecomp](https://github.com/mstan/segagenesisrecomp) | 3 ports, plus 2 recompilers | Every Genesis port. segacdrecomp builds on it, and saturnllr takes its release tools |
 | [m68k-recomp-core](https://github.com/RetroPortingToolKit/m68k-recomp-core) | 3 | segagenesisrecomp, cdirecomp and saturnllr |
 | [z80-recomp-core](https://github.com/RetroPortingToolKit/z80-recomp-core) | 2 | segagenesisrecomp and smsggrecomp |
 | The other fourteen [shared cores](/docs/cores) | 1 to 13 each | See the shared cores table above |
@@ -210,6 +276,12 @@ Some repositories declare no submodules at all. The rest declare at least one, a
 | [vbrecomp](https://github.com/mstan/vbrecomp) | 1 | The Virtual Boy port |
 | [rbengine](https://github.com/RetroPortingToolKit/rbengine) | 7 | See the table above |
 | [xboxllr](https://github.com/mstan/xboxllr) | 2 | BlinxRecomp and JSRFRecomp |
+| [gbcllr](https://github.com/mstan/gbcllr) | 4 | Every public Game Boy port |
+| [wiillr](https://github.com/mstan/wiillr) | 2 | The Wii Menu and Mega Man 9 |
+| [pspllr](https://github.com/mstan/pspllr) | 2 | Maverick Hunter X and the XMB, at path `engine` |
+| [segacdrecomp](https://github.com/mstan/segacdrecomp) | 1 | SonicCDRecomp |
+| [saturnllr](https://github.com/mstan/saturnllr) | 2 | SonicRRecomp and SaturnBIOSRecomp |
+| [zn2llr](https://github.com/mstan/zn2llr) | 1 | TGMRecomp, at its former path `sonyzn2` |
 
 A shared component is not the same everywhere it is used. Three details.
 

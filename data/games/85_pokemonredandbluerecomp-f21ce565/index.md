@@ -1,14 +1,15 @@
 ---
-title: "PokemonRedAndBlueRecomp"
-desc: "Pokémon Red & Blue recompiled for the Game Boy using a fork of gb-recompiled · Part of the R.A.I.D. community"
+title: "Pokémon Red and Blue"
+desc: "Pokémon Red and Blue on the shared GBCLLR Game Boy engine, with adaptive Fit to screen in the overworld."
 kicker: "Game Boy"
 tags: ["Community"]
 provenance: "community"
+platform: "game-boy"
 repo: "https://github.com/mstan/PokemonRedAndBlueRecomp"
 status: "Tech demo"
 links: [{"label":"Project on GitHub","href":"https://github.com/mstan/PokemonRedAndBlueRecomp"}]
 added: "2026-09-28"
-updated: "2026-12-06"
+updated: "2026-12-12"
 submissionId: "f21ce565d82554d4"
 draft: false
 creator: {"github":"mstan"}
@@ -17,23 +18,15 @@ download: "https://github.com/mstan/PokemonRedAndBlueRecomp/releases/tag/v0.2.0"
 group: "Game Boy"
 ---
 
-Pokémon Red & Blue recompiled for the Game Boy using a fork of gb-recompiled · Part of the R.A.I.D. community
+Pokémon Red and Blue run on [GBCLLR](/hardware/game-boy), the shared Game Boy and Game Boy Color engine. Both versions come from one repository.
 
 ## Project
 
-A static recompilation of Pokemon Red and Pokemon Blue \(Game Boy\) for native PC.
+The game first ran on a fork of gb-recompiled, with releases up to v0.1.1. It now builds against the pinned GBCLLR engine.
 
-This project uses gb-recompiled \(forked from arcanite24/gb-recompiled\) to translate the original Game Boy machine code into C, which is then compiled to a native x64 executable. The Game Boy's PPU, APU, and memory mapper are handled by the gb-recompiled runtime library.
+- Adaptive Fit to screen in the overworld, on by default for a fresh profile. Battles and menus keep their original presentation.
+- A cover-art launcher, input and audio settings, and in-game Mods on `Esc`.
+- Enhancements use native hooks and never modify your cartridge dump.
+- On first Play, the app looks for a save from the earlier release so you can keep your progress.
 
-Early working prototype. The game is playable from the title screen through the Elite Four, but this is not a finished product.
-
-- The game runs and is playable with both Red and Blue ROMs
-- Some animations may lag or chug slightly \(e.g., certain battle intro spirals\)
-- Minor visual glitches may occur in edge cases
-- Code paths not yet discovered by the static analyzer will fall back to an interpreter — this works but is slower than recompiled code
-- Audio works but may stutter briefly during animation-heavy scenes
-- Some animation-heavy scenes \(e.g., certain battle intro effects\) may experience frame drops
-- Audio may stutter briefly during heavy rendering
-- Undiscovered code paths fall back to interpreter \(logged to console\)
-- No link cable or printer support
-- Only tested with US/Europe ROM versions
+The current source has been built and checked on Windows. Full game content, connected play and long-session performance are still being checked.

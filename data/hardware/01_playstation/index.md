@@ -16,7 +16,7 @@ links:
   - { label: "Read: PSXRecomp overhaul on 1379.tech", href: "https://1379.tech/psxrecomp-overhauled-now-bios-tomba/" }
   - { label: "Watch: Tomba save states and rewind", href: "https://www.youtube.com/watch?v=L36ppNkuJG0" }
 verified: "2026-08-18"
-updated: "2026-08-31"
+updated: "2026-12-12"
 cover: "./mascot-room.webp"
 ---
 
@@ -35,6 +35,8 @@ Examples include [Spyro the Dragon](/games/openpete-spyro), [Xenogears](/games/x
 Core examples include [Tomba!](/games/tomba), [Tomba! 2](/games/tomba-2), [Mega Man X6](/games/mega-man-x6), and [Tsumu Light](/games/tsumu-light).
 
 The exact list should live in project repos. This page is here to explain the platform.
+
+Sony's [ZN-2 arcade board](/hardware/sony-zn-2) is close to a PlayStation inside, so its recompiler is built on top of PSXRecomp. [Tetris The Grand Master](/games/tetris-the-grand-master) is its first game.
 
 ## What PlayStation ports can add
 

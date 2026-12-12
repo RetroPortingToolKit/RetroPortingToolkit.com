@@ -9,7 +9,12 @@ repos:
   - "https://github.com/RetroPortingToolKit/z80-recomp-core"
   - "https://github.com/RetroPortingToolKit/recomp-ui"
   - "https://github.com/mstan/xboxllr"
-updated: "2026-12-11"
+  - "https://github.com/mstan/gbcllr"
+  - "https://github.com/mstan/pspllr"
+  - "https://github.com/mstan/segacdrecomp"
+  - "https://github.com/mstan/zn2llr"
+  - "https://github.com/mstan/wiillr"
+updated: "2026-12-12"
 ---
 
 The toolchains here are not independent projects. One of them is the model the
@@ -110,6 +115,24 @@ path it replaces. Its README credits
 its RAM-cache design. Its Windows builds use Phobos's
 Direct3D 11 renderer, which keeps its own GPLv3 terms.
 
+## Consoles built on top of another recompiler
+
+Two recompilers are built on a console's relative instead of starting from nothing, and both say so in their own documents.
+
+[segacdrecomp](https://github.com/mstan/segacdrecomp) sits on [segagenesisrecomp](https://github.com/mstan/segagenesisrecomp), the way the Sega CD hardware attaches to a Genesis. Its README says the Genesis project "provides the shared Genesis bus, VDP, audio and host code", and that its submodule pins select the 68000 and Z80 cores. The Sega CD machine code lives in segacdrecomp. The README also says the Genesis project's former Sega CD machine copy is retired separately.
+
+[zn2llr](https://github.com/mstan/zn2llr), formerly sonyzn2, is "built upon" [psxrecomp](https://github.com/mstan/psxrecomp). Its README says the underlying MIPS recompiler and shared runtime come from psxrecomp. The board audit says board-specific devices live in zn2llr, while PlayStation CPU, GTE, GPU and SPU mechanisms stay with psxrecomp.
+
+[saturnllr](https://github.com/mstan/saturnllr) borrows from the Genesis work in a smaller way. Its README says the Genesis dependency supplies its existing 68000 generator and release utilities at build time, with no Genesis runtime linked into Saturn.
+
+## Projects adapted from outside the fleet
+
+- **gb-recompiled.** The Game Boy ports first used a fork of [gb-recompiled](https://github.com/arcanite24/gb-recompiled) by arcanite24, a static recompiler for Game Boy and Game Boy Color ROMs that emits portable C projects with an SDL2 runtime. The ports then moved to [gbcllr](https://github.com/mstan/gbcllr), a shared engine. The move was for consistency with the rest of the ecosystem: the same launcher, settings, saves, rewind and mods. It was not because anything was wrong with gb-recompiled. The Pokémon Red and Blue README says its releases up to v0.1.1 are the earlier gb-recompiled builds, and gbcllr can import an older save and some older settings.
+- **PPSSPP.** [pspllr](https://github.com/mstan/pspllr)'s README says its host runtime is adapted from [PPSSPP](https://github.com/hrydgard/ppsspp). The runtime is derived from PPSSPP and is GPL-licensed, and adopted components keep their own per-file licenses.
+- **Dolphin.** [wiillr](https://github.com/mstan/wiillr) licensing says Dolphin-derived code retains its GPL-2.0-or-later notices. The [gc-dsp-core](https://github.com/RetroPortingToolKit/gc-dsp-core) it uses carries imported Dolphin sources, as described above.
+- **MAME.** The ZN-2 CAT702 and serial MCU providers adapt MAME sources at a pinned revision, and the MCU protocol model follows MAME's `znmcu.cpp`. The Z80 and QSound DSP code also adapts MAME sources. The saturnllr notices credit MAME's SCSP device for its envelope timing data and oscillator wave shapes. Each is listed in the project's third-party notices.
+- **DolRecomp.** [powerpc-recomp-core](https://github.com/RetroPortingToolKit/powerpc-recomp-core), used by wiillr, adapts [DolRecomp](https://github.com/ExpansionPak/DolRecomp), as described above.
+
 ## Every game port pins a commit
 
 A game port is a thin repository over one framework, joined by a git submodule
@@ -129,4 +152,5 @@ repository, never in one of those copies.
 - The shared cores: [`m68k-recomp-core/PROVENANCE.md`](https://github.com/RetroPortingToolKit/m68k-recomp-core/blob/main/PROVENANCE.md), each core's `README.md` and `LICENSE-SCOPE.md`, linked from its page under [Shared cores](/docs/cores), and [`recomp-ui/README.md`](https://github.com/RetroPortingToolKit/recomp-ui/blob/master/README.md).
 - The travelling parts: [`snesrecomp/THIRD_PARTY_ATTRIBUTION.md`](https://github.com/mstan/snesrecomp/blob/main/THIRD_PARTY_ATTRIBUTION.md), [`segagenesisrecomp/THIRD-PARTY-LICENSES.md`](https://github.com/mstan/segagenesisrecomp/blob/master/THIRD-PARTY-LICENSES.md).
 - The pins come from every `.gitmodules` file and every gitlink in the fleet, read together.
+- The newer consoles: [`gbcllr/README.md`](https://github.com/mstan/gbcllr/blob/main/README.md), [`PokemonRedAndBlueRecomp/README.md`](https://github.com/mstan/PokemonRedAndBlueRecomp/blob/master/README.md), [`pspllr/README.md`](https://github.com/mstan/pspllr/blob/main/README.md), [`segacdrecomp/README.md`](https://github.com/mstan/segacdrecomp/blob/main/README.md), [`saturnllr/THIRD_PARTY_NOTICES.md`](https://github.com/mstan/saturnllr/blob/main/THIRD_PARTY_NOTICES.md), [`zn2llr/docs/BOARD_AUDIT.md`](https://github.com/mstan/zn2llr/blob/master/docs/BOARD_AUDIT.md), [`zn2llr/THIRD_PARTY_NOTICES.md`](https://github.com/mstan/zn2llr/blob/master/THIRD_PARTY_NOTICES.md) and [`wiillr/LICENSING.md`](https://github.com/mstan/wiillr/blob/main/LICENSING.md).
 - The Xbox credits: [`xboxllr/README.md`](https://github.com/mstan/xboxllr/blob/master/README.md) and the [XboxLLR announcement](/blog/introducing-xboxllr).

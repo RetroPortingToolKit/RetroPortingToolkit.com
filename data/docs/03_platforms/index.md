@@ -4,7 +4,7 @@ summary: "Where each console toolchain stands, which ones are practical today, a
 sectionTitle: "Platforms"
 pageType: "reference"
 tags: ["Platforms"]
-updated: "2026-11-04"
+updated: "2026-12-12"
 ---
 
 These pages explain the console toolchains.
@@ -23,14 +23,20 @@ If you are trying your first port, start with the strongest path.
 - [NES](/docs/platforms/nes). A compact cartridge system where code discovery and mapper handling are the main lessons.
 - [Game Boy Advance](/docs/platforms/game-boy-advance). Experimental. Able to run games with enhancements, but still needs refinement.
 - [Sega Genesis](/docs/platforms/sega-genesis). Experimental two-CPU target. Useful for native 68000 work plus Z80 sound work.
+- [Game Boy and Game Boy Color](/docs/platforms/game-boy). Early. One shared engine with four public ports, still being qualified. Replaced an earlier gb-recompiled fork for consistency with the other consoles.
 - [Master System and Game Gear](/docs/platforms/master-system-game-gear). Experimental Z80 target. Useful for timing work, but not the first place to start.
 - [Nintendo DS](/docs/platforms/nintendo-ds). Early and experimental. Able to run commercial titles, but still needs optimization and refinement.
 - [Original Xbox](/docs/platforms/xbox). Early beta. Two public games and the Dashboard, built on a faithful low-level path with host-native replacements on top.
+- [Wii](/docs/platforms/wii). Early. The Wii Menu and Mega Man 9 run, and it does not play arbitrary Wii games.
+- [PSP](/docs/platforms/psp). Immature. One game, Mega Man Maverick Hunter X, plus the system menu.
+- [Sega CD](/docs/platforms/sega-cd). Early. Built on the Genesis recompiler, with Sonic CD as its first game.
+- [Saturn](/docs/platforms/saturn). Early. Sonic R and the Saturn BIOS menu run on two SH-2 CPUs and a 68000.
 
 ## Research
 
 - [CD-i](/docs/platforms/cd-i). Research path around full system ROM behavior, not a normal game-port route.
 - [Virtual Boy](/docs/platforms/virtual-boy). Focused experimental target for one narrow runtime.
+- [Sony ZN-2](/docs/platforms/sony-zn-2). Proof of concept for an arcade board built on the PlayStation recompiler. One title so far.
 
 ## How should I read these pages?
 

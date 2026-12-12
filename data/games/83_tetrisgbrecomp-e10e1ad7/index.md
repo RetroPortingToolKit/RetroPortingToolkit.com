@@ -1,14 +1,15 @@
 ---
-title: "TetrisGBRecomp"
-desc: "Tetris recompiled for the Game Boy using a fork of gb-recompiled · Part of the R.A.I.D. community"
+title: "Tetris"
+desc: "Game Boy Tetris on the shared GBCLLR engine, with palettes, screen effects, turbo, checkpoints and rewind."
 kicker: "Game Boy"
 tags: ["Community"]
 provenance: "community"
+platform: "game-boy"
 repo: "https://github.com/mstan/TetrisGBRecomp"
 status: "Playable alpha"
 links: [{"label":"Project on GitHub","href":"https://github.com/mstan/TetrisGBRecomp"}]
 added: "2026-09-28"
-updated: "2026-12-07"
+updated: "2026-12-12"
 submissionId: "e10e1ad7c15cb3d8"
 draft: false
 creator: {"github":"mstan"}
@@ -17,13 +18,13 @@ download: "https://github.com/mstan/TetrisGBRecomp/releases/tag/v0.1.1"
 group: "Game Boy"
 ---
 
-Tetris recompiled for the Game Boy using a fork of gb-recompiled · Part of the R.A.I.D. community
+Tetris runs on [GBCLLR](/hardware/game-boy), the shared Game Boy and Game Boy Color engine. The game repository holds only its identity and presentation data.
 
 ## Project
 
-Static recompilation of Tetris \(Game Boy\) for native PC. Built with the gb-recompiled engine and the shared recomp-ui launcher.
+- Choose your original cartridge in the launcher, then Play.
+- Palettes, screen effects, a frame border and an optional FPS counter, under Mods.
+- Hold Tab for 2x turbo. Controls can be rebound.
+- Checkpoints and rewind come from the engine.
 
-- All game modes \(A-Type, B-Type\)
-- Title screen, menus, demo/attract mode
-- Music and sound effects
-- recomp-ui launcher: ROM picker with CRC gate, settings/video/input overlay \(F1\)
+The original game uses a fixed 160 by 144 playfield and has no battery save, so there is no widescreen option.

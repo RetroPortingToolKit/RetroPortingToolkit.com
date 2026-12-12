@@ -10,7 +10,13 @@ repos:
   - "https://github.com/mstan/ndsrecomp"
   - "https://github.com/mstan/vbrecomp"
   - "https://github.com/mstan/segagenesisrecomp"
-updated: "2026-12-11"
+  - "https://github.com/mstan/gbcllr"
+  - "https://github.com/mstan/wiillr"
+  - "https://github.com/mstan/pspllr"
+  - "https://github.com/mstan/segacdrecomp"
+  - "https://github.com/mstan/saturnllr"
+  - "https://github.com/mstan/zn2llr"
+updated: "2026-12-12"
 ---
 
 Every license below was read from the license file itself, not from a README
@@ -44,6 +50,12 @@ copyright holder.
 | [mstan/vbrecomp](https://github.com/mstan/vbrecomp) | MIT | [`LICENSE`](https://github.com/mstan/vbrecomp/blob/master/LICENSE) | 53 lines: the MIT text plus an in-file `# Attribution` section |
 | [mstan/smsggrecomp](https://github.com/mstan/smsggrecomp) | **None** | no license file | README states the license is "Not yet declared" |
 | [mstan/xboxllr](https://github.com/mstan/xboxllr) | GPL-3.0-or-later | [`LICENSE`](https://github.com/mstan/xboxllr/blob/master/LICENSE) and [`LICENSE-SCOPE.md`](https://github.com/mstan/xboxllr/blob/master/LICENSE-SCOPE.md) | Covers owner-original source, subject to the scope file. Third-party work keeps its own terms |
+| [mstan/gbcllr](https://github.com/mstan/gbcllr) | MIT | [`LICENSE`](https://github.com/mstan/gbcllr/blob/main/LICENSE) | Holder `Copyright (c) 2026 gbcllr contributors`. The README says third-party components keep their own notices, listed in `THIRD_PARTY.md` |
+| [mstan/wiillr](https://github.com/mstan/wiillr) | GPL-3.0-or-later | [`LICENSE`](https://github.com/mstan/wiillr/blob/main/LICENSE) and [`LICENSING.md`](https://github.com/mstan/wiillr/blob/main/LICENSING.md) | Holder `Copyright (c) 2026 Matthew Stanley`. One independent annotation utility, in the Wii Menu repository, is PolyForm Noncommercial 1.0.0. Dolphin-derived code keeps its GPL-2.0-or-later notices |
+| [mstan/pspllr](https://github.com/mstan/pspllr) | **None** | no license file | No `LICENSE` at the root. The README says the host runtime is derived from PPSSPP and is GPL-licensed. Third-party notices are in `docs/licenses/` |
+| [mstan/segacdrecomp](https://github.com/mstan/segacdrecomp) | PolyForm Noncommercial 1.0.0 | [`LICENSE.md`](https://github.com/mstan/segacdrecomp/blob/main/LICENSE.md) and [`LICENSE-recompiler`](https://github.com/mstan/segacdrecomp/blob/main/LICENSE-recompiler) | The README also points to an ares notice for extracted code |
+| [mstan/saturnllr](https://github.com/mstan/saturnllr) | **None** | no license file | Only `THIRD_PARTY_NOTICES.md`, which credits MAME's SCSP device under BSD 3-Clause. The README has no license section |
+| [mstan/zn2llr](https://github.com/mstan/zn2llr) | PolyForm Noncommercial 1.0.0 | [`LICENSE`](https://github.com/mstan/zn2llr/blob/master/LICENSE) | Plus `THIRD_PARTY_NOTICES.md`, which credits adapted MAME sources. Formerly sonyzn2 |
 
 ## Shared services and components
 
@@ -95,6 +107,13 @@ These live in the [RetroPortingToolKit organization](https://github.com/RetroPor
 | [mstan/DKC2Recomp](https://github.com/mstan/DKC2Recomp) | MIT | `LICENSE` | `Copyright (c) 2026 DKC2 Port contributors`. An MIT game repo built on a PolyForm-NC framework |
 | [mstan/MetroidPrimeHuntersRecomp](https://github.com/mstan/MetroidPrimeHuntersRecomp) | MIT | `LICENSE` | Built on the MIT `ndsrecomp`, whose runner binary is GPL-3.0-or-later |
 | [mstan/MarioTennisVirtualBoyRecomp](https://github.com/mstan/MarioTennisVirtualBoyRecomp) | MIT | `LICENSE.md` | The grant is explicitly scoped. See below |
+| [mstan/wii-menu-recomp](https://github.com/mstan/wii-menu-recomp) | GPL-3.0-or-later | `LICENSE` | Plus `LICENSING.md`. Two standalone inspection files are PolyForm Noncommercial 1.0.0 |
+| [mstan/MegaMan9Recomp](https://github.com/mstan/MegaMan9Recomp) | GPL-3.0-or-later | `LICENSE` | Plus `LICENSING.md` |
+| [mstan/MaverickHunterXRecomp](https://github.com/mstan/MaverickHunterXRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | Plus `LICENSING.md`. The title hooks that compile into the runtime are GPL-3.0 |
+| [mstan/psp-xmb-recomp](https://github.com/mstan/psp-xmb-recomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | Plus `LICENSING.md`. Covers build scripts and documentation |
+| [mstan/SonicCDRecomp](https://github.com/mstan/SonicCDRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | Plus `PERMISSIONS.md` and `THIRD-PARTY-LICENSES.md` |
+| [mstan/SaturnBIOSRecomp](https://github.com/mstan/SaturnBIOSRecomp) | MIT | `LICENSE` | Holder `Copyright (c) 2026 Matthew Stanley` |
+| [mstan/TGMRecomp](https://github.com/mstan/TGMRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
 
 One more repository in the fleet carries a proprietary all rights reserved
 notice. That same file says the repository is meant to stay private, so this
@@ -121,6 +140,10 @@ This site does not state or imply a license for repositories that carry no licen
 **mstan, Game Gear, Master System, Genesis (5).** `SonicBlastGGRecomp`,
 `SonicTheHedgehogSMSRecomp`, `smsggrecomp`, `Sonic3AndKnucklesRecomp`,
 `SonicTheHedgehog2Recomp`.
+
+**mstan, Game Boy and Saturn (5).** `PokemonRedAndBlueRecomp`,
+`PokemonYellowRecomp`, `TetrisGBRecomp`, `SuperMarioLand2Recomp`,
+`SonicRRecomp`.
 
 **TechnicallyComputers (11).** `Bomberman-Fantasy-Race-Recomp`,
 `Bomberman-World-Recomp`, `BombermanPartyEditionRecomp`,

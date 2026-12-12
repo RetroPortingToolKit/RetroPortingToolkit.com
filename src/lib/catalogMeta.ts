@@ -149,6 +149,22 @@ const DUMP_MAP: Record<string, DumpRequirement> = {
   gamecube: { format: ".iso GameCube disc dump", consoleName: "GameCube" },
   dreamcast: { format: ".gdi or .cdi Dreamcast disc dump", consoleName: "Dreamcast" },
   psp: { format: ".iso PSP UMD dump", consoleName: "PSP" },
+  wii: { format: "original Wii game WAD or disc files", consoleName: "Wii" },
+  "sega-cd": {
+    format: ".cue/.bin Sega CD disc image",
+    consoleName: "Sega CD",
+    biosNote: "Sega CD ports also need your own legally dumped Sega CD BIOS.",
+  },
+  saturn: {
+    format: ".cue/.bin Saturn disc image",
+    consoleName: "Saturn",
+    biosNote: "Saturn ports also need your own legally dumped Saturn BIOS.",
+  },
+  "sony-zn-2": {
+    format: "original ZN-2 arcade ROM archive",
+    consoleName: "Sony ZN-2",
+    biosNote: "ZN-2 ports also need the board BIOS and sound firmware from your own boards.",
+  },
   "nintendo-switch": { format: "dumped Nintendo Switch game files", consoleName: "Nintendo Switch" },
 };
 

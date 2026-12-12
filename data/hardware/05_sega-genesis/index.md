@@ -16,7 +16,7 @@ links:
   - { label: "segagenesisrecomp + Sonic the Hedgehog tech demo (1379.tech)", href: "https://1379.tech/segagenesisrecomp-sonic-the-hedgehog-tech-demo/" }
   - { label: "SegaGenesisRecomp Gets Game #2: Sonic the Hedgehog 2 (1379.tech)", href: "https://1379.tech/segagenesisrecomp-gets-game-2-sonic-the-hedgehog-2/" }
 verified: "2026-08-18"
-updated: "2026-08-31"
+updated: "2026-12-12"
 cover: "./mascot-room.webp"
 ---
 
@@ -33,6 +33,8 @@ Public projects include [Sonic the Hedgehog](/games/sonic-the-hedgehog), [Sonic 
 Treat them as playable alpha projects. They are real ports, but each one still owns its own testing, bugs, and enhancement work.
 
 The exact state still belongs on each game page. The platform page is here to explain the ecosystem.
+
+The [Sega CD](/hardware/sega-cd) recompiler is built on top of this one, the same way the Sega CD plugged into a Genesis. [Sonic CD](/games/sonic-cd) is its first game.
 
 ## What Genesis ports can add
 
