@@ -1,18 +1,18 @@
 ---
 title: "CD-i"
-summary: "cdirecomp is a BIOS-focused research demo today: no commercial-game support claim, and only a rough Hotel Mario intro path has been shown."
+summary: "cdirecomp is CD-i research built around the real system ROM. Hotel Mario is its first game, a research preview with no complete campaign verified."
 pageType: "project"
 tags: ["CD-i", "68000", "System ROM", "Research"]
 repos:
   - "https://github.com/mstan/cdirecomp"
-updated: "2026-12-11"
+updated: "2026-12-12"
 ---
 
 CD-i is a BIOS-focused research demo today.
 
 [cdirecomp](https://github.com/mstan/cdirecomp) explores recompilation for a disc-based 68000 system where the system ROM matters before normal game-port work can be trusted.
 
-This is not a commercial-game platform yet. The current public proof is very narrow: it can barely reach the Hotel Mario intro, with visual errors. Gameplay does not work.
+The cdirecomp README calls it "development software". [HotelMarioRecomp](https://github.com/mstan/HotelMarioRecomp) is its first standalone game, released as a research preview. The real recompiled CD-RTOS BIOS boots the game, and selected native jobs speed up work that has been checked against the low-level reference.
 
 Treat this as machine research, not a route for starting your own playable port.
 
@@ -46,18 +46,19 @@ The safer path is to model the low-level behavior first, then build higher-level
 
 ## What is proven today?
 
-The proof point is BIOS and early boot research.
+The proof point is the real recompiled BIOS booting a commercial game.
 
-Hotel Mario reaching an intro is a useful sign, but it is not a playable-game claim. Visual errors remain, and gameplay does not work.
+Hotel Mario is playable as a research preview. Earlier input-driven checks cleared Hotel 1, stages 1 to 3. A separate two-player build reached partial early-game checkpoints.
+
+It is not a full compatibility claim. Every hotel, boss and ending, both player modes and restoring saved games are still open.
 
 Read it as a technical milestone, not a compatibility promise.
 
 ## What are the main limits?
 
 - This is research, not a recommended first port target.
-- No commercial game is supported today.
-- Hotel Mario only reaches an early intro path, with visual errors.
-- Gameplay does not work.
+- Hotel Mario is a research preview. No complete campaign is verified.
+- Audio quality and long-session reliability are not qualified.
 - BIOS and system behavior are still the main problem.
 
 ## Which shared cores does it use?

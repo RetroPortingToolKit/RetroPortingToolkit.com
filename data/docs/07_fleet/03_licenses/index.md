@@ -48,13 +48,13 @@ copyright holder.
 | [mstan/segagenesisrecomp](https://github.com/mstan/segagenesisrecomp) | PolyForm Noncommercial 1.0.0 | [`LICENSE-recompiler`](https://github.com/mstan/segagenesisrecomp/blob/master/LICENSE-recompiler) and [`LICENSE.md`](https://github.com/mstan/segagenesisrecomp/blob/master/LICENSE.md) | Two license files whose text is not the same. See below |
 | [mstan/ndsrecomp](https://github.com/mstan/ndsrecomp) | MIT | [`LICENSE`](https://github.com/mstan/ndsrecomp/blob/main/LICENSE) | Holder `Copyright (c) 2026 Matthew Stanley`. Covers the project's own source; the shipped `nds_runner` binary is a GPL-3.0-or-later combined work |
 | [mstan/vbrecomp](https://github.com/mstan/vbrecomp) | MIT | [`LICENSE`](https://github.com/mstan/vbrecomp/blob/master/LICENSE) | 53 lines: the MIT text plus an in-file `# Attribution` section |
-| [mstan/smsggrecomp](https://github.com/mstan/smsggrecomp) | **None** | no license file | README states the license is "Not yet declared" |
+| [mstan/smsggrecomp](https://github.com/mstan/smsggrecomp) | PolyForm Noncommercial 1.0.0 | [`LICENSE`](https://github.com/mstan/smsggrecomp/blob/main/LICENSE) | Plus `PERMISSIONS.md`, which allows voluntary donations and advertising revenue |
 | [mstan/xboxllr](https://github.com/mstan/xboxllr) | GPL-3.0-or-later | [`LICENSE`](https://github.com/mstan/xboxllr/blob/master/LICENSE) and [`LICENSE-SCOPE.md`](https://github.com/mstan/xboxllr/blob/master/LICENSE-SCOPE.md) | Covers owner-original source, subject to the scope file. Third-party work keeps its own terms |
 | [mstan/gbcllr](https://github.com/mstan/gbcllr) | MIT | [`LICENSE`](https://github.com/mstan/gbcllr/blob/main/LICENSE) | Holder `Copyright (c) 2026 gbcllr contributors`. The README says third-party components keep their own notices, listed in `THIRD_PARTY.md` |
 | [mstan/wiillr](https://github.com/mstan/wiillr) | GPL-3.0-or-later | [`LICENSE`](https://github.com/mstan/wiillr/blob/main/LICENSE) and [`LICENSING.md`](https://github.com/mstan/wiillr/blob/main/LICENSING.md) | Holder `Copyright (c) 2026 Matthew Stanley`. One independent annotation utility, in the Wii Menu repository, is PolyForm Noncommercial 1.0.0. Dolphin-derived code keeps its GPL-2.0-or-later notices |
-| [mstan/pspllr](https://github.com/mstan/pspllr) | **None** | no license file | No `LICENSE` at the root. The README says the host runtime is derived from PPSSPP and is GPL-licensed. Third-party notices are in `docs/licenses/` |
+| [mstan/pspllr](https://github.com/mstan/pspllr) | GPL-3.0 | [`LICENSE`](https://github.com/mstan/pspllr/blob/main/LICENSE) and [`LICENSING.md`](https://github.com/mstan/pspllr/blob/main/LICENSING.md) | Player builds link a patched, pinned PPSSPP (GPL-2.0-or-later), so the linked app is a GPL work. Files marked MIT stay MIT. Third-party notices are in `docs/licenses/` |
 | [mstan/segacdrecomp](https://github.com/mstan/segacdrecomp) | PolyForm Noncommercial 1.0.0 | [`LICENSE.md`](https://github.com/mstan/segacdrecomp/blob/main/LICENSE.md) and [`LICENSE-recompiler`](https://github.com/mstan/segacdrecomp/blob/main/LICENSE-recompiler) | The README also points to an ares notice for extracted code |
-| [mstan/saturnllr](https://github.com/mstan/saturnllr) | **None** | no license file | Only `THIRD_PARTY_NOTICES.md`, which credits MAME's SCSP device under BSD 3-Clause. The README has no license section |
+| [mstan/saturnllr](https://github.com/mstan/saturnllr) | PolyForm Noncommercial 1.0.0 | [`LICENSE`](https://github.com/mstan/saturnllr/blob/main/LICENSE) and [`LICENSING.md`](https://github.com/mstan/saturnllr/blob/main/LICENSING.md) | No GPL code. MAME's SCSP data is BSD 3-Clause, Musashi is MIT, and both keep their notices |
 | [mstan/zn2llr](https://github.com/mstan/zn2llr) | PolyForm Noncommercial 1.0.0 | [`LICENSE`](https://github.com/mstan/zn2llr/blob/master/LICENSE) | Plus `THIRD_PARTY_NOTICES.md`, which credits adapted MAME sources. Formerly sonyzn2 |
 
 ## Shared services and components
@@ -114,6 +114,41 @@ These live in the [RetroPortingToolKit organization](https://github.com/RetroPor
 | [mstan/SonicCDRecomp](https://github.com/mstan/SonicCDRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | Plus `PERMISSIONS.md` and `THIRD-PARTY-LICENSES.md` |
 | [mstan/SaturnBIOSRecomp](https://github.com/mstan/SaturnBIOSRecomp) | MIT | `LICENSE` | Holder `Copyright (c) 2026 Matthew Stanley` |
 | [mstan/TGMRecomp](https://github.com/mstan/TGMRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/DrMarioNesRecomp](https://github.com/mstan/DrMarioNesRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/DuckHuntNESRecomp](https://github.com/mstan/DuckHuntNESRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/FaxanaduRecomp](https://github.com/mstan/FaxanaduRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/GumshoeNESRecomp](https://github.com/mstan/GumshoeNESRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/LegendOfZeldaNESRecomp](https://github.com/mstan/LegendOfZeldaNESRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/Megaman3NESRecomp](https://github.com/mstan/Megaman3NESRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/MetroidNESRecomp](https://github.com/mstan/MetroidNESRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/YoshiNESRecomp](https://github.com/mstan/YoshiNESRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/YoshisCookieRecomp](https://github.com/mstan/YoshisCookieRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/MegaMan2NESRecomp](https://github.com/mstan/MegaMan2NESRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/MonsterPartyNESRecomp](https://github.com/mstan/MonsterPartyNESRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE.md` | |
+| [mstan/MegaManXSNESRecomp](https://github.com/mstan/MegaManXSNESRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/StarFoxSNESRecomp](https://github.com/mstan/StarFoxSNESRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/SuperMarioWorldRecomp](https://github.com/mstan/SuperMarioWorldRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/SuperMetroidRecomp](https://github.com/mstan/SuperMetroidRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/ZeldaAlttPSNESRecomp](https://github.com/mstan/ZeldaAlttPSNESRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/DragonBallZLegacyOfGokuRecomp](https://github.com/mstan/DragonBallZLegacyOfGokuRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/DragonBallZLegacyofGokuIIRecomp](https://github.com/mstan/DragonBallZLegacyofGokuIIRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/EmeraldRecomp](https://github.com/mstan/EmeraldRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/FireRedLeafGreenRecomp](https://github.com/mstan/FireRedLeafGreenRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/RubySapphireRecomp](https://github.com/mstan/RubySapphireRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/MarioKartSuperCircuitRecomp](https://github.com/mstan/MarioKartSuperCircuitRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/MegaManZeroRecomp](https://github.com/mstan/MegaManZeroRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/ShrekGBAVideoRecomp](https://github.com/mstan/ShrekGBAVideoRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/SuperMarioAdvance2Recomp](https://github.com/mstan/SuperMarioAdvance2Recomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/SuperMarioAdvance4Recomp](https://github.com/mstan/SuperMarioAdvance4Recomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/WarioWareTwistedRecomp](https://github.com/mstan/WarioWareTwistedRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/SonicBlastGGRecomp](https://github.com/mstan/SonicBlastGGRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/SonicTheHedgehogSMSRecomp](https://github.com/mstan/SonicTheHedgehogSMSRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/Sonic3AndKnucklesRecomp](https://github.com/mstan/Sonic3AndKnucklesRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE.md` | |
+| [mstan/PuyoPuyoRecomp](https://github.com/mstan/PuyoPuyoRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE.md` | |
+| [mstan/UmJammerLammyRecomp](https://github.com/mstan/UmJammerLammyRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/JerseyDevilRecomp](https://github.com/mstan/JerseyDevilRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/HotelMarioRecomp](https://github.com/mstan/HotelMarioRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [PeriBluGaming/ToyStory2Recomp](https://github.com/PeriBluGaming/ToyStory2Recomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | Required Notice lines limit it to the files `NOTICE.md` marks as original project code |
 
 One more repository in the fleet carries a proprietary all rights reserved
 notice. That same file says the repository is meant to stay private, so this
@@ -123,27 +158,9 @@ site does not name, link or describe it until its owner has been asked.
 
 This site does not state or imply a license for repositories that carry no license file.
 
-**mstan, Game Boy Advance (11).** `DragonBallZLegacyOfGokuRecomp`,
-`DragonBallZLegacyofGokuIIRecomp`, `EmeraldRecomp`, `FireRedLeafGreenRecomp`,
-`RubySapphireRecomp`, `MarioKartSuperCircuitRecomp`, `MegaManZeroRecomp`,
-`ShrekGBAVideoRecomp`, `SuperMarioAdvance2Recomp`, `SuperMarioAdvance4Recomp`,
-`WarioWareTwistedRecomp`.
-
-**mstan, NES (10).** `DrMarioNesRecomp`, `DuckHuntNESRecomp`, `FaxanaduRecomp`,
-`GumshoeNESRecomp`, `LegendOfZeldaNESRecomp`, `Megaman3NESRecomp`,
-`MetroidNESRecomp`, `SuperMarioBrosNESRecomp`, `YoshiNESRecomp`,
-`YoshisCookieRecomp`.
-
-**mstan, SNES (5).** `MegaManXSNESRecomp`, `StarFoxSNESRecomp`,
-`SuperMarioWorldRecomp`, `SuperMetroidRecomp`, `ZeldaAlttPSNESRecomp`.
-
-**mstan, Game Gear, Master System, Genesis (5).** `SonicBlastGGRecomp`,
-`SonicTheHedgehogSMSRecomp`, `smsggrecomp`, `Sonic3AndKnucklesRecomp`,
-`SonicTheHedgehog2Recomp`.
-
-**mstan, Game Boy and Saturn (5).** `PokemonRedAndBlueRecomp`,
-`PokemonYellowRecomp`, `TetrisGBRecomp`, `SuperMarioLand2Recomp`,
-`SonicRRecomp`.
+**mstan (7).** `PokemonRedAndBlueRecomp`, `PokemonYellowRecomp`,
+`TetrisGBRecomp`, `SuperMarioLand2Recomp`, `SonicRRecomp`,
+`SonicTheHedgehog2Recomp`, `DragonBallGTFinalBoutRecomp`.
 
 **TechnicallyComputers (11).** `Bomberman-Fantasy-Race-Recomp`,
 `Bomberman-World-Recomp`, `BombermanPartyEditionRecomp`,
@@ -152,45 +169,13 @@ This site does not state or imply a license for repositories that carry no licen
 `Metal-Slug-X-Recomp`, `Rampage---Through-Time-Recomp`,
 `Street-Fighter-Alpha-3-Recomp`, `TwistedMetal4Recomp`, `retcomm-catalog`.
 
-**Others (2).** `PeriBluGaming/ToyStory2Recomp`, `Team-Resurgent/MegaManX-X`.
+**Others (1).** `Team-Resurgent/MegaManX-X`.
 
-### Repositories that state the position themselves
+### When a README disagrees with the license file
 
-Several of them say so in the README. Where a project says it, the project is
-quoted.
-
-From [`README.md`](https://github.com/mstan/SonicBlastGGRecomp/blob/main/README.md):
-
-```text title="README.md"
-## License
-
-Not yet declared. Code in this repo is original. The *Sonic Blast* ROM and any
-data derived from it are **not** in this repo and are not licensed for
-redistribution.
-```
-
-From [`README.md`](https://github.com/mstan/StarFoxSNESRecomp/blob/main/README.md):
-
-```text title="README.md"
-## License
-
-Not yet declared. Original project code and vendored dependencies retain their
-respective ownership and licensing status. The *Star Fox* ROM and all data
-extracted from it are not part of this repository and are not licensed for
-redistribution.
-```
-
-[Team-Resurgent/MegaManX-X](https://github.com/Team-Resurgent/MegaManX-X) and
-[mstan/MegaManXSNESRecomp](https://github.com/mstan/MegaManXSNESRecomp) carry an
-identical third wording, adding that vendored dependencies under `third_party/`
-retain their own licenses.
-
-One repository uses a different phrase.
-[MetroidNESRecomp](https://github.com/mstan/MetroidNESRecomp)'s `README.md`
-calls the nesrecomp framework and its own game code "provided as-is for
-educational and research purposes". That sentence is MetroidNESRecomp's. The
-nesrecomp framework it names is PolyForm Noncommercial 1.0.0, so the phrase is
-not the framework's license text and does not apply to the rest of the fleet.
+Some README files still describe a different license position from the
+repository's license file. Read the license file. The table above lists each
+one.
 
 ## Where a headline license is narrower than it looks
 
@@ -474,6 +459,4 @@ not built packages.
 - [mstan/DKC2Recomp](https://github.com/mstan/DKC2Recomp): [`README.md`](https://github.com/mstan/DKC2Recomp/blob/main/README.md), [`THIRD_PARTY_NOTICES.md`](https://github.com/mstan/DKC2Recomp/blob/main/THIRD_PARTY_NOTICES.md)
 - [mstan/MarioTennisVirtualBoyRecomp](https://github.com/mstan/MarioTennisVirtualBoyRecomp): [`LICENSE.md`](https://github.com/mstan/MarioTennisVirtualBoyRecomp/blob/master/LICENSE.md)
 - [mstan/MegaManX6Recomp](https://github.com/mstan/MegaManX6Recomp): [`THIRD-PARTY-LICENSES/README.md`](https://github.com/mstan/MegaManX6Recomp/blob/master/THIRD-PARTY-LICENSES/README.md)
-- [mstan/SonicBlastGGRecomp](https://github.com/mstan/SonicBlastGGRecomp): [`README.md`](https://github.com/mstan/SonicBlastGGRecomp/blob/main/README.md)
-- [mstan/StarFoxSNESRecomp](https://github.com/mstan/StarFoxSNESRecomp): [`README.md`](https://github.com/mstan/StarFoxSNESRecomp/blob/main/README.md)
 - The shared components and cores: each repository's own `LICENSE`, linked in the table above, plus [`recomp-audio-core/LICENSE-SCOPE.md`](https://github.com/RetroPortingToolKit/recomp-audio-core/blob/main/LICENSE-SCOPE.md)

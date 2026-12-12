@@ -2,8 +2,8 @@
 title: "Pokémon Yellow"
 desc: "Pokémon Yellow on the shared GBCLLR Game Boy engine, with an optional Gen 2 mod that adds the 100 Johto Pokémon."
 kicker: "Game Boy"
-tags: ["Community"]
-provenance: "community"
+tags: ["Gen 2 mod", "Mods"]
+provenance: "core"
 platform: "game-boy"
 repo: "https://github.com/mstan/PokemonYellowRecomp"
 status: "Playable alpha"

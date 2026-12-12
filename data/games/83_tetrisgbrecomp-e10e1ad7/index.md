@@ -2,8 +2,8 @@
 title: "Tetris"
 desc: "Game Boy Tetris on the shared GBCLLR engine, with palettes, screen effects, turbo, checkpoints and rewind."
 kicker: "Game Boy"
-tags: ["Community"]
-provenance: "community"
+tags: ["Rewind", "Mods"]
+provenance: "core"
 platform: "game-boy"
 repo: "https://github.com/mstan/TetrisGBRecomp"
 status: "Playable alpha"

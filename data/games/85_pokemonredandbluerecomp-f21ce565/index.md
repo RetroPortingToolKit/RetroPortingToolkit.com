@@ -2,8 +2,8 @@
 title: "Pokémon Red and Blue"
 desc: "Pokémon Red and Blue on the shared GBCLLR Game Boy engine, with adaptive Fit to screen in the overworld."
 kicker: "Game Boy"
-tags: ["Community"]
-provenance: "community"
+tags: ["Adaptive widescreen", "Mods"]
+provenance: "core"
 platform: "game-boy"
 repo: "https://github.com/mstan/PokemonRedAndBlueRecomp"
 status: "Tech demo"

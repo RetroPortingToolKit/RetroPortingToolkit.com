@@ -2,8 +2,8 @@
 title: "Super Mario Land 2: 6 Golden Coins"
 desc: "Super Mario Land 2 on the shared GBCLLR Game Boy engine, with adaptive widescreen and optional DX color from the same cartridge."
 kicker: "Game Boy"
-tags: ["Community"]
-provenance: "community"
+tags: ["Adaptive widescreen", "DX color", "Mods"]
+provenance: "core"
 platform: "game-boy"
 repo: "https://github.com/mstan/SuperMarioLand2Recomp"
 status: "Playable alpha"

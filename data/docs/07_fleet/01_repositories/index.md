@@ -39,7 +39,7 @@ Most of these are a recompiler and a runtime for one machine. A game port is a t
 | [mstan/smsggrecomp](https://github.com/mstan/smsggrecomp) | Master System, Game Gear | One Z80 engine for both machines, the Game Gear being a platform flag rather than a fork | "**Status: early (v0.0.2) pre-release, expect bugs.**" |
 | [mstan/vbrecomp](https://github.com/mstan/vbrecomp) | Virtual Boy | NEC V810 to C, plus a runtime, a TCP debug server and a Beetle VB oracle harness. No V810 interpreter exists in the project at all | The framework carries no status banner. Its downstream port states "**Status: Playable.**" |
 | [mstan/ndsrecomp](https://github.com/mstan/ndsrecomp) | Nintendo DS | Both DS processors lifted to C ahead of time and interleaved on one event scheduler | "Status: very early pre-alpha (v0.0.1)" |
-| [mstan/cdirecomp](https://github.com/mstan/cdirecomp) | CD-i | SCC68070 to C, recompiling and running the console's entire CD-RTOS system ROM rather than stubbing it | "Very early development" and "**Gameplay is not yet reachable.**" |
+| [mstan/cdirecomp](https://github.com/mstan/cdirecomp) | CD-i | SCC68070 to C, recompiling and running the console's entire CD-RTOS system ROM rather than stubbing it | "This is development software." Hotel Mario is its first standalone game, and complete campaigns are not verified |
 | [mstan/xboxllr](https://github.com/mstan/xboxllr) | Original Xbox | x86 to C ahead of time, with no fallback interpreter, plus shared native console services set by low-level reference paths, a native title host and an Xbox-style launcher. Formerly xboxlle | "**XboxLLR is an early beta**" |
 | [mstan/gbcllr](https://github.com/mstan/gbcllr) | Game Boy, Game Boy Color | A shared engine with DMG and CGB machines and specialized native code. A linked, counted interpreter runs anything it has not covered. Titles pin an exact engine revision. Replaced an earlier gb-recompiled fork for the ports | "Coverage depends on the selected cartridge and qualified system profile." |
 | [mstan/wiillr](https://github.com/mstan/wiillr) | Wii | PowerPC code run as compiled code when its live identity matches, with a linked, counted interpreter for misses. IOS, DSP and graphics are host services | The engine carries no status banner. Its Mega Man 9 consumer says "Build success is separate from gameplay acceptance." |
@@ -93,7 +93,7 @@ Each game port is a thin layer over one toolchain: a CMake glue file, per-game r
 
 ### PlayStation, on psxrecomp
 
-Twenty repositories. Eighteen pin psxrecomp as a submodule, at path `psxrecomp` or `psxrecomp-v4`.
+Twenty-three repositories. Twenty-one pin psxrecomp as a submodule, at path `psxrecomp` or `psxrecomp-v4`.
 
 | Repository | Note |
 |---|---|
@@ -104,6 +104,9 @@ Twenty repositories. Eighteen pin psxrecomp as a submodule, at path `psxrecomp` 
 | [mstan/MegaManX5Recomp](https://github.com/mstan/MegaManX5Recomp) | |
 | [mstan/MegaManX6Recomp](https://github.com/mstan/MegaManX6Recomp) | The fleet's most heavily modded port, and the reason the mod package system exists |
 | [mstan/TsumuLightRecomp](https://github.com/mstan/TsumuLightRecomp) | |
+| [mstan/UmJammerLammyRecomp](https://github.com/mstan/UmJammerLammyRecomp) | Carries a game-specific HLE adapter for fast resource loading |
+| [mstan/DragonBallGTFinalBoutRecomp](https://github.com/mstan/DragonBallGTFinalBoutRecomp) | Online and LAN netplay through recomp-net |
+| [mstan/JerseyDevilRecomp](https://github.com/mstan/JerseyDevilRecomp) | |
 | [OpokXeno/xenogears-recomp](https://github.com/OpokXeno/xenogears-recomp) | Points both its psxrecomp and its recomp-ui submodules at that owner's own forks |
 | [PeriBluGaming/ToyStory2Recomp](https://github.com/PeriBluGaming/ToyStory2Recomp) | Declares no submodules. Carries a partial snapshot of the framework and a vendored copy of recomp-ui as a plain tree |
 | [Alexbeav/syphon-filter-2-recompiled](https://github.com/Alexbeav/syphon-filter-2-recompiled) | Declares no submodules, and ships a setup kit rather than a binary |
@@ -120,7 +123,7 @@ Twenty repositories. Eighteen pin psxrecomp as a submodule, at path `psxrecomp` 
 
 ### NES, on nesrecomp
 
-Ten repositories, all pinning nesrecomp as a submodule at path `nesrecomp`.
+Twelve repositories, all pinning nesrecomp as a submodule at path `nesrecomp`.
 
 | Repository | Note |
 |---|---|
@@ -134,6 +137,8 @@ Ten repositories, all pinning nesrecomp as a submodule at path `nesrecomp`.
 | [mstan/DuckHuntNESRecomp](https://github.com/mstan/DuckHuntNESRecomp) | |
 | [mstan/YoshiNESRecomp](https://github.com/mstan/YoshiNESRecomp) | |
 | [mstan/YoshisCookieRecomp](https://github.com/mstan/YoshisCookieRecomp) | |
+| [mstan/MegaMan2NESRecomp](https://github.com/mstan/MegaMan2NESRecomp) | Two-player co-op, and reads Mega Man 4 graphics and sounds from the player's own ROM |
+| [mstan/MonsterPartyNESRecomp](https://github.com/mstan/MonsterPartyNESRecomp) | Ships Cubivore10's Prototype Restoration as an optional mod |
 
 ### SNES, on snesrecomp
 
@@ -179,6 +184,7 @@ Fourteen repositories, all pinning gbarecomp as a submodule at path `gbarecomp`.
 | [mstan/SonicTheHedgehogRecomp](https://github.com/mstan/SonicTheHedgehogRecomp) | The reference Genesis port. Its README reports "530+ functions" generated and "Zero dispatch misses on GHZ" |
 | [mstan/SonicTheHedgehog2Recomp](https://github.com/mstan/SonicTheHedgehog2Recomp) | Has no runner of its own and reaches through the Sonic 1 repository to get to the submodule. The fleet's most heavily widescreen-configured port, at 46 injection sites |
 | [mstan/Sonic3AndKnucklesRecomp](https://github.com/mstan/Sonic3AndKnucklesRecomp) | Three games in one repository as three build modes, because the lock-on cartridge is the two smaller ones combined |
+| [mstan/PuyoPuyoRecomp](https://github.com/mstan/PuyoPuyoRecomp) | Pins segagenesisrecomp at path `segagenesisrecomp`. Takes the Japanese cartridge and carries a built-in English runtime translation |
 
 ### Master System and Game Gear, on smsggrecomp
 
@@ -193,6 +199,14 @@ Fourteen repositories, all pinning gbarecomp as a submodule at path `gbarecomp`.
 |---|---|---|---|
 | [mstan/MarioTennisVirtualBoyRecomp](https://github.com/mstan/MarioTennisVirtualBoyRecomp) | Virtual Boy | vbrecomp | The only vbrecomp port. Its license is scoped to build glue, CMake wiring and documentation only |
 | [mstan/MetroidPrimeHuntersRecomp](https://github.com/mstan/MetroidPrimeHuntersRecomp) | Nintendo DS | ndsrecomp | The only ndsrecomp port, and it consumes the framework through an `ndsrecomp.pin` file rather than a submodule |
+
+### CD-i, on cdirecomp
+
+One public repository, pinning cdirecomp as a submodule at path `cdirecomp`.
+
+| Repository | Note |
+|---|---|
+| [mstan/HotelMarioRecomp](https://github.com/mstan/HotelMarioRecomp) | Boots through the recompiled CD-RTOS BIOS, so the player supplies a BIOS dump as well as the disc |
 
 ### Original Xbox, on XboxLLR
 
