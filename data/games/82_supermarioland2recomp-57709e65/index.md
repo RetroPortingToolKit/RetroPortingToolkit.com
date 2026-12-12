@@ -1,11 +1,11 @@
 ---
 title: "SuperMarioLand2Recomp"
 desc: "Super Mario Land 2: 6 Golden Coins (Game Boy) static recompilation with adaptive widescreen and DX mods"
-kicker: "Community submission"
+kicker: "Game Boy"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/mstan/SuperMarioLand2Recomp"
-status: "Community submission"
+status: "Playable alpha"
 links: [{"label":"Project on GitHub","href":"https://github.com/mstan/SuperMarioLand2Recomp"}]
 added: "2026-09-28"
 updated: "2026-12-06"
@@ -15,6 +15,7 @@ creator: {"github":"mstan"}
 cover: "./submission-1.png"
 release: "v0.3.0"
 download: "https://github.com/mstan/SuperMarioLand2Recomp/releases/tag/v0.3.0"
+group: "Game Boy"
 ---
 
 Super Mario Land 2: 6 Golden Coins \(Game Boy\) static recompilation with adaptive widescreen and DX mods

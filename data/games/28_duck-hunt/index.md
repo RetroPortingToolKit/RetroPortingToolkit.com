@@ -19,6 +19,7 @@ added: "2026-04-10"
 cover: "/data/blog/20_nesrecomp-10-titles/DuckHuntRecomp_ALvjc1KEbx.png"
 release: "v1.3.0"
 download: "https://github.com/mstan/DuckHuntNESRecomp/releases/tag/v1.3.0"
+oses: ["windows"]
 ---
 
 Duck Hunt needs hardware most modern setups do not have: the Zapper light gun and a CRT television.

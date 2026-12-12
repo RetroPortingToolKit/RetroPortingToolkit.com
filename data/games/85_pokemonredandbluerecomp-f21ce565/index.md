@@ -1,11 +1,11 @@
 ---
 title: "PokemonRedAndBlueRecomp"
 desc: "Pokémon Red & Blue recompiled for the Game Boy using a fork of gb-recompiled · Part of the R.A.I.D. community"
-kicker: "Community submission"
+kicker: "Game Boy"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/mstan/PokemonRedAndBlueRecomp"
-status: "Community submission"
+status: "Tech demo"
 links: [{"label":"Project on GitHub","href":"https://github.com/mstan/PokemonRedAndBlueRecomp"}]
 added: "2026-09-28"
 updated: "2026-12-06"
@@ -14,6 +14,7 @@ draft: false
 creator: {"github":"mstan"}
 release: "v0.2.0"
 download: "https://github.com/mstan/PokemonRedAndBlueRecomp/releases/tag/v0.2.0"
+group: "Game Boy"
 ---
 
 Pokémon Red & Blue recompiled for the Game Boy using a fork of gb-recompiled · Part of the R.A.I.D. community

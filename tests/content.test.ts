@@ -2,6 +2,13 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { loadSiteData } from "@/lib/content";
+import {
+  detectFeatures,
+  detectOses,
+  detectOsesFromAssetNames,
+  dumpRequirementFor,
+  playabilityTier,
+} from "@/lib/catalogMeta";
 import { renderAtom, renderJsonFeed, renderRss } from "@/lib/feeds";
 import {
   absolutizeDocsMarkdown,
@@ -28,11 +35,49 @@ describe("site content corpus", () => {
     }
   });
 
-  it("maps every game platform to an existing hardware page", () => {
+  it("maps every game platform to an existing hardware page and assigns every game a console group and real playability status", () => {
     const platforms = new Set(data.hardware.map((h) => h.slug));
     for (const g of data.games) {
       if (g.platform) expect(platforms.has(g.platform), `game ${g.slug} -> ${g.platform}`).toBe(true);
+      expect(Boolean(g.platform || g.group), `game ${g.slug} has platform or group`).toBe(true);
+      expect((g.status || "").toLowerCase()).not.toBe("community submission");
     }
+  });
+
+  it("derives playability tiers, OS badges, features, and dump formats cleanly", () => {
+    expect(playabilityTier({ status: "Released" }).id).toBe("playable");
+    expect(playabilityTier({ status: "Playable alpha", download: "https://example.com" }).id).toBe("alpha");
+    expect(playabilityTier({ status: "Early alpha" }).id).toBe("early");
+    expect(playabilityTier({ status: "Tech demo" }).id).toBe("demo");
+
+    expect(
+      detectOsesFromAssetNames([
+        "Tomba-v1.0.1-windows-x64.zip",
+        "Tomba-v1.0.1-macos-arm64.dmg",
+        "Tomba-v1.0.1-linux-x86_64.AppImage",
+      ]),
+    ).toEqual(["windows", "macos", "linux"]);
+
+    expect(
+      detectOses({
+        title: "Demo",
+        desc: "Runs on Windows and macOS",
+        tags: [],
+        body: "",
+        oses: ["linux"],
+      }),
+    ).toEqual(["windows", "macos", "linux"]);
+
+    expect(
+      detectFeatures({
+        title: "Tomba!",
+        desc: "Adaptive widescreen, save states, rewind, and mod loader",
+        tags: [],
+        body: "",
+      }),
+    ).toEqual(["widescreen", "mods", "rewind"]);
+
+    expect(dumpRequirementFor("playstation").format).toContain(".bin/.cue");
   });
 
   it("sorts blog posts newest-first", () => {

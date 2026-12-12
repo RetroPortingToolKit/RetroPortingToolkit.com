@@ -19,6 +19,7 @@ added: "2026-05-05"
 cover: "/data/blog/19_journey-with-ai-and-recompilation/SonicTheHedgehog2Recomp_5jt992tJom.png"
 release: "v1.2.9"
 download: "https://github.com/mstan/SonicTheHedgehog2Recomp/releases/tag/v1.2.9"
+oses: ["windows"]
 ---
 
 Sonic the Hedgehog 2 runs through [SegaGenesisRecomp](/hardware/sega-genesis).

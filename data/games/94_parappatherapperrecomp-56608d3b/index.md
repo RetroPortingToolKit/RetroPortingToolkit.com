@@ -1,11 +1,11 @@
 ---
 title: "PaRappaTheRapperRecomp"
 desc: "a static recompilation of PaRappa the Rapper made with psxrecomp"
-kicker: "Community submission"
+kicker: "PlayStation"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/kirby1237/PaRappaTheRapperRecomp"
-status: "Community submission"
+status: "Playable alpha"
 platform: "playstation"
 links: [{"label":"Project on GitHub","href":"https://github.com/kirby1237/PaRappaTheRapperRecomp"}]
 added: "2026-10-08"
@@ -16,6 +16,7 @@ creator: {"github":"kirby1237","discord":"kirbygurll1237"}
 cover: "./submission-1.webp"
 release: "v0.1.1"
 download: "https://github.com/kirby1237/PaRappaTheRapperRecomp/releases/tag/v0.1.1"
+oses: ["windows","linux"]
 ---
 
 a static recompilation of PaRappa the Rapper made with [PSXRecomp](/hardware/playstation)

@@ -19,6 +19,7 @@ added: "2026-04-13"
 cover: "/data/blog/20_nesrecomp-10-titles/GumshoeRecomp_AjIBeqmNFw.png"
 release: "v1.6.0"
 download: "https://github.com/mstan/GumshoeNESRecomp/releases/tag/v1.6.0"
+oses: ["windows"]
 ---
 
 Gumshoe runs as a native PC game through [NESRecomp](/hardware/nes).

@@ -1,11 +1,11 @@
 ---
 title: "Lagoon Recomp"
 desc: "Lagoon returns on Windows with widescreen exploration, an in-game map and quality-of-life improvements. And apparently someone took a wrong turn on the way to another RPG… Bring your own clean USA ROM. No ROM is included."
-kicker: "Community submission"
+kicker: "Super Nintendo"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/rages4calm/LagoonSNESRecomp"
-status: "Community submission"
+status: "Playable alpha"
 platform: "super-nintendo"
 links: [{"label":"Project on GitHub","href":"https://github.com/rages4calm/LagoonSNESRecomp"}]
 added: "2026-10-22"
@@ -16,6 +16,7 @@ creator: {"github":"rages4calm","discord":"chrono.trigger"}
 cover: "./submission-1.png"
 release: "v0.6.12"
 download: "https://github.com/rages4calm/LagoonSNESRecomp/releases/tag/v0.6.12"
+oses: ["windows"]
 ---
 
 Lagoon returns on Windows with widescreen exploration, an in-game map and quality-of-life improvements. And apparently someone took a wrong turn on the way to another RPG… Bring your own clean USA ROM. No ROM is included.

@@ -1,11 +1,11 @@
 ---
 title: "Battle Arena Toshinden Recompiled"
 desc: "Battle Arena Toshinden is a Playstation 1 3D fighter that's been recompiled and enhanced with widescreen support, netplay, and selectors for two previously hidden characters: Gaia and Sho"
-kicker: "Community submission"
+kicker: "PlayStation"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/mstan/BattleArenaToshindenRecomp"
-status: "Community submission"
+status: "Playable alpha"
 platform: "playstation"
 links: [{"label":"Project on GitHub","href":"https://github.com/mstan/BattleArenaToshindenRecomp"}]
 added: "2026-09-17"
@@ -16,6 +16,7 @@ creator: {"github":"mstan","discord":"gameamster"}
 cover: "./submission-1.webp"
 release: "v0.1.5"
 download: "https://github.com/mstan/BattleArenaToshindenRecomp/releases/tag/v0.1.5"
+oses: ["windows","linux"]
 ---
 
 Battle Arena Toshinden is a Playstation 1 3D fighter that's been recompiled and enhanced with widescreen support, netplay, and selectors for two previously hidden characters: Gaia and Sho

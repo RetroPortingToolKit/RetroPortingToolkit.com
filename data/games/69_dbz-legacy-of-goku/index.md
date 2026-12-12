@@ -18,6 +18,7 @@ added: "2026-08-02"
 cover: "./legacy-of-goku-adaptive.webp"
 release: "v0.0.7"
 download: "https://github.com/mstan/DragonBallZLegacyOfGokuRecomp/releases/tag/v0.0.7"
+oses: ["windows"]
 ---
 
 The Legacy of Goku is an experimental [GBARecomp](/hardware/game-boy-advance) preview.

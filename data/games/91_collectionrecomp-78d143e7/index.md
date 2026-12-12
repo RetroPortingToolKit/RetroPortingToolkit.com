@@ -1,7 +1,7 @@
 ---
 title: "CollectionRecomp"
 desc: "A PC Port of Super Mario Collection via SNESRecomp."
-kicker: "Community submission"
+kicker: "Super Nintendo"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/SatellaGuyAlt/CollectionRecomp"

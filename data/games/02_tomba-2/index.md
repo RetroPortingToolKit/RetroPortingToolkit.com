@@ -17,6 +17,7 @@ added: "2026-07-03"
 cover: "./tomba-2.webp"
 release: "v0.3.7"
 download: "https://github.com/mstan/Tomba2Recomp/releases/tag/v0.3.7"
+oses: ["windows","linux"]
 ---
 
 Tomba! 2 follows [Tomba!](/games/tomba) into [PSXRecomp](/hardware/playstation) territory as a core project. It has experimental widescreen work, but culling and spawning are not fully handled yet, so treat the wider view as a preview.

@@ -1,11 +1,11 @@
 ---
 title: "TetrisGBRecomp"
 desc: "Tetris recompiled for the Game Boy using a fork of gb-recompiled · Part of the R.A.I.D. community"
-kicker: "Community submission"
+kicker: "Game Boy"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/mstan/TetrisGBRecomp"
-status: "Community submission"
+status: "Playable alpha"
 links: [{"label":"Project on GitHub","href":"https://github.com/mstan/TetrisGBRecomp"}]
 added: "2026-09-28"
 updated: "2026-12-07"
@@ -14,6 +14,7 @@ draft: false
 creator: {"github":"mstan"}
 release: "v0.1.1"
 download: "https://github.com/mstan/TetrisGBRecomp/releases/tag/v0.1.1"
+group: "Game Boy"
 ---
 
 Tetris recompiled for the Game Boy using a fork of gb-recompiled · Part of the R.A.I.D. community

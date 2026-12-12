@@ -7,6 +7,7 @@ import { isNewsRelease, pickRelease, releaseDecision } from "../scripts/release-
 import { compareFiles, releasesFromFeed } from "../scripts/github-web.mjs";
 import { changeReport, pageChanges } from "../scripts/site-changes.mjs";
 import { SITE } from "../src/lib/site";
+import { detectOsesFromAssetNames } from "../src/lib/catalogMeta";
 import { migrateLegacyGistIfNeeded } from "./newsletter";
 
 const BATCH_SIZE = 6; // Small per-tick slice keeps CPU well inside Cloudflare Workers Free Tier
@@ -140,10 +141,31 @@ export async function pollReleases(
     });
     if (decision !== "write" || !pick) continue;
 
+    let detectedOses: string[] = [];
+    if (ref.host === "github") {
+      try {
+        const headers: Record<string, string> = {
+          accept: "application/vnd.github+json",
+          "user-agent": "retroportingtoolkit-worker/2.0",
+        };
+        if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
+        const relRes = await fetch(
+          `https://api.github.com/repos/${ref.slug}/releases/tags/${encodeURIComponent(pick.tag)}`,
+          { headers },
+        );
+        if (relRes.ok) {
+          const relJson = (await relRes.json()) as { assets?: { name?: string }[] };
+          const names = (relJson.assets || []).map((a) => a.name || "").filter(Boolean);
+          detectedOses = detectOsesFromAssetNames(names);
+        }
+      } catch {}
+    }
+
     const nextFm = {
       ...fm,
       release: pick.tag,
       download: pick.url,
+      ...(detectedOses.length ? { oses: detectedOses } : {}),
       updated: (pick.date || todayIso()).slice(0, 10),
     };
     const nextRaw = buildFrontmatter(nextFm, body);

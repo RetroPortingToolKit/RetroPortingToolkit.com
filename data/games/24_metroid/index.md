@@ -19,6 +19,7 @@ added: "2026-04-03"
 cover: "/data/blog/20_nesrecomp-10-titles/MetroidNESRecomp_Csz3Tj0DhO.png"
 release: "v0.2.7"
 download: "https://github.com/mstan/MetroidNESRecomp/releases/tag/v0.2.7"
+oses: ["windows"]
 ---
 
 Metroid is an early [NESRecomp](/hardware/nes) proof for a larger action game.

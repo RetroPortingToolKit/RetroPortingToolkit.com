@@ -19,6 +19,7 @@ added: "2026-03-29"
 cover: "/data/blog/20_nesrecomp-10-titles/YoshiRecomp_IiG8QxDtHO.png"
 release: "v1.3.0"
 download: "https://github.com/mstan/YoshiNESRecomp/releases/tag/v1.3.0"
+oses: ["windows"]
 ---
 
 Yoshi runs as a native PC game through [NESRecomp](/hardware/nes).

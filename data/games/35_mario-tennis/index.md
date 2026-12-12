@@ -19,6 +19,7 @@ added: "2026-05-20"
 cover: "./title-screen-3x.png"
 release: "v0.3.0"
 download: "https://github.com/mstan/MarioTennisVirtualBoyRecomp/releases/tag/v0.3.0"
+oses: ["windows","linux"]
 ---
 
 Mario's Tennis is the public proof for [vbrecomp](/hardware/virtual-boy).

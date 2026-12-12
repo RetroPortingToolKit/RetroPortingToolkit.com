@@ -462,6 +462,7 @@ export function loadSiteData(root = process.cwd()): SiteData {
         creator: parseCreator(fm.creator),
         download: str(fm.download) || undefined,
         release: str(fm.release) || undefined,
+        oses: strList(fm.oses).length ? strList(fm.oses) : undefined,
         updates: parseUpdates(fm.updates),
         videoUrl: str(fm.videoUrl) || undefined,
         layout: fm.layout === "article" ? "article" : undefined,

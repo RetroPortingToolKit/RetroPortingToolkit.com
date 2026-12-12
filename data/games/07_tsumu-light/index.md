@@ -17,6 +17,7 @@ added: "2026-07-07"
 cover: "./boxart.webp"
 release: "v0.1.2"
 download: "https://github.com/mstan/TsumuLightRecomp/releases/tag/v0.1.2"
+oses: ["windows","linux"]
 ---
 
 Tsumu Light is a hamster-themed stacking puzzle game that only released in Japan.

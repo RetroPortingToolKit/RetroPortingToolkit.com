@@ -1,4 +1,5 @@
 ---
+import { OS_LABELS, type OsId } from "@/lib/catalogMeta";
 import type { CardMedia } from "@/lib/types";
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
 
 const { media, eager = false } = Astro.props;
 const look = media.look ?? media.kind;
+const searchBlob = `${media.title} ${media.group || ""} ${media.kicker || ""} ${media.desc || ""} ${media.release || ""} ${(media.features || []).join(" ")} ${(media.oses || []).join(" ")}`.toLowerCase();
 ---
 
 <a
@@ -18,6 +20,13 @@ const look = media.look ?? media.kind;
   data-added={media.added || ""}
   data-updated={media.updated || ""}
   data-title={media.title}
+  data-tier={media.tier || ""}
+  data-tier-rank={media.tierRank ?? 0}
+  data-oses={media.oses?.join(",") || ""}
+  data-features={media.features?.join(",") || ""}
+  data-provenance={media.provenance || ""}
+  data-download={media.hasDownload ? "1" : ""}
+  data-search={searchBlob}
 >
   <span class="tvcard-inner">
     <span class="tvcard-tilt">
@@ -55,6 +64,13 @@ const look = media.look ?? media.kind;
           </span>
         )}
         <span class="tvcard-desc">{media.desc}</span>
+        {look === "game" && media.oses && media.oses.length > 0 && (
+          <span class="tvcard-osrow" aria-label="Supported operating systems">
+            {media.oses.map((os) => (
+              <span class="tvcard-os">{OS_LABELS[os as OsId] ?? os}</span>
+            ))}
+          </span>
+        )}
       </span>
     </span>
   </span>

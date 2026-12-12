@@ -5,7 +5,7 @@ kicker: "PlayStation"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/elprogramadorloco-arch/agvg2-recomp"
-status: "Playable v0.1 "
+status: "Playable v0.1"
 links: [{"label":"Project on GitHub","href":"https://github.com/elprogramadorloco-arch/agvg2-recomp"}]
 added: "2026-10-03"
 updated: "2026-10-03"

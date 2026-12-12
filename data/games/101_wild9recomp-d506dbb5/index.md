@@ -1,11 +1,11 @@
 ---
 title: "Wild 9 Recompilation"
 desc: "Native PC port of the classic PlayStation 1 title `Wild 9`, powered by static recompilation. Features true widescreen, high-resolution rendering, PGXP correction, intro skipping, higher framerate support, multiple languages, controls and gameplay changes and an extensible mod system"
-kicker: "Community submission"
+kicker: "PlayStation"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/plinkr/Wild9Recomp"
-status: "Community submission"
+status: "Playable alpha"
 platform: "playstation"
 links: [{"label":"Project on GitHub","href":"https://github.com/plinkr/Wild9Recomp"}]
 added: "2026-10-18"
@@ -16,6 +16,7 @@ creator: {"github":"plinkr","discord":"plinkr"}
 cover: "./8c46df32775afcc338f82c9abe645cc2--.webp"
 release: "v0.2.4"
 download: "https://github.com/plinkr/Wild9Recomp/releases/tag/v0.2.4"
+oses: ["windows","macos","linux"]
 ---
 
 Native PC port of the classic PlayStation 1 title \`Wild 9\`, powered by static recompilation. Features true widescreen, high-resolution rendering, PGXP correction, intro skipping, higher framerate support, multiple languages, controls and gameplay changes and an extensible mod system

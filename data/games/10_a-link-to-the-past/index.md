@@ -17,6 +17,7 @@ added: "2026-05-19"
 cover: "./alttp-adaptive.webp"
 release: "v0.6.8"
 download: "https://github.com/mstan/ZeldaAlttPSNESRecomp/releases/tag/v0.6.8"
+oses: ["windows"]
 ---
 
 A Link to the Past is an early [SNESRecomp](/hardware/super-nintendo) core project. Its standout feature is adaptive widescreen: make the window wider and you see more of Hyrule.

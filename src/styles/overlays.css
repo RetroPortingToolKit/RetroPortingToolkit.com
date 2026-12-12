@@ -673,7 +673,6 @@
 .submit-recomp-link { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); font-size: 14px; white-space: nowrap; text-decoration: none; }
 .submit-recomp-link:hover { text-decoration: underline; }
 .hn-tab-head .submit-recomp-link { margin-left: auto; border-radius: 999px; background: var(--accent); color: white; padding: 10px 17px; font-weight: 500; }
-.hn-hero-actions .submit-recomp-link { align-self: center; padding: 12px 0; }
 .recomp-dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--hairline-2); border-radius: 24px; background: var(--bg); color: var(--ink); box-shadow: 0 24px 100px #0004; overflow-y: auto; margin: auto; }
 .recomp-dialog::backdrop { background: #0007; backdrop-filter: blur(8px); }
 .recomp-dialog-inner { padding: 44px 40px 32px; position: relative; }

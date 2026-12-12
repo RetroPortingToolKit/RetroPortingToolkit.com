@@ -19,6 +19,7 @@ added: "2026-03-15"
 cover: "./title-screen.png"
 release: "v2.5.1"
 download: "https://github.com/mstan/FaxanaduRecomp/releases/tag/v2.5.1"
+oses: ["windows"]
 ---
 
 Faxanadu was the [first commercial title](/blog/nesrecomp-4-titles) [NESRecomp](/hardware/nes) ever supported.

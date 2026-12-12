@@ -79,6 +79,7 @@ export interface Item {
   creator?: Creator;
   download?: string;
   release?: string;
+  oses?: string[];
   updates?: { date: string; text: string }[];
   videoUrl?: string;
   layout?: "article";
@@ -220,6 +221,13 @@ export interface CardMedia {
   weight?: number;
   added?: string;
   updated?: string;
+  tier?: string;
+  tierRank?: number;
+  oses?: string[];
+  features?: string[];
+  provenance?: "core" | "community";
+  hasDownload?: boolean;
+  release?: string;
 }
 
 export interface SearchEntry {

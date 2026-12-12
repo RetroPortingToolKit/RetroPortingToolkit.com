@@ -2,12 +2,24 @@
 import "@/styles/home.css";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Card from "@/components/Card.astro";
+import SubscribeBox from "@/components/SubscribeBox.astro";
 import { getSiteData, titleForCollection } from "@/lib/content";
 import { gameCards } from "@/lib/cards";
 
 const data = getSiteData();
 const cards = gameCards(data).sort((a, b) => (b.updated ?? "").localeCompare(a.updated ?? ""));
-const groups = [...new Set(cards.map((c) => c.group).filter((g): g is string => Boolean(g)))];
+
+// Order console dropdown by game count descending so primary ecosystems appear first.
+const groupCounts = new Map<string, number>();
+for (const c of cards) {
+  if (c.group) groupCounts.set(c.group, (groupCounts.get(c.group) ?? 0) + 1);
+}
+const groups = [...groupCounts.entries()]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .map(([label, count]) => ({ label, count }));
+
+const playableCount = cards.filter((c) => c.tier === "playable" || c.tier === "alpha").length;
+const downloadCount = cards.filter((c) => c.hasDownload).length;
 ---
 
 <BaseLayout title={titleForCollection("game")} activeNav="game" canonicalPath="/games">
@@ -19,29 +31,80 @@ const groups = [...new Set(cards.map((c) => c.group).filter((g): g is string => 
         <button type="button" class="submit-recomp-link" data-open-submit>Submit a recomp</button>
       </header>
       <p class="blog-tab-sub">
-        Game projects and community ports, from the core team and the community. You provide your own legally dumped game files; nothing here includes game data.
+        {cards.length} native ports and community projects across {groups.length} consoles ({playableCount} playable or playable alpha, {downloadCount} with downloads). You provide your own legally dumped game files.
       </p>
-      {groups.length > 1 && (
-        <div class="tab-controls">
+
+      <div class="catalog-toolbar" data-games-toolbar>
+        <div class="catalog-search-row">
+          <div class="catalog-search-wrap">
+            <svg class="catalog-search-icon" viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.6" />
+              <path d="M10.7 10.7 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              class="catalog-search-input"
+              placeholder="Filter games by title, console, feature (e.g. widescreen, rewind, PS1)…"
+              aria-label="Filter games"
+              data-games-search
+            />
+          </div>
+
           <label class="tab-control">
-            <span class="tab-control-label">Platform</span>
+            <span class="tab-control-label">Console</span>
             <select data-games-filter>
-              <option value="All">All</option>
-              {groups.map((label) => <option value={label}>{label}</option>)}
+              <option value="All">All consoles ({cards.length})</option>
+              {groups.map((g) => <option value={g.label}>{g.label} ({g.count})</option>)}
             </select>
           </label>
+
           <label class="tab-control">
-            <span class="tab-control-label">Sort by</span>
+            <span class="tab-control-label">Sort</span>
             <select data-games-sort>
               <option value="updated">Recently updated</option>
+              <option value="playable">Playability first</option>
               <option value="added">Recently added</option>
               <option value="name">Name (A to Z)</option>
             </select>
           </label>
         </div>
-      )}
+
+        <div class="catalog-pills-row">
+          <div class="catalog-pill-group" role="group" aria-label="Playability and feature filters">
+            <button type="button" class="catalog-pill" data-games-toggle="playable" aria-pressed="false">Playable now</button>
+            <button type="button" class="catalog-pill" data-games-toggle="download" aria-pressed="false">Has download</button>
+            <button type="button" class="catalog-pill" data-games-feature="widescreen" aria-pressed="false">Widescreen</button>
+            <button type="button" class="catalog-pill" data-games-feature="mods" aria-pressed="false">Mods</button>
+            <button type="button" class="catalog-pill" data-games-feature="rewind" aria-pressed="false">Rewind / Saves</button>
+            <button type="button" class="catalog-pill" data-games-feature="mouse" aria-pressed="false">Mouse aim</button>
+            <button type="button" class="catalog-pill" data-games-provenance="core" aria-pressed="false">Core team</button>
+          </div>
+          <div class="catalog-pill-group catalog-pill-group--os" role="group" aria-label="Operating system">
+            <span class="catalog-pill-label">OS</span>
+            <button type="button" class="catalog-pill is-active" data-games-os="all" aria-pressed="true">Any</button>
+            <button type="button" class="catalog-pill" data-games-os="windows" aria-pressed="false">Windows</button>
+            <button type="button" class="catalog-pill" data-games-os="macos" aria-pressed="false">macOS</button>
+            <button type="button" class="catalog-pill" data-games-os="linux" aria-pressed="false">Linux</button>
+            <button type="button" class="catalog-pill" data-games-os="android" aria-pressed="false">Android</button>
+          </div>
+        </div>
+      </div>
+
       <div class="tv-grid" data-games-grid>
         {cards.map((m, idx) => <Card media={m} eager={idx < 6} />)}
+      </div>
+
+      <div class="catalog-empty" data-games-empty hidden>
+        <p class="catalog-empty-title">No games match these filters yet.</p>
+        <p class="catalog-empty-sub">Try clearing a filter, or submit a community recomp repository.</p>
+        <div class="catalog-empty-actions">
+          <button type="button" class="hn-hero-cta hn-hero-cta--primary" data-games-reset>Reset filters</button>
+          <button type="button" class="submit-recomp-link" data-open-submit>Submit a recomp</button>
+        </div>
+      </div>
+
+      <div class="catalog-digest">
+        <SubscribeBox variant="inline" />
       </div>
     </div>
   </main>

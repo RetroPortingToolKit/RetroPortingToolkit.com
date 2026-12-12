@@ -22,6 +22,7 @@ updated: "2026-12-09"
 added: "2026-04-01"
 release: "v0.15.17"
 download: "https://github.com/mstan/SuperMarioWorldRecomp/releases/tag/v0.15.17"
+oses: ["windows"]
 ---
 
 Super Mario World was the first game [SNESRecomp](/hardware/super-nintendo) ever recompiled, and it is still the flagship core project.

@@ -17,6 +17,7 @@ added: "2026-07-29"
 cover: "/covers/warioware-sensors.jpg"
 release: "v0.0.3"
 download: "https://github.com/mstan/WarioWareTwistedRecomp/releases/tag/v0.0.3"
+oses: ["windows"]
 ---
 
 WarioWare: Twisted! shipped with a gyro sensor built into the cartridge. You played it by physically twisting the console.

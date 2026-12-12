@@ -5,6 +5,49 @@ import { COLLECTION_TITLE, getSiteData, pathFor, titleForCollection } from "@/li
 import { SITE } from "@/lib/site";
 
 const data = getSiteData();
+
+const paths = [
+  {
+    eyebrow: "For players",
+    title: "Play a native port",
+    desc: "Browse playable builds, check what legal game dump you need, and learn why recompilation beats emulation.",
+    links: [
+      { label: "Playable games", href: "/games?playable=1" },
+      { label: "What you need", href: "/docs/start/what-you-need" },
+      { label: "Is this emulation?", href: "/docs/start/is-this-emulation" },
+    ],
+  },
+  {
+    eyebrow: "For builders",
+    title: "Port a game yourself",
+    desc: "Pick a mature console toolchain, verify your build pipeline, and follow the port loop from first boot to release.",
+    links: [
+      { label: "Recomp your own game", href: "/docs/start/recomp-your-own-game" },
+      { label: "psxrecomp quickstart", href: "/docs/start/quickstart" },
+      { label: "Platform guides", href: "/docs/platforms" },
+    ],
+  },
+  {
+    eyebrow: "For AI-assisted porting",
+    title: "Work with coding agents",
+    desc: "Read the house invariants, co-simulation checks, and verification rituals built for agent-assisted recompilation.",
+    links: [
+      { label: "Agents start here", href: "/docs/agents/start-here" },
+      { label: "Shared cores", href: "/docs/cores" },
+      { label: "Verification rituals", href: "/docs/agents/verification-rituals" },
+    ],
+  },
+  {
+    eyebrow: "For contributors",
+    title: "Submit a port or edit docs",
+    desc: "List a GitHub/GitLab recomp in two minutes or edit shared docs directly with Discord sign-in.",
+    links: [
+      { label: "Submit a recomp", href: "/docs/start/submit-a-recomp" },
+      { label: "Contribute to docs", href: "/docs/start/contribute-to-docs" },
+      { label: "Open /admin editor", href: "/admin" },
+    ],
+  },
+];
 ---
 
 <BaseLayout title={titleForCollection("docs")} activeNav="docs" canonicalPath="/docs">
@@ -12,21 +55,25 @@ const data = getSiteData();
     <article class="docs-article docs-landing">
       <h1 class="docs-title">{COLLECTION_TITLE.docs}</h1>
       <p class="docs-lede">
-        This is the documentation for {SITE.title}: the shared vocabulary behind static recompilation, the techniques the toolchains have in common, and the map that says which repository to open next. Each section below is a different job, so start with the one that matches yours.
+        The documentation for {SITE.title}: how static recompilation works, how to play or build native ports, and which repository to open next. Pick the path that matches what you want to do.
       </p>
 
-      {data.docsQuickLinks.length > 0 && (
-        <ul class="docs-quicklinks">
-          {data.docsQuickLinks.map((link) => (
-            <li>
-              <a href={link.path} class="docs-quicklink">
-                <span class="docs-quicklink-label">{link.label}</span>
-                <span class="docs-quicklink-arrow" aria-hidden="true">&rarr;</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
+      <section class="docs-paths" aria-label="Choose your path">
+        {paths.map((p) => (
+          <div class="docs-path-card">
+            <span class="docs-path-eyebrow">{p.eyebrow}</span>
+            <h2 class="docs-path-title">{p.title}</h2>
+            <p class="docs-path-desc">{p.desc}</p>
+            <ul class="docs-path-links">
+              {p.links.map((l) => (
+                <li><a href={l.href}>{l.label} <span aria-hidden="true">&rarr;</span></a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <h2 class="docs-sections-heading">All sections</h2>
 
       <ul class="docs-cards">
         {data.docsSections.map((sec) => {

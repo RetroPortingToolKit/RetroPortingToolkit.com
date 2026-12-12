@@ -19,6 +19,7 @@ added: "2026-03-15"
 cover: "./char-sonic.webp"
 release: "v1.12.15"
 download: "https://github.com/mstan/SuperMarioBrosNESRecomp/releases/tag/v1.12.15"
+oses: ["windows","linux"]
 ---
 
 Super Mario Bros. runs here as a native PC program, rebuilt from the original game by [NESRecomp](/hardware/nes).

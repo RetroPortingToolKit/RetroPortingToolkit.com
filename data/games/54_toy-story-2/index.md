@@ -17,6 +17,7 @@ added: "2026-07-29"
 cover: "./toystory2-gameplay.webp"
 release: "v0.6.1"
 download: "https://github.com/PeriBluGaming/ToyStory2Recomp/releases/tag/v0.6.1"
+oses: ["windows","macos","linux"]
 ---
 
 ToyStory2Recomp is a community project by PeriBluGaming.

@@ -1,11 +1,11 @@
 ---
 title: "FZeroSNESRecomp"
 desc: "A community game project. See the source repository for details and current progress."
-kicker: "Community submission"
+kicker: "Super Nintendo"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/mstan/FZeroSNESRecomp"
-status: "Community submission"
+status: "Playable"
 links: [{"label":"Project on GitHub","href":"https://github.com/mstan/FZeroSNESRecomp"}]
 added: "2026-09-27"
 updated: "2026-12-08"
@@ -15,6 +15,8 @@ creator: {"github":"mstan"}
 cover: "./submission-1.png"
 release: "v2.1.3"
 download: "https://github.com/RetroPortingToolKit/F-ZeroForever/releases/tag/v2.1.3"
+platform: "super-nintendo"
+oses: ["windows"]
 ---
 
 A community game project. See the source repository for details and current progress.

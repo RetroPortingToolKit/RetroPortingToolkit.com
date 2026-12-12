@@ -20,6 +20,7 @@ added: "2026-07-15"
 cover: "./starfox-title.png"
 release: "v0.3.4"
 download: "https://github.com/mstan/StarFoxSNESRecomp/releases/tag/v0.3.4"
+oses: ["windows"]
 ---
 
 Star Fox is a hidden [SNESRecomp](/hardware/super-nintendo) development preview.

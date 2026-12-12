@@ -20,6 +20,7 @@ updated: "2026-11-27"
 added: "2026-07-06"
 release: "v1.0.37"
 download: "https://github.com/mstan/MegaManX4Recomp/releases/tag/v1.0.37"
+oses: ["windows","linux"]
 ---
 
 The X series hit PlayStation with X4, and [PSXRecomp](/hardware/playstation) picks the story up right there. It sits alongside [Mega Man X5](/games/mega-man-x5) and [Mega Man X6](/games/mega-man-x6) in the framework's run of Capcom titles.

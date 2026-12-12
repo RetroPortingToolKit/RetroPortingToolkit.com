@@ -3,31 +3,31 @@ interface Props {
   variant?: "inline" | "corner";
 }
 const { variant = "inline" } = Astro.props;
+const inputId = `subscribe-email-${variant}`;
 ---
 
 {variant === "inline" ? (
   <section class="subscribe" aria-label="Email updates">
-    <h2 class="subscribe-title">Get new posts by email</h2>
+    <h2 class="subscribe-title">Get new native ports by email</h2>
     <p class="subscribe-sub">
-      Low volume — only when there is something worth reading. Prefer a feed reader?{" "}
+      Low volume — only when new ports, consoles, or major build logs ship. Prefer a feed reader?{" "}
       <a href="/rss.xml">RSS</a> · <a href="/atom.xml">Atom</a>
     </p>
     <form class="subscribe-form" data-subscribe-form novalidate>
-      <label class="subscribe-label">
-        <span class="sr-only">Email address</span>
-        <div class="subscribe-row">
-          <input
-            type="email"
-            name="email"
-            required
-            autocomplete="email"
-            placeholder="you@example.com"
-            class="subscribe-input"
-          />
-          <input type="text" name="company" tabindex="-1" autocomplete="off" class="subscribe-hp" aria-hidden="true" />
-          <button type="submit" class="subscribe-button">Subscribe</button>
-        </div>
-      </label>
+      <label class="subscribe-label" for={inputId}>Email address</label>
+      <div class="subscribe-row">
+        <input
+          id={inputId}
+          type="email"
+          name="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+          class="subscribe-input"
+        />
+        <input type="text" name="company" tabindex="-1" autocomplete="off" class="subscribe-hp" aria-hidden="true" />
+        <button type="submit" class="subscribe-button">Subscribe</button>
+      </div>
       <p class="subscribe-done" data-subscribe-status hidden></p>
       <p class="subscribe-error" data-subscribe-error hidden></p>
     </form>

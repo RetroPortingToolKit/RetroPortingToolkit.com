@@ -17,6 +17,7 @@ added: "2026-07-21"
 cover: "./boxart.webp"
 release: "v0.3.17"
 download: "https://github.com/TechnicallyComputers/MastersOfTerasKasiRecomp/releases/tag/v0.3.17"
+oses: ["windows","macos","linux"]
 ---
 
 MastersOfTerasKasiRecomp is a community project by TechnicallyComputers.

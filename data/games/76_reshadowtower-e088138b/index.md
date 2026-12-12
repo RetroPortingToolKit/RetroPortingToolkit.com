@@ -1,11 +1,11 @@
 ---
 title: "Shadow Tower"
 desc: "An experimental Shadow Tower recompilation for Linux and Windows x64. Mouse look, WASD, upscaled rendering, and sharper texture filtering."
-kicker: "Community submission"
+kicker: "PlayStation"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/JFryy/reshadowtower"
-status: "Community submission"
+status: "Playable alpha"
 links: [{"label":"Project on GitHub","href":"https://github.com/JFryy/reshadowtower"}]
 added: "2026-09-19"
 updated: "2026-11-29"
@@ -15,6 +15,8 @@ creator: {"github":"JFryy"}
 cover: "./submission-1.webp"
 release: "v0.4.0"
 download: "https://github.com/JFryy/reshadowtower/releases/tag/v0.4.0"
+platform: "playstation"
+oses: ["windows","linux"]
 ---
 
 An experimental Shadow Tower recompilation for Linux and Windows x64. Mouse look, WASD, upscaled rendering, and sharper texture filtering.

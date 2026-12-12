@@ -22,6 +22,7 @@ updated: "2026-12-09"
 added: "2026-03-15"
 release: "v1.0.1"
 download: "https://github.com/mstan/TombaRecomp/releases/tag/v1.0.1"
+oses: ["windows","linux"]
 ---
 
 Every framework has a first game. For [PSXRecomp](/hardware/playstation), that game was Tomba!.

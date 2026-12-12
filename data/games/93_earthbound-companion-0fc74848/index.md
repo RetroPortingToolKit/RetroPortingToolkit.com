@@ -1,11 +1,11 @@
 ---
 title: "EarthBound Companion — Native PC + MaternalBound Redux"
 desc: "Experimental native Windows EarthBound built on BrianPugh/earthbound and Herringway's work. Portable launcher, 1080p-4K output, widescreen/ultrawide, MSU music setup, controller bindings, sprint, fast-forward, quick saves and Story Shuffle v3. Play original EarthBound or the native MaternalBound Redux development edition. Redux conversion is incomplete; full story/randomized playthroughs need testing. Requires your own clean USA ROM; no ROM or music included. Demo: https://streamable.com/0wgg64"
-kicker: "Community submission"
+kicker: "Super Nintendo"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/rages4calm/earthbound-companion"
-status: "Community submission"
+status: "Playable"
 links: [{"label":"Project on GitHub","href":"https://github.com/rages4calm/earthbound-companion"}]
 added: "2026-10-06"
 updated: "2026-12-07"
@@ -15,6 +15,8 @@ creator: {"github":"rages4calm","discord":"chrono.trigger"}
 cover: "./submission-1.png"
 release: "v1.0.44"
 download: "https://github.com/rages4calm/earthbound-companion/releases/tag/v1.0.44"
+platform: "super-nintendo"
+oses: ["windows","macos","linux"]
 ---
 
 Experimental native Windows EarthBound built on BrianPugh/earthbound and Herringway's work. Portable launcher, 1080p-4K output, widescreen/ultrawide, MSU music setup, controller bindings, sprint, fast-forward, quick saves and Story Shuffle v3. Play original EarthBound or the native MaternalBound Redux development edition. Redux conversion is incomplete; full story/randomized playthroughs need testing. Requires your own clean USA ROM; no ROM or music included. Demo: https://streamable.com/0wgg64

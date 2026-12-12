@@ -18,6 +18,7 @@ cover: "./mmx3-wide.webp"
 release: "v0.1.1"
 download: "https://github.com/mstan/MegamanX3SNESRecomp/releases/tag/v0.1.1"
 updated: "2026-11-01"
+oses: ["windows"]
 ---
 
 Mega Man X3 is a [SNESRecomp](/hardware/super-nintendo) project for the third SNES Mega Man X game.

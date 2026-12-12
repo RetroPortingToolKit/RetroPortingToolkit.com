@@ -17,6 +17,7 @@ added: "2026-07-22"
 cover: "./boxart.webp"
 release: "v0.11.3"
 download: "https://github.com/OpokXeno/xenogears-recomp/releases/tag/v0.11.3"
+oses: ["windows","linux"]
 ---
 
 XenogearsRecomp is an independent community project by OpokXeno.

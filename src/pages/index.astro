@@ -3,14 +3,89 @@ import "@/styles/home.css";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HeroReel from "@/components/HeroReel.astro";
 import Card from "@/components/Card.astro";
+import CompareShowcase, { type ShowcaseSlide } from "@/components/CompareShowcase.astro";
 import SubscribeBox from "@/components/SubscribeBox.astro";
-import { getSiteData, titleForHome } from "@/lib/content";
-import { blogCards, homeCard } from "@/lib/cards";
+import { formatArticleDate, getSiteData, titleForHome } from "@/lib/content";
+import { blogCards, gameCards, homeCard } from "@/lib/cards";
 import { chipColorFor, CHIP_PALETTE } from "@/lib/chipColor";
+import { SITE } from "@/lib/site";
 
 const data = getSiteData();
 const { about, home, games, hardware } = data;
 const glueOrphan = (t: string) => t.replace(/ (\S+)$/, "\u00A0$1");
+
+const allGameCards = gameCards(data);
+const playableCount = allGameCards.filter((c) => c.tier === "playable" || c.tier === "alpha").length;
+const latestUpdatedIso = games
+  .map((g) => g.updated || g.added || "")
+  .filter(Boolean)
+  .sort()
+  .at(-1);
+const latestUpdatedLabel = latestUpdatedIso ? formatArticleDate(latestUpdatedIso) : "recently";
+
+// Live "Just shipped" strip: newest 6 games with real releases.
+const justShipped = allGameCards
+  .filter((c) => c.hasDownload)
+  .sort((a, b) => (b.updated ?? "").localeCompare(a.updated ?? ""))
+  .slice(0, 6);
+
+// Real press links from /blog for authentic social proof.
+const pressLinks = [
+  { slug: "time-extension-openpete", label: "Time Extension" },
+  { slug: "retro-gamer-jp-twisted-metal-4", label: "Retro Gamer JP" },
+  { slug: "notebookcheck-pepsiman", label: "Notebookcheck" },
+  { slug: "generationamiga-prime-hunters", label: "Generation Amiga" },
+].filter((p) => data.blogs.some((b) => b.slug === p.slug));
+
+// Extract resolved /media/ URLs for Body Harvest 4:3 vs 16:9 from built markdown HTML.
+const bodyHarvest = games.find((g) => g.slug === "adams-ant-farm-body-harvest-n64");
+const bhImgs = bodyHarvest ? [...bodyHarvest.html.matchAll(/<img[^>]+src="([^"]+)"/g)].map((m) => m[1]) : [];
+
+const showcaseSlides: ShowcaseSlide[] = [
+  {
+    id: "minish-cap",
+    label: "The Minish Cap",
+    console: "GBA",
+    mode: "curtain",
+    wideImage: "/covers/minish-widescreen.webp",
+    origRatioPct: 60.4,
+    origTag: "Original GBA · 240×160",
+    wideTag: "Native Recomp · Adaptive Widescreen",
+    caption: "Drag to pull back the original 3:2 Game Boy Advance frame. Rooms and overworld space expand naturally without stretching a single pixel.",
+    href: "/games/minish-cap",
+    ctaLabel: "Open The Minish Cap port",
+  },
+  {
+    id: "mega-man-zero",
+    label: "Mega Man Zero",
+    console: "GBA",
+    mode: "curtain",
+    wideImage: "/covers/mmz-widescreen.png",
+    origRatioPct: 60.4,
+    origTag: "Original GBA · 240×160",
+    wideTag: "Native Recomp · Adaptive Widescreen",
+    caption: "Original GBA stops short of the enemy ledge. Native recompilation reveals the world ahead while preserving the exact original gameplay logic.",
+    href: "/games/mega-man-zero",
+    ctaLabel: "Open Mega Man Zero port",
+  },
+  ...(bhImgs.length >= 2
+    ? [
+        {
+          id: "body-harvest",
+          label: "Body Harvest",
+          console: "N64",
+          mode: "wipe" as const,
+          origImage: bhImgs[0],
+          wideImage: bhImgs[1],
+          origTag: "Original N64 · 4:3",
+          wideTag: "Native N64Recomp · 16:9",
+          caption: "Same street, same camera. Slide between the original 640×480 N64 console view and native 16:9 PC rendering.",
+          href: "/games/adams-ant-farm-body-harvest-n64",
+          ctaLabel: "Open Body Harvest port",
+        },
+      ]
+    : []),
+];
 
 const stories = home.stories
   .map((st) => {
@@ -59,7 +134,9 @@ const featuredPostCard = home.featuredPost
     <HeroReel />
     <div class="hn-hero-overlay" aria-hidden="true" />
     <div class="hn-hero-inner">
-      {about.role && <div class="hn-hero-eyebrow">{about.role}</div>}
+      <div class="hn-hero-eyebrow">
+        Open-source static recompilation · {games.length} native ports · {hardware.length} consoles
+      </div>
       <h1 class="hn-title">{about.heroTitle || about.headerName}</h1>
       {(about.tagline || about.bio) && (
         <div class="hn-bio">
@@ -67,26 +144,146 @@ const featuredPostCard = home.featuredPost
         </div>
       )}
       <div class="hn-hero-actions">
-        <a class="hn-hero-cta hn-hero-cta--primary" href="/games">Explore games</a>
-        <a class="hn-hero-cta hn-hero-cta--ghost" href="/hardware">Explore platforms</a>
-        <button type="button" class="submit-recomp-link" data-open-submit>Submit a recomp</button>
+        <a class="hn-hero-cta hn-hero-cta--primary" href="/games?playable=1">Play a native port</a>
+        <a class="hn-hero-cta hn-hero-cta--ghost" href="/docs/start/recomp-your-own-game">Port a game</a>
+        <button type="button" class="hn-hero-cta hn-hero-cta--ghost" data-open-submit>Submit a recomp</button>
       </div>
       <p class="hn-hero-note">
-        You provide your own game files. No copyrighted game data is included.{" "}
-        <a href="/docs/start/submit-a-recomp">How to submit your project</a>.
+        Bring your own legally dumped game files — zero copyrighted data included.{" "}
+        <a href="/docs/start/what-you-need">How it works</a>.
       </p>
     </div>
+    <button
+      type="button"
+      class="hn-reel-pause"
+      data-hero-pause
+      aria-label="Pause background video"
+      aria-pressed="false"
+    >
+      Pause
+    </button>
   </header>
 
   <main>
-    <section class="hn-section" aria-label={home.sectionTitles.proof}>
+    <section class="hn-pulse-band" aria-label="Ecosystem overview">
       <div class="hn-container">
-        <h2 class="hn-h2">{home.sectionTitles.proof}</h2>
+        <div class="hn-pulse-grid">
+          <a href="/games" class="hn-pulse-stat">
+            <span class="hn-pulse-num">{games.length}</span>
+            <span class="hn-pulse-label">Native game ports</span>
+          </a>
+          <a href="/games?playable=1" class="hn-pulse-stat">
+            <span class="hn-pulse-num">{playableCount}</span>
+            <span class="hn-pulse-label">Playable builds</span>
+          </a>
+          <a href="/hardware" class="hn-pulse-stat">
+            <span class="hn-pulse-num">{hardware.length}</span>
+            <span class="hn-pulse-label">Console ecosystems</span>
+          </a>
+          <a href="/games" class="hn-pulse-stat">
+            <span class="hn-pulse-num hn-pulse-num--date">{latestUpdatedLabel}</span>
+            <span class="hn-pulse-label">Latest release tracked</span>
+          </a>
+        </div>
+        {pressLinks.length > 0 && (
+          <div class="hn-press-bar">
+            <span class="hn-press-label">Covered by</span>
+            <div class="hn-press-list">
+              {pressLinks.map((p) => (
+                <a href={`/blog/${p.slug}`} class="hn-press-link">{p.label}</a>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+
+    <section class="hn-section hn-section--tight" aria-label="See native recompilation in action">
+      <div class="hn-container">
+        <h2 class="hn-h2">See the difference before you download anything.</h2>
         <div class="hn-proof">
           {home.proof.map((line) => <p>{line}</p>)}
         </div>
+        <CompareShowcase slides={showcaseSlides} />
       </div>
     </section>
+
+    <section class="hn-section" aria-label="How static recompilation works">
+      <div class="hn-container">
+        <h2 class="hn-h2">Not an emulator. Native code on your machine.</h2>
+        <div class="pipeline-steps">
+          <div class="pipeline-step">
+            <span class="pipeline-num">1</span>
+            <h3>Your legal game dump</h3>
+            <p>Start from a ROM or disc image you legally dumped from your own cartridge or disc. Zero game data is distributed here.</p>
+          </div>
+          <div class="pipeline-step">
+            <span class="pipeline-num">2</span>
+            <h3>Ahead-of-time recompilation</h3>
+            <p>A console recompiler translates the original CPU machine code into portable C/C++ once — preserving exact game logic without emulating every clock cycle.</p>
+          </div>
+          <div class="pipeline-step">
+            <span class="pipeline-num">3</span>
+            <h3>Native app with modern headroom</h3>
+            <p>Compile for Windows, macOS, Linux, or Android with adaptive widescreen, high frame rates, rewind, mouse aim, live translations, and mod loaders.</p>
+          </div>
+        </div>
+
+        <div class="vs-table-wrap">
+          <table class="vs-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Traditional Emulator</th>
+                <th class="vs-col-recomp">Static Recompilation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>How game code runs</td>
+                <td>Interprets or JIT-emulates console hardware live</td>
+                <td class="vs-col-recomp">Compiled directly to native x86-64 / ARM64 machine code</td>
+              </tr>
+              <tr>
+                <td>Widescreen &amp; ultrawide</td>
+                <td>Usually stretched or fragile camera hacks</td>
+                <td class="vs-col-recomp">Adaptive viewports + anchored HUDs built into the runtime</td>
+              </tr>
+              <tr>
+                <td>Mods &amp; translations</td>
+                <td>Binary ROM patches (IPS/xdelta)</td>
+                <td class="vs-col-recomp">Runtime JSON text overrides, mod loaders, custom assets</td>
+              </tr>
+              <tr>
+                <td>Unusual hardware</td>
+                <td>Simulated sliders or awkward workarounds</td>
+                <td class="vs-col-recomp">Real DualSense gyro, mouse aiming, live local weather APIs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    {justShipped.length > 0 && (
+      <section class="hn-section" aria-label="Recently updated releases">
+        <div class="hn-container">
+          <div class="hn-section-head">
+            <h2 class="hn-h2">
+              <a href="/games" class="hn-head-link" aria-label={`All ${games.length} games`}>
+                Just shipped
+                <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M2.5 8H12M8.5 4.5 12 8 8.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </h2>
+          </div>
+          <div class="home-strip">
+            {justShipped.map((m) => <Card media={m} />)}
+          </div>
+        </div>
+      </section>
+    )}
 
     <section class="hn-section" aria-label={home.sectionTitles.constraints}>
       <div class="hn-container">
@@ -130,7 +327,7 @@ const featuredPostCard = home.featuredPost
       <div class="hn-container">
         <div class="hn-section-head">
           <h2 class="hn-h2">
-            <a href="/games" class="hn-head-link" aria-label={`All ${games.length} games`}>
+            <a href="/games?playable=1" class="hn-head-link" aria-label={`All ${games.length} games`}>
               {home.sectionTitles.featured}
               <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M2.5 8H12M8.5 4.5 12 8 8.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
@@ -150,22 +347,32 @@ const featuredPostCard = home.featuredPost
         <div class="home-strip">
           {action.map((m) => <Card media={m} />)}
         </div>
-        <p class="hn-index-links">
-          <a href="/blog" class="hn-rec-link">See all posts</a>
-        </p>
       </div>
     </section>
 
-    <section class="hn-section" aria-label="Browse the catalogs">
+    <section class="hn-section hn-retention-section" aria-label="Stay in the loop and join the community">
       <div class="hn-container">
-        <p class="hn-index-links">
-          Browse the full catalogs: <a href="/games" class="hn-rec-link">all {games.length} projects</a> ·{" "}
-          <a href="/hardware" class="hn-rec-link">all {hardware.length} platforms</a>
-        </p>
-        <p class="hn-note">You provide your own game files. No copyrighted game data is included.</p>
+        <div class="hn-retention-grid">
+          <div class="hn-retention-card">
+            <SubscribeBox variant="inline" />
+          </div>
+          <div class="hn-retention-card hn-retention-card--community">
+            <span class="hn-retention-eyebrow">Community &amp; Open Source</span>
+            <h2 class="hn-retention-title">Build ports, test alphas, or list yours.</h2>
+            <p class="hn-retention-desc">
+              Hang out with recompiler developers and port authors in Discord, submit any public GitHub/GitLab recomp, or browse all {games.length} games across {hardware.length} consoles.
+            </p>
+            <div class="hn-retention-actions">
+              <a href={SITE.discord} target="_blank" rel="noopener noreferrer" class="hn-hero-cta hn-hero-cta--primary">
+                Join Discord &rarr;
+              </a>
+              <button type="button" class="submit-recomp-link" data-open-submit>Submit a recomp</button>
+              <a href="/games" class="hn-rec-link">All {games.length} games</a>
+              <a href="/hardware" class="hn-rec-link">All {hardware.length} platforms</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
-
-  <SubscribeBox variant="corner" />
 </BaseLayout>

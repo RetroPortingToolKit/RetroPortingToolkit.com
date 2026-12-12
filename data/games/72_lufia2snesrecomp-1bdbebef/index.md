@@ -5,7 +5,7 @@ kicker: "Super Nintendo"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/Cellenseres/Lufia2SNESRecomp"
-status: "Community submission"
+status: "Playable"
 platform: "super-nintendo"
 links: [{"label":"Project on GitHub","href":"https://github.com/Cellenseres/Lufia2SNESRecomp"}]
 added: "2026-09-16"
@@ -16,6 +16,7 @@ creator: {"github":"Cellenseres"}
 cover: "./images.webp"
 release: "v0.9.2"
 download: "https://github.com/Cellenseres/Lufia2SNESRecomp/releases/tag/v0.9.2"
+oses: ["windows","linux"]
 ---
 
 ![](./submission-1.webp)

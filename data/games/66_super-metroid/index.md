@@ -17,6 +17,7 @@ added: "2026-06-08"
 cover: "./boxart.webp"
 release: "v0.4.18"
 download: "https://github.com/mstan/SuperMetroidRecomp/releases/tag/v0.4.18"
+oses: ["windows"]
 ---
 
 Super Metroid has an early [SNESRecomp](/hardware/super-nintendo) build.

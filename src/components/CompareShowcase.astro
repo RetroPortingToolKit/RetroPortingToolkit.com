@@ -1,0 +1,108 @@
+---
+export interface ShowcaseSlide {
+  id: string;
+  label: string;
+  console: string;
+  mode: "curtain" | "wipe";
+  wideImage: string;
+  origImage?: string;
+  origRatioPct?: number; // % width of original console screen inside wide frame
+  origTag: string;
+  wideTag: string;
+  caption: string;
+  href: string;
+  ctaLabel: string;
+}
+
+interface Props {
+  slides: ShowcaseSlide[];
+}
+
+const { slides } = Astro.props;
+---
+
+<div class="compare-showcase" data-compare-root>
+  <div class="compare-tabs" role="tablist" aria-label="Interactive widescreen comparison">
+    {slides.map((s, i) => (
+      <button
+        type="button"
+        role="tab"
+        class:list={["compare-tab", { "is-active": i === 0 }]}
+        aria-selected={i === 0 ? "true" : "false"}
+        data-compare-tab={s.id}
+      >
+        <span class="compare-tab-name">{s.label}</span>
+        <span class="compare-tab-console">{s.console}</span>
+      </button>
+    ))}
+  </div>
+
+  {slides.map((s, i) => (
+    <div
+      class="compare-panel"
+      data-compare-panel={s.id}
+      data-compare-mode={s.mode}
+      data-orig-pct={s.origRatioPct ?? 60}
+      hidden={i !== 0}
+      style={`--expand: 74; --orig-pct: ${s.origRatioPct ?? 60}%;`}
+    >
+      <div class:list={["compare-stage", `compare-stage--${s.mode}`]}>
+        <img
+          src={s.wideImage}
+          alt={`${s.label} native recompiled widescreen view`}
+          class="compare-img compare-img--wide"
+          loading={i === 0 ? "eager" : "lazy"}
+          decoding="async"
+        />
+
+        {s.mode === "curtain" ? (
+          <>
+            <div class="compare-curtain compare-curtain--left" aria-hidden="true" />
+            <div class="compare-curtain compare-curtain--right" aria-hidden="true" />
+            <div class="compare-orig-frame" aria-hidden="true">
+              <span class="compare-badge compare-badge--orig">{s.origTag}</span>
+            </div>
+            <span class="compare-badge compare-badge--wide">{s.wideTag}</span>
+          </>
+        ) : (
+          <>
+            <div class="compare-wipe-orig" aria-hidden="true">
+              <img
+                src={s.origImage}
+                alt={`${s.label} original 4:3 console output`}
+                class="compare-img compare-img--orig-fit"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="compare-wipe-divider" aria-hidden="true">
+              <span class="compare-wipe-knob">&harr;</span>
+            </div>
+            <span class="compare-badge compare-badge--orig compare-badge--corner-left">{s.origTag}</span>
+            <span class="compare-badge compare-badge--wide compare-badge--corner-right">{s.wideTag}</span>
+          </>
+        )}
+      </div>
+
+      <div class="compare-controls">
+        <label class="compare-slider-label">
+          <span class="compare-slider-end">{s.origTag}</span>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="74"
+            class="compare-range"
+            aria-label={`Compare ${s.label} original console view and native widescreen`}
+            data-compare-range
+          />
+          <span class="compare-slider-end compare-slider-end--wide">{s.wideTag}</span>
+        </label>
+        <div class="compare-meta">
+          <p class="compare-caption">{s.caption}</p>
+          <a href={s.href} class="compare-link">{s.ctaLabel} &rarr;</a>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>

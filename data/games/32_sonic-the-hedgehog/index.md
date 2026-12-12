@@ -19,6 +19,7 @@ added: "2026-03-25"
 cover: "/data/blog/19_journey-with-ai-and-recompilation/SonicTheHedgehogRecomp_cJeXxJybYL.png"
 release: "v1.2.5"
 download: "https://github.com/mstan/SonicTheHedgehogRecomp/releases/tag/v1.2.5"
+oses: ["windows"]
 ---
 
 Sonic the Hedgehog was the first game brought up on [SegaGenesisRecomp](/hardware/sega-genesis).

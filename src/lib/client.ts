@@ -114,32 +114,248 @@ if (!prefersReducedMotion() && !saveData()) {
   }
 }
 
-/* --------------------- 5. Games filter & sort controls --------------------- */
+/* --------------------- 5. Games faceted filter & sort ---------------------- */
 const gamesGrid = document.querySelector<HTMLElement>("[data-games-grid]");
 const platformSelect = document.querySelector<HTMLSelectElement>("[data-games-filter]");
 const sortSelect = document.querySelector<HTMLSelectElement>("[data-games-sort]");
 const gamesCount = document.querySelector<HTMLElement>("[data-games-count]");
+const gamesSearch = document.querySelector<HTMLInputElement>("[data-games-search]");
+const gamesEmpty = document.querySelector<HTMLElement>("[data-games-empty]");
+const gamesReset = document.querySelector<HTMLButtonElement>("[data-games-reset]");
 if (gamesGrid && platformSelect && sortSelect) {
   const cards = Array.from(gamesGrid.querySelectorAll<HTMLElement>("a.tvcard"));
-  const updateGames = () => {
-    const filter = platformSelect.value;
-    const sort = sortSelect.value as "updated" | "added" | "name";
+  const toggleBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-games-toggle]"));
+  const featureBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-games-feature]"));
+  const provBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-games-provenance]"));
+  const osBtns = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-games-os]"));
+
+  const state = {
+    q: "",
+    platform: "All",
+    sort: "updated" as "updated" | "playable" | "added" | "name",
+    playable: false,
+    download: false,
+    feature: "",
+    provenance: "",
+    os: "all",
+  };
+
+  // Hydrate initial filter state from shareable URL query params.
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("q")) state.q = params.get("q") || "";
+  if (params.get("platform")) {
+    const want = params.get("platform") || "All";
+    if (Array.from(platformSelect.options).some((o) => o.value === want)) state.platform = want;
+  }
+  if (params.get("sort") && ["updated", "playable", "added", "name"].includes(params.get("sort")!)) {
+    state.sort = params.get("sort") as typeof state.sort;
+  }
+  if (params.get("playable") === "1") state.playable = true;
+  if (params.get("download") === "1") state.download = true;
+  if (params.get("feature")) state.feature = params.get("feature") || "";
+  if (params.get("provenance")) state.provenance = params.get("provenance") || "";
+  if (params.get("os")) state.os = params.get("os") || "all";
+
+  const syncUi = () => {
+    if (gamesSearch) gamesSearch.value = state.q;
+    platformSelect.value = state.platform;
+    sortSelect.value = state.sort;
+    for (const b of toggleBtns) {
+      const k = b.dataset.gamesToggle as "playable" | "download";
+      const on = Boolean(state[k]);
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    }
+    for (const b of featureBtns) {
+      const on = state.feature === b.dataset.gamesFeature;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    }
+    for (const b of provBtns) {
+      const on = state.provenance === b.dataset.gamesProvenance;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    }
+    for (const b of osBtns) {
+      const on = state.os === b.dataset.gamesOs;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    }
+  };
+
+  const syncUrl = () => {
+    const next = new URLSearchParams();
+    if (state.q.trim()) next.set("q", state.q.trim());
+    if (state.platform !== "All") next.set("platform", state.platform);
+    if (state.sort !== "updated") next.set("sort", state.sort);
+    if (state.playable) next.set("playable", "1");
+    if (state.download) next.set("download", "1");
+    if (state.feature) next.set("feature", state.feature);
+    if (state.provenance) next.set("provenance", state.provenance);
+    if (state.os !== "all") next.set("os", state.os);
+    const qs = next.toString();
+    const target = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    if (target !== `${window.location.pathname}${window.location.search}`) {
+      window.history.replaceState(null, "", target);
+    }
+  };
+
+  const updateGames = (pushUrl = true) => {
+    const qTerms = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const sorted = [...cards].sort((a, b) => {
-      if (sort === "name") return (a.dataset.title || "").localeCompare(b.dataset.title || "");
-      return (b.dataset[sort] || "").localeCompare(a.dataset[sort] || "");
+      if (state.sort === "name") return (a.dataset.title || "").localeCompare(b.dataset.title || "");
+      if (state.sort === "playable") {
+        const diff = Number(b.dataset.tierRank || 0) - Number(a.dataset.tierRank || 0);
+        if (diff !== 0) return diff;
+        return (b.dataset.updated || "").localeCompare(a.dataset.updated || "");
+      }
+      return (b.dataset[state.sort] || "").localeCompare(a.dataset[state.sort] || "");
     });
+
     let visible = 0;
     for (const card of sorted) {
-      const show = filter === "All" || card.dataset.group === filter;
+      let show = true;
+      if (state.platform !== "All" && card.dataset.group !== state.platform) show = false;
+      if (show && state.playable && card.dataset.tier !== "playable" && card.dataset.tier !== "alpha") show = false;
+      if (show && state.download && card.dataset.download !== "1") show = false;
+      if (show && state.provenance && card.dataset.provenance !== state.provenance) show = false;
+      if (show && state.feature) {
+        const feats = (card.dataset.features || "").split(",");
+        if (!feats.includes(state.feature)) show = false;
+      }
+      if (show && state.os !== "all") {
+        const oses = (card.dataset.oses || "").split(",");
+        if (!oses.includes(state.os)) show = false;
+      }
+      if (show && qTerms.length) {
+        const hay = card.dataset.search || "";
+        if (!qTerms.every((t) => hay.includes(t))) show = false;
+      }
       card.hidden = !show;
       if (show) visible++;
       gamesGrid.appendChild(card);
     }
     if (gamesCount) gamesCount.textContent = String(visible);
+    if (gamesEmpty) gamesEmpty.hidden = visible > 0;
+    syncUi();
+    if (pushUrl) syncUrl();
   };
-  platformSelect.addEventListener("change", updateGames);
-  sortSelect.addEventListener("change", updateGames);
-  updateGames();
+
+  gamesSearch?.addEventListener("input", () => {
+    state.q = gamesSearch.value;
+    updateGames();
+  });
+  platformSelect.addEventListener("change", () => {
+    state.platform = platformSelect.value;
+    updateGames();
+  });
+  sortSelect.addEventListener("change", () => {
+    state.sort = sortSelect.value as typeof state.sort;
+    updateGames();
+  });
+  toggleBtns.forEach((b) =>
+    b.addEventListener("click", () => {
+      const k = b.dataset.gamesToggle as "playable" | "download";
+      state[k] = !state[k];
+      updateGames();
+    }),
+  );
+  featureBtns.forEach((b) =>
+    b.addEventListener("click", () => {
+      const f = b.dataset.gamesFeature || "";
+      state.feature = state.feature === f ? "" : f;
+      updateGames();
+    }),
+  );
+  provBtns.forEach((b) =>
+    b.addEventListener("click", () => {
+      const p = b.dataset.gamesProvenance || "";
+      state.provenance = state.provenance === p ? "" : p;
+      updateGames();
+    }),
+  );
+  osBtns.forEach((b) =>
+    b.addEventListener("click", () => {
+      state.os = b.dataset.gamesOs || "all";
+      updateGames();
+    }),
+  );
+  gamesReset?.addEventListener("click", () => {
+    state.q = "";
+    state.platform = "All";
+    state.sort = "updated";
+    state.playable = false;
+    state.download = false;
+    state.feature = "";
+    state.provenance = "";
+    state.os = "all";
+    updateGames();
+  });
+
+  updateGames(false);
+}
+
+/* --------- 5b. Interactive Before/After Widescreen Showcase Slider --------- */
+document.querySelectorAll<HTMLElement>("[data-compare-root]").forEach((root) => {
+  const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-compare-tab]"));
+  const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-compare-panel]"));
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const id = tab.dataset.compareTab;
+      tabs.forEach((t) => {
+        const active = t.dataset.compareTab === id;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      panels.forEach((p) => {
+        p.hidden = p.dataset.comparePanel !== id;
+      });
+    });
+  });
+
+  panels.forEach((panel) => {
+    const range = panel.querySelector<HTMLInputElement>("[data-compare-range]");
+    if (!range) return;
+    const apply = () => {
+      panel.style.setProperty("--expand", range.value);
+    };
+    range.addEventListener("input", apply);
+    apply();
+  });
+});
+
+/* ---------------- 5c. OS detection hint on game detail pages --------------- */
+const playCard = document.querySelector<HTMLElement>("[data-play-card]");
+if (playCard) {
+  const ua = navigator.userAgent.toLowerCase();
+  const os = ua.includes("android")
+    ? "android"
+    : ua.includes("mac os") || ua.includes("macintosh")
+      ? "macos"
+      : ua.includes("win")
+        ? "windows"
+        : ua.includes("linux")
+          ? "linux"
+          : "";
+  const labelMap: Record<string, string> = {
+    windows: "Windows",
+    macos: "macOS",
+    linux: "Linux",
+    android: "Android",
+  };
+  if (os && labelMap[os]) {
+    const listed = (playCard.dataset.oses || "").split(",").filter(Boolean);
+    const badge = playCard.querySelector<HTMLElement>(`[data-os-badge="${os}"]`);
+    badge?.classList.add("is-current-os");
+    const hint = playCard.querySelector<HTMLElement>("[data-os-hint]");
+    if (hint && listed.length > 0) {
+      hint.textContent = listed.includes(os)
+        ? `Detected ${labelMap[os]} — a ${labelMap[os]} build is listed for this port.`
+        : `Detected ${labelMap[os]} — listed builds mention ${listed.map((k) => labelMap[k] || k).join(", ")}; check GitHub Releases or build from source.`;
+      hint.hidden = false;
+    }
+  }
 }
 
 /* ------------------ 6. Code copy & click-to-play YouTube ------------------- */

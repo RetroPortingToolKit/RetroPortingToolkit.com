@@ -1,11 +1,11 @@
 ---
 title: "Mickey Wild Adventure"
 desc: "🐭 MICKEY'S WILD ADVENTURE — RECOMPILED It all started with a mouse... Mickey's Wild Adventure Recompiled is a native PC recompilation of the original PlayStation release of Mickey's Wild Adventure, powered by PSXRecomp. This is NOT an emulator and NOT a remake. The original PS1 game code is statically recompiled into native code, with additional modern features built around the original game. ✨ FEATURES • Native Windows & Linux builds • Custom frontend and main menu • Story profiles & Cont"
-kicker: "Community submission"
+kicker: "PlayStation"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/sernikigierki-commits/Mickeywildadventurerecomp"
-status: "Community submission"
+status: "Early alpha"
 platform: "playstation"
 links: [{"label":"Project on GitHub","href":"https://github.com/sernikigierki-commits/Mickeywildadventurerecomp"}]
 added: "2026-09-23"

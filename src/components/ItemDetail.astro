@@ -5,6 +5,14 @@ import Card from "./Card.astro";
 import { SITE } from "@/lib/site";
 import { chipColorFor, CHIP_PALETTE } from "@/lib/chipColor";
 import {
+  detectFeatures,
+  detectOses,
+  dumpRequirementFor,
+  FEATURE_LABELS,
+  OS_LABELS,
+  playabilityTier,
+} from "@/lib/catalogMeta";
+import {
   catalogNeighbours,
   creatorLogin,
   creatorOf,
@@ -61,6 +69,11 @@ const { prev, next } = catalogNeighbours(data, kind, item.slug);
 const startLinksAt = kind === "blog" && item.venue && item.links[0] ? 1 : 0;
 const extraLinks = item.links.slice(startLinksAt);
 const chipBg = item.kickerColor ?? chipColorFor(item.kicker) ?? CHIP_PALETTE[0];
+const gameTier = kind === "game" ? playabilityTier(item) : null;
+const gameOses = kind === "game" ? detectOses(item) : [];
+const gameFeatures = kind === "game" ? detectFeatures(item) : [];
+const gameDump = kind === "game" ? dumpRequirementFor(item.platform, item.group, item.kicker) : null;
+const gameFeatureSummary = gameFeatures.map((f) => FEATURE_LABELS[f].toLowerCase()).join(", ");
 ---
 
 <main class="item-page-shell">
@@ -215,13 +228,24 @@ const chipBg = item.kickerColor ?? chipColorFor(item.kicker) ?? CHIP_PALETTE[0];
 
         {(kind === "game" || item.repo) && (
           <div class="article-projectmeta">
-            {kind === "game" && item.kicker && item.platform && (
-              <a class="tvcard-chip tvcard-chip--link" href={`/hardware/${item.platform}`}>
-                <span class="tvcard-chip-bg" style={`background:${chipBg}`}>{item.kicker}</span>
-              </a>
+            {kind === "game" && (item.kicker || item.group) && (
+              item.platform ? (
+                <a class="tvcard-chip tvcard-chip--link" href={`/hardware/${item.platform}`}>
+                  <span class="tvcard-chip-bg" style={`background:${chipBg}`}>{item.group || item.kicker}</span>
+                </a>
+              ) : (
+                <span class="tvcard-chip" style={`background:${chipBg}`}>{item.group || item.kicker}</span>
+              )
             )}
-            {kind === "game" && item.status && <span class="pill">{item.status}</span>}
+            {kind === "game" && gameTier && (
+              <span class="pill pill--tier" style={`background:${gameTier.color};color:#fff;border-color:transparent`}>
+                {item.status || gameTier.label}
+              </span>
+            )}
             {item.release && <span class="pill">{item.release}</span>}
+            {kind === "game" && (
+              <span class="pill pill--quiet">{item.provenance === "community" ? "Community port" : "Core team"}</span>
+            )}
             {creator && (
               <p class="creator-line">
                 <span class="creator-label">Made by</span>{" "}
@@ -236,17 +260,73 @@ const chipBg = item.kickerColor ?? chipColorFor(item.kicker) ?? CHIP_PALETTE[0];
                 <a href={`/creators#${creatorLogin(creator)}`} class="creator-all">All pages</a>
               </p>
             )}
-            {kind === "game" && item.download && (
-              <a class="project-cta project-cta--download" href={item.download} target="_blank" rel="noopener noreferrer">
-                Download <span class="ext">↗</span>
-              </a>
-            )}
-            {item.repo && (
-              <a class="project-cta" href={item.repo} target="_blank" rel="noopener noreferrer">
-                Get the project on GitHub <span class="ext">↗</span>
-              </a>
-            )}
           </div>
+        )}
+
+        {kind === "game" && (item.download || item.repo) && gameDump && (
+          <section
+            class="play-card"
+            aria-label={`Get and run ${item.title}`}
+            data-play-card
+            data-oses={gameOses.join(",")}
+          >
+            <div class="play-card-top">
+              <div class="play-card-cta-group">
+                {item.download ? (
+                  <a class="project-cta project-cta--download" href={item.download} target="_blank" rel="noopener noreferrer">
+                    Download {item.release ? item.release : "latest build"} <span class="ext">↗</span>
+                  </a>
+                ) : item.repo ? (
+                  <a class="project-cta project-cta--download" href={item.repo} target="_blank" rel="noopener noreferrer">
+                    Build from source on GitHub <span class="ext">↗</span>
+                  </a>
+                ) : null}
+                {item.download && item.repo && (
+                  <a class="project-cta" href={item.repo} target="_blank" rel="noopener noreferrer">
+                    Source on GitHub <span class="ext">↗</span>
+                  </a>
+                )}
+              </div>
+              {gameOses.length > 0 && (
+                <div class="play-card-oses" aria-label="Supported operating systems">
+                  {gameOses.map((os) => (
+                    <span class="play-os-badge" data-os-badge={os}>{OS_LABELS[os]}</span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <p class="play-os-hint" data-os-hint hidden></p>
+
+            {gameFeatures.length > 0 && (
+              <div class="play-card-features">
+                {gameFeatures.map((f) => (
+                  <span class="play-feature-pill">{FEATURE_LABELS[f]}</span>
+                ))}
+              </div>
+            )}
+
+            <ol class="play-steps">
+              <li>
+                <strong>{item.download ? "Get the native build." : "Clone & build the project."}</strong>{" "}
+                {item.download
+                  ? "Grab the release archive for your operating system from GitHub Releases."
+                  : "This project is currently distributed as source code — follow the repository README to compile it."}
+              </li>
+              <li>
+                <strong>Provide your own {gameDump.format}.</strong>{" "}
+                No copyrighted game data is bundled.{" "}
+                {gameDump.biosNote ? `${gameDump.biosNote} ` : ""}
+                <a href="/docs/start/what-you-need">What you need &rarr;</a>
+              </li>
+              <li>
+                <strong>Launch natively.</strong>{" "}
+                {gameFeatureSummary
+                  ? `Runs directly on your machine with ${gameFeatureSummary}.`
+                  : "Runs directly as a native application — no emulator frontend required."}
+              </li>
+            </ol>
+          </section>
         )}
 
         {kind === "blog" && item.venue && item.links[0] && (

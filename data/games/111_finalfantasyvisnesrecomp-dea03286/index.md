@@ -1,11 +1,11 @@
 ---
 title: "Final Fantasy VI Recomp"
 desc: "A community game project. See the source repository for details and current progress."
-kicker: "Community submission"
+kicker: "Super Nintendo"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/Cis-24/FinalFantasyVISNESRecomp"
-status: "Community submission"
+status: "Playable"
 platform: "super-nintendo"
 links: [{"label":"Project on GitHub","href":"https://github.com/Cis-24/FinalFantasyVISNESRecomp"}]
 added: "2026-11-13"

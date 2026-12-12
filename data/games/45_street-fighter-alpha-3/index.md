@@ -20,6 +20,7 @@ added: "2026-08-08"
 updated: "2026-10-01"
 release: "v0.2.16"
 download: "https://github.com/TechnicallyComputers/Street-Fighter-Alpha-3-Recomp/releases/tag/v0.2.16"
+oses: ["windows","macos","linux"]
 ---
 
 Street Fighter Alpha 3 runs as a native app through [PSXRecomp](/hardware/playstation).

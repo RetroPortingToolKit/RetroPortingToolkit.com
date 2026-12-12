@@ -21,6 +21,7 @@ updated: "2026-12-09"
 added: "2026-05-22"
 release: "v2.4.17"
 download: "https://github.com/mstan/MegaManXSNESRecomp/releases/tag/v2.4.17"
+oses: ["windows"]
 ---
 
 Mega Man X was one of the early [SNESRecomp](/hardware/super-nintendo) titles, and it has been kept up alongside the framework.

@@ -17,6 +17,7 @@ added: "2026-08-07"
 cover: "./boxart.webp"
 release: "v0.1.21"
 download: "https://github.com/TechnicallyComputers/Metal-Slug-X-Recomp/releases/tag/v0.1.21"
+oses: ["windows","macos","linux"]
 ---
 
 Metal Slug X has a community [PSXRecomp](/hardware/playstation) build by TechnicallyComputers.

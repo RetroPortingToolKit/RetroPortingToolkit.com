@@ -17,6 +17,7 @@ added: "2026-07-14"
 cover: "./mmz-gameplay.webp"
 release: "v0.0.14"
 download: "https://github.com/mstan/MegaManZeroRecomp/releases/tag/v0.0.14"
+oses: ["windows"]
 ---
 
 Mega Man Zero is fast and demanding, and the GBA screen gives you very little room to react.

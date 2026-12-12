@@ -17,6 +17,7 @@ added: "2026-08-17"
 cover: "./boxart.webp"
 release: "v0.1.4"
 download: "https://github.com/TechnicallyComputers/Klonoa-Door-to-Phantomile/releases/tag/v0.1.4"
+oses: ["windows","macos","linux"]
 ---
 
 Klonoa: Door to Phantomile has a community [PSXRecomp](/hardware/playstation) build by TechnicallyComputers.

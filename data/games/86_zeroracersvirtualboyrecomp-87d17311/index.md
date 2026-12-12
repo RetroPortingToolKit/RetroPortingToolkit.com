@@ -1,11 +1,11 @@
 ---
 title: "ZeroRacersVirtualBoyRecomp"
 desc: "Zero Racers Virtual Boy native recompilation with recomp-ui and independent cosimulation"
-kicker: "Community submission"
+kicker: "Virtual Boy"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/mstan/ZeroRacersVirtualBoyRecomp"
-status: "Community submission"
+status: "Playable alpha"
 platform: "virtual-boy"
 links: [{"label":"Project on GitHub","href":"https://github.com/mstan/ZeroRacersVirtualBoyRecomp"}]
 added: "2026-09-28"
@@ -16,6 +16,7 @@ creator: {"github":"mstan"}
 cover: "./submission-1.webp"
 release: "v0.2.0"
 download: "https://github.com/mstan/ZeroRacersVirtualBoyRecomp/releases/tag/v0.2.0"
+oses: ["windows","linux"]
 ---
 
 Zero Racers Virtual Boy native recompilation with recomp-ui and independent cosimulation

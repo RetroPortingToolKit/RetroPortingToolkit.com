@@ -1,11 +1,11 @@
 ---
 title: "The Lion King"
 desc: "TLKRecomp is a static recompilation of The Lion King (SNES), built with snesrecomp"
-kicker: "Community submission"
+kicker: "Super Nintendo"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/kinduff/TLKRecomp"
-status: "Community submission"
+status: "Playable"
 platform: "super-nintendo"
 links: [{"label":"Project on GitHub","href":"https://github.com/kinduff/TLKRecomp"}]
 added: "2026-10-19"
@@ -16,6 +16,7 @@ creator: {"github":"kinduff","discord":"@lettucebegood"}
 cover: "./submission-1.png"
 release: "v0.3.5"
 download: "https://github.com/kinduff/TLKRecomp/releases/tag/v0.3.5"
+oses: ["windows","macos","linux"]
 ---
 
 TLKRecomp is a static recompilation of The Lion King \(SNES\), built with [SNESRecomp](/hardware/super-nintendo)

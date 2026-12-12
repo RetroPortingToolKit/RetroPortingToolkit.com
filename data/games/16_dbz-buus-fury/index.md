@@ -17,6 +17,7 @@ added: "2026-08-02"
 cover: "./buus-fury-adaptive.webp"
 release: "v0.0.12"
 download: "https://github.com/mstan/DragonBallZBuusFuryRecomp/releases/tag/v0.0.12"
+oses: ["windows"]
 ---
 
 Dragon Ball Z: Buu's Fury is an early [GBARecomp](/hardware/game-boy-advance) project.

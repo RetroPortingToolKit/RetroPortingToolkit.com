@@ -17,6 +17,7 @@ added: "2026-06-23"
 cover: "./title-screen.webp"
 release: "v0.0.5"
 download: "https://github.com/mstan/SonicBlastGGRecomp/releases/tag/v0.0.5"
+oses: ["windows"]
 ---
 
 Sonic Blast is a very early [Master System / Game Gear](/hardware/master-system-game-gear) tech demo.

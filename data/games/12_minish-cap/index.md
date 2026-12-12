@@ -19,6 +19,7 @@ added: "2026-05-25"
 cover: "/covers/minish-cap.jpg"
 release: "v0.0.13"
 download: "https://github.com/mstan/MinishCapRecomp/releases/tag/v0.0.13"
+oses: ["windows"]
 ---
 
 The Minish Cap is one of the clearest [GBARecomp](/hardware/game-boy-advance) examples.

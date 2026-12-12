@@ -1,11 +1,11 @@
 ---
 title: "Strike Gunner S.T.G Recompilation"
 desc: "Native recompilation project of an under the radar SNES title, Strike Gunner S.T.G! It's a classic shoot 'em up (shmup) where you can choose unique weapons before the start of each stage. It's a real gem, in my opinion! The game should be fully playable from start to finish, I played through myself, but I have not had a chance to fully play with 2 players, and I have not tested the higher/lower difficulties."
-kicker: "Community submission"
+kicker: "Super Nintendo"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/SlippyGetBackHere/Strike-Gunner-STG-Recomp"
-status: "Community submission"
+status: "Playable"
 platform: "super-nintendo"
 links: [{"label":"Project on GitHub","href":"https://github.com/SlippyGetBackHere/Strike-Gunner-STG-Recomp"}]
 added: "2026-10-16"
@@ -16,6 +16,7 @@ creator: {"github":"SlippyGetBackHere"}
 cover: "./submission-1.png"
 release: "v0.3.0"
 download: "https://github.com/SlippyGetBackHere/Strike-Gunner-STG-Recomp/releases/tag/v0.3.0"
+oses: ["windows"]
 ---
 
 Native recompilation project of an under the radar SNES title, Strike Gunner S.T.G\! It's a classic shoot 'em up \(shmup\) where you can choose unique weapons before the start of each stage. It's a real gem, in my opinion\! The game should be fully playable from start to finish, I played through myself, but I have not had a chance to fully play with 2 players, and I have not tested the higher/lower difficulties.

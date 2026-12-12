@@ -19,6 +19,7 @@ added: "2026-03-28"
 cover: "/data/blog/20_nesrecomp-10-titles/DrMarioRecomp_eoeWPp44eP.png"
 release: "v1.4.0"
 download: "https://github.com/mstan/DrMarioNesRecomp/releases/tag/v1.4.0"
+oses: ["windows"]
 ---
 
 Dr. Mario runs as a native PC game through [NESRecomp](/hardware/nes).

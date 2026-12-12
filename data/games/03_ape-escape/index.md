@@ -17,6 +17,7 @@ added: "2026-06-07"
 cover: "./ape-escape.webp"
 release: "v0.5.11"
 download: "https://github.com/mstan/ApeEscapeRecomp/releases/tag/v0.5.11"
+oses: ["windows","linux"]
 ---
 
 Ape Escape is a milestone for [PSXRecomp](/hardware/playstation): the first public PlayStation recomp here built around analog movement and camera control.

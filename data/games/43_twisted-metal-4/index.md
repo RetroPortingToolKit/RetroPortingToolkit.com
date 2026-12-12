@@ -19,6 +19,7 @@ added: "2026-08-07"
 cover: "./boxart.webp"
 release: "v0.3.37"
 download: "https://github.com/TechnicallyComputers/TwistedMetal4Recomp/releases/tag/v0.3.37"
+oses: ["windows","macos","linux"]
 ---
 
 TwistedMetal4 Recompiled is a community project by TechnicallyComputers.

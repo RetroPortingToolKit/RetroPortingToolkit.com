@@ -1,11 +1,11 @@
 ---
 title: "Poy Poy"
 desc: "Konami's 1997 four-player party brawler Poy Poy (USA) as a native Windows and Linux program, built with PSXRecomp. The whole game is playable start to finish, with up to four players on controllers, a start screen with named saves, and optional comforts such as an easier dive. Installer, portable ZIP and AppImage available. Bring your own game data from your own disc; none is included."
-kicker: "Community submission"
+kicker: "PlayStation"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/tpbj/poypoy-recomp"
-status: "Community submission"
+status: "Playable"
 platform: "playstation"
 links: [{"label":"Project on GitHub","href":"https://github.com/tpbj/poypoy-recomp"}]
 added: "2026-11-28"
@@ -16,6 +16,7 @@ creator: {"github":"tpbj"}
 cover: "./submission-1.webp"
 release: "v0.1.0"
 download: "https://github.com/tpbj/poypoy-recomp/releases/tag/v0.1.0"
+oses: ["windows","linux"]
 ---
 
 Konami's 1997 four-player party brawler Poy Poy \(USA\) as a native Windows and Linux program, built with [PSXRecomp](/hardware/playstation). The whole game is playable start to finish, with up to four players on controllers, a start screen with named saves, and optional comforts such as an easier dive. Installer, portable ZIP and AppImage available. Bring your own game data from your own disc; none is included.

@@ -1,11 +1,11 @@
 ---
 title: "Zelda Companion — A Link to the Past"
 desc: "A native Windows port of A Link to the Past built on snesrev/zelda3, with a modern portable launcher, smooth 1080p filtering, widescreen, controller/keybind setup, MSU-1 music import and progression-protected Treasure Shuffle. Experimental online co-op supports up to 8 players with names, tunic colors and optional shared gear/progress. Shared combat is limited. Requires your own original USA ROM; no game data or music is included. Demo: https://streamable.com/c6fu71"
-kicker: "Community submission"
+kicker: "Super Nintendo"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/rages4calm/zelda-companion"
-status: "Community submission"
+status: "Playable alpha"
 links: [{"label":"Project on GitHub","href":"https://github.com/rages4calm/zelda-companion"}]
 added: "2026-10-06"
 updated: "2026-10-06"
@@ -15,6 +15,8 @@ creator: {"github":"rages4calm","discord":"chrono.trigger"}
 cover: "./submission-1.png"
 release: "v0.3.1"
 download: "https://github.com/rages4calm/zelda-companion/releases/tag/v0.3.1"
+platform: "super-nintendo"
+oses: ["windows"]
 ---
 
 A native Windows port of A Link to the Past built on snesrev/zelda3, with a modern portable launcher, smooth 1080p filtering, widescreen, controller/keybind setup, MSU-1 music import and progression-protected Treasure Shuffle. Experimental online co-op supports up to 8 players with names, tunic colors and optional shared gear/progress. Shared combat is limited. Requires your own original USA ROM; no game data or music is included. Demo: https://streamable.com/c6fu71

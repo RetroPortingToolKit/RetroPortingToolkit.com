@@ -18,6 +18,7 @@ cover: "./actraiser-recompiled.webp"
 release: "v0970"
 download: "https://github.com/DerrickGold/ar-recomp/releases/tag/v0970"
 updated: "2026-12-10"
+oses: ["windows","macos","linux","android"]
 ---
 
 ActRaiser is a community [SNESRecomp](/hardware/super-nintendo) project by DerrickGold.

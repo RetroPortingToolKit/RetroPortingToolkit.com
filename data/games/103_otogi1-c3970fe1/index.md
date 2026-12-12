@@ -1,12 +1,12 @@
 ---
 title: "Otogi: Myth of Demons"
 desc: "Static recompilation of the original Xbox release. Boots the retail XBE on Linux, runs the title's own main loop, streams the menu BGM and opens a framebuffer window. Research preview: the UI draws, the 3D scene and controller input are not wired yet. You supply your own disc; no game data is included."
-kicker: "Community submission"
+kicker: "Original Xbox"
 tags: ["Community"]
 provenance: "community"
 platform: "xbox"
 repo: "https://github.com/sigods/otogi1"
-status: "Community submission"
+status: "Early alpha"
 links: [{"label":"Project on GitHub","href":"https://github.com/sigods/otogi1"}]
 added: "2026-10-21"
 updated: "2026-10-21"

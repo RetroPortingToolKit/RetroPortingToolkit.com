@@ -17,6 +17,7 @@ added: "2026-06-22"
 cover: "./pokemon-firered.webp"
 release: "v0.0.9"
 download: "https://github.com/mstan/FireRedLeafGreenRecomp/releases/tag/v0.0.9"
+oses: ["windows"]
 ---
 
 Pokemon FireRed and LeafGreen, the Kanto remakes, run as native PC games through [GBARecomp](/hardware/game-boy-advance).

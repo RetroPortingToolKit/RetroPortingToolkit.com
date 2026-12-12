@@ -21,6 +21,7 @@ updated: "2026-11-29"
 added: "2026-11-04"
 release: "v0.5.4"
 download: "https://github.com/mstan/JSRFRecomp/releases/tag/v0.5.4"
+oses: ["windows","linux"]
 ---
 
 Jet Set Radio Future runs on [XboxLLR](/hardware/xbox), the same engine as [Blinx](/games/blinxrecomp-7f8296d8).

@@ -1,17 +1,18 @@
 ---
 title: "KuOnPc"
 desc: "Started and currently running at a Kuon Decomp. currently in the early phases but making good progress"
-kicker: "Community submission"
+kicker: "PlayStation 2"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/retrospective-dev/KuOnPc"
-status: "Community submission"
+status: "Early alpha"
 links: [{"label":"Project on GitHub","href":"https://github.com/retrospective-dev/KuOnPc"}]
 added: "2026-10-17"
 updated: "2026-10-17"
 submissionId: "4b3bb4fd906d6d42"
 draft: false
 creator: {"github":"retrospective-dev","discord":"@retro-spectiveShow on youtube"}
+group: "PlayStation 2"
 ---
 
 Started and currently running at a Kuon Decomp. currently in the early phases but making good progress

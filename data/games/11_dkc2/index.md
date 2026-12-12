@@ -17,6 +17,7 @@ added: "2026-07-18"
 cover: "/data/blog/10_building-enhancing-recomps/dkc2-wide.webp"
 release: "v0.0.2"
 download: "https://github.com/mstan/DKC2Recomp/releases/tag/v0.0.2"
+oses: ["windows"]
 ---
 
 Donkey Kong Country 2 is an early [SNESRecomp](/hardware/super-nintendo) project led by contributor Nicktendonick.

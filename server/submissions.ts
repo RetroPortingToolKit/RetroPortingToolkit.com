@@ -20,18 +20,28 @@ const ALLOWED_IMAGE_TYPES = new Map<string, string>([
   ["image/gif", ".gif"],
 ]);
 
-const TOOLKIT_PLATFORMS: { re: RegExp; platform: string; kicker: string; group: string }[] = [
-  { re: /\bpsxrecomp\b|\bps1\b|\bplaystation\b/i, platform: "playstation", kicker: "PlayStation", group: "PlayStation" },
+const TOOLKIT_PLATFORMS: { re: RegExp; platform?: string; kicker: string; group: string }[] = [
+  { re: /\bpsxrecomp\b|\bps1\b|\bplaystation\s*1?\b(?!\s*[23])/i, platform: "playstation", kicker: "PlayStation", group: "PlayStation" },
   { re: /\bsnesrecomp\b|\bsnes\b|\bsuper nintendo\b/i, platform: "super-nintendo", kicker: "Super Nintendo", group: "Super Nintendo" },
   { re: /\bnesrecomp\b|\bnes\b/i, platform: "nes", kicker: "NES", group: "NES" },
   { re: /\bgbarecomp\b|\bgba\b|\bgame boy advance\b/i, platform: "game-boy-advance", kicker: "Game Boy Advance", group: "Game Boy Advance" },
   { re: /\bndsrecomp\b|\bnintendo ds\b/i, platform: "nintendo-ds", kicker: "Nintendo DS", group: "Nintendo DS" },
   { re: /\bgenesisrecomp\b|\bsega genesis\b|\bmega drive\b/i, platform: "sega-genesis", kicker: "Sega Genesis", group: "Sega Genesis" },
   { re: /\bvirtualboy\b|\bvirtual boy\b/i, platform: "virtual-boy", kicker: "Virtual Boy", group: "Virtual Boy" },
-  { re: /\bn64recomp\b|\bnintendo 64\b|\bn64\b/i, platform: "n64", kicker: "Nintendo 64", group: "Nintendo 64" },
+  { re: /\bamiga\b/i, platform: "amiga", kicker: "Amiga", group: "Amiga" },
+  { re: /\bcommodore\s*64\b|\bc64\b/i, platform: "commodore-64", kicker: "Commodore 64", group: "Commodore 64" },
+  { re: /\bmaster system\b|\bgame gear\b/i, platform: "master-system-game-gear", kicker: "Master System & Game Gear", group: "Master System & Game Gear" },
+  { re: /\bxbox\s*360\b/i, kicker: "Xbox 360", group: "Xbox 360" },
   { re: /\bxboxllr\b|\bxbox\b/i, platform: "xbox", kicker: "Xbox", group: "Xbox" },
   { re: /\bcd-?i\b/i, platform: "cd-i", kicker: "CD-i", group: "CD-i" },
-  { re: /\bgame boy\b|\bgbc\b/i, platform: "game-boy", kicker: "Game Boy", group: "Game Boy" },
+  { re: /\bn64recomp\b|\bnintendo 64\b|\bn64\b/i, kicker: "Nintendo 64", group: "Nintendo 64" },
+  { re: /\bgame boy\b|\bgbc\b/i, kicker: "Game Boy", group: "Game Boy" },
+  { re: /\bplaystation\s*2\b|\bps2\b/i, kicker: "PlayStation 2", group: "PlayStation 2" },
+  { re: /\bplaystation\s*3\b|\bps3\b/i, kicker: "PlayStation 3", group: "PlayStation 3" },
+  { re: /\bgamecube\b/i, kicker: "GameCube", group: "GameCube" },
+  { re: /\bdreamcast\b/i, kicker: "Dreamcast", group: "Dreamcast" },
+  { re: /\bpsp\b/i, kicker: "PSP", group: "PSP" },
+  { re: /\bnintendo switch\b|\bswitch\b/i, kicker: "Nintendo Switch", group: "Nintendo Switch" },
 ];
 
 const ipLastSubmit = new Map<string, number>();
@@ -328,13 +338,19 @@ export async function handleSubmissions(req: Request, env: Env, store: RepoStore
   const combinedText = `${meta.name} ${meta.description} ${body.description || ""} ${meta.readme.slice(0, 3000)}`;
   const detected = TOOLKIT_PLATFORMS.find((t) => t.re.test(combinedText));
 
-  // Allocate next numeric folder prefix
+  // Allocate next numeric folder prefix & clean readable slug (only append hash on collision)
   let maxOrder = 0;
+  const existingSlugs = new Set<string>();
   for (const p of gamePaths) {
-    const m = p.split("/")[2]?.match(/^(\d+)_/);
-    if (m) maxOrder = Math.max(maxOrder, Number.parseInt(m[1], 10));
+    const seg = p.split("/")[2] || "";
+    const m = seg.match(/^(\d+)_(.+)$/);
+    if (m) {
+      maxOrder = Math.max(maxOrder, Number.parseInt(m[1], 10));
+      existingSlugs.add(m[2].toLowerCase());
+    }
   }
-  const slug = `${slugify(body.title || meta.name) || "project"}-${shortId}`;
+  const baseSlug = slugify(body.title || meta.name) || "project";
+  const slug = existingSlugs.has(baseSlug.toLowerCase()) ? `${baseSlug}-${shortId}` : baseSlug;
   const folder = `data/games/${String(maxOrder + 1).padStart(2, "0")}_${slug}`;
   const pagePath = `${folder}/index.md`;
   const pageUrl = `/games/${slug}`;
@@ -347,14 +363,21 @@ export async function handleSubmissions(req: Request, env: Env, store: RepoStore
     parsed.host === "github" ? { github: parsed.owner } : { gitlab: parsed.owner };
   if (body.discord?.trim()) creator.discord = body.discord.trim().replace(/^@/, "");
 
+  const inferredStatus = /\b(?:fully playable|100% playable|end to end|complete)\b/i.test(combinedText)
+    ? "Playable"
+    : /\bplayable\b/i.test(combinedText)
+      ? "Playable alpha"
+      : "Early alpha";
+
   const fm: Record<string, unknown> = {
     title,
     kicker: detected?.kicker || "Community",
     desc: description,
-    status: "Community submission",
+    status: inferredStatus,
     availability: "Source only",
     provenance: "community",
-    ...(detected ? { platform: detected.platform, group: detected.group } : {}),
+    ...(detected?.platform ? { platform: detected.platform } : {}),
+    ...(detected ? { group: detected.group } : {}),
     repo: parsed.canonical,
     creator,
     ...(imported[0] ? { cover: `./${imported[0].name}` } : {}),

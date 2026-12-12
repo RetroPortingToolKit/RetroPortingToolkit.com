@@ -1,11 +1,11 @@
 ---
 title: "Final Fantasy NSE Recomp"
 desc: "FInal Fantasy NSE Static Recomp"
-kicker: "Community submission"
+kicker: "NES"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/bigevilmods/FInal-Fantasy-NSE-Recomp"
-status: "Community submission"
+status: "Playable"
 links: [{"label":"Project on GitHub","href":"https://github.com/bigevilmods/FInal-Fantasy-NSE-Recomp"}]
 added: "2026-11-01"
 updated: "2026-11-21"
@@ -14,6 +14,7 @@ draft: false
 creator: {"github":"bigevilmods","discord":"bigevildev"}
 release: "1.0"
 download: "https://github.com/bigevilmods/FInal-Fantasy-NSE-Recomp/releases/tag/1.0"
+platform: "nes"
 ---
 
 FInal Fantasy NSE Static Recomp

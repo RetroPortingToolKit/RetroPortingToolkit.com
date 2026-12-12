@@ -1,12 +1,12 @@
 ---
 title: Megaman 2 NES Recomp
 desc: Mega Man 2 (NES) static recompilation on NESRecomp (private)
-kicker: Community submission
+kicker: "NES"
 tags:
   - Community
 provenance: community
 repo: https://github.com/mstan/MegaMan2NESRecomp
-status: Community submission
+status: "Playable"
 platform: nes
 links:
   - label: Project on GitHub
@@ -21,6 +21,7 @@ creator:
 cover: ./submission-1.png
 release: v1.0.2
 download: https://github.com/mstan/MegaMan2NESRecomp/releases/tag/v1.0.2
+oses: ["windows"]
 ---
 
 Mega Man 2 \(NES\) static recompilation on [NESRecomp](/hardware/nes) \(private\)

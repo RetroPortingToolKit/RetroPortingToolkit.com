@@ -18,6 +18,7 @@ added: "2026-08-02"
 cover: "./boxart.webp"
 release: "v0.0.7"
 download: "https://github.com/mstan/DragonBallZLegacyofGokuIIRecomp/releases/tag/v0.0.7"
+oses: ["windows"]
 ---
 
 The Legacy of Goku II is an experimental [GBARecomp](/hardware/game-boy-advance) preview.

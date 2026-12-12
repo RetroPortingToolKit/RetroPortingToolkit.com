@@ -1,14 +1,14 @@
 ---
 title: "Super Dodge Ball Recomp"
 desc: "Super Dodge Ball (NES) static recompilation via NESRecomp — bring your own ROM"
-kicker: "Community submission"
+kicker: "NES"
 tags:
   - "Super Dodge Ball"
   - "NES"
   - "Nintendo Entertainment System"
 provenance: "community"
 repo: "https://github.com/saftle/Super-Dodge-Ball-Recomp"
-status: "Community submission"
+status: "Playable"
 platform: "nes"
 links: [{"label":"Project on GitHub","href":"https://github.com/saftle/Super-Dodge-Ball-Recomp"}]
 added: "2026-12-04"
@@ -19,6 +19,7 @@ creator: {"github":"saftle","discord":"saftle"}
 cover: "./Screenshot_2026-12-04_18-09-48.webp"
 release: "v1.0.1"
 download: "https://github.com/saftle/Super-Dodge-Ball-Recomp/releases/tag/v1.0.1"
+oses: ["windows","linux"]
 ---
 
 ![](./submission-1.png)

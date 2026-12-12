@@ -17,6 +17,7 @@ added: "2026-08-06"
 cover: "./sf2-banner.webp"
 release: "v0.2.0"
 download: "https://github.com/alexbeavs-ps1-ports/syphon-filter-2-recomp/releases/tag/v0.2.0"
+oses: ["windows","macos","linux"]
 ---
 
 Syphon Filter 2 Recompiled is a community project by Alexbeav.

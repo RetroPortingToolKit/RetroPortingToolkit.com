@@ -26,6 +26,7 @@ updates:
     text: "v0.1 released for Windows; Android alpha added with widescreen, accelerometer steering and touch controls"
 release: "v0.1"
 download: "https://github.com/elprogramadorloco-arch/korokoro-recomp/releases/tag/v0.1"
+oses: ["android"]
 ---
 
 KoroKoroRecomp is a native static recompilation of **KoroKoro Post nin** for the original PlayStation (Japan, SLPS-03479).

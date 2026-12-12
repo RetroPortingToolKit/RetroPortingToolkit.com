@@ -17,6 +17,7 @@ added: "2026-06-22"
 cover: "./pokemon-ruby.webp"
 release: "v0.0.12"
 download: "https://github.com/mstan/RubySapphireRecomp/releases/tag/v0.0.12"
+oses: ["windows"]
 ---
 
 Pokemon Ruby and Sapphire opened Gen 3, and this [GBARecomp](/hardware/game-boy-advance) project turns both into native PC games.

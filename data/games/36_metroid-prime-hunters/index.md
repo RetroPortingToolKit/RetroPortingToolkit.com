@@ -21,6 +21,7 @@ updated: "2026-12-06"
 added: "2026-08-01"
 release: "v0.8.3"
 download: "https://github.com/mstan/MetroidPrimeHuntersRecomp/releases/tag/v0.8.3"
+oses: ["windows"]
 ---
 
 Metroid Prime Hunters is the one public game built on [ndsrecomp](/hardware/nintendo-ds), the core team's very early Nintendo DS recompiler. The framework itself is pre-alpha research, but this title runs ahead of it as a public alpha: a DS shooter with mouse aiming and a genuinely wider field of view.

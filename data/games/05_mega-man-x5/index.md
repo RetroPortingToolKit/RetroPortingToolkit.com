@@ -17,6 +17,7 @@ added: "2026-07-05"
 cover: "./mega-man-x5.webp"
 release: "v1.0.4"
 download: "https://github.com/mstan/MegaManX5Recomp/releases/tag/v1.0.4"
+oses: ["windows","linux"]
 ---
 
 Mega Man X5 holds the middle of [PSXRecomp](/hardware/playstation)'s PlayStation X run, between [Mega Man X4](/games/mega-man-x4) and [Mega Man X6](/games/mega-man-x6). It is further along than its number suggests: the intro movies decode and play, stages work, and saving works, with no known crashes on the covered path.

@@ -1,11 +1,11 @@
 ---
 title: "UrbanRecomp"
 desc: "A faithful recomp project of SimCity for the SNES. Adding widescreen, a new scenario, cheatmenu, freeplay of all scenarios. Fixing several small bugs, speeding up ma generation etc."
-kicker: "Community submission"
+kicker: "Super Nintendo"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/blackerking/UrbanRecomp"
-status: "Community submission"
+status: "Playable"
 platform: "super-nintendo"
 links: [{"label":"Project on GitHub","href":"https://github.com/blackerking/UrbanRecomp"}]
 added: "2026-09-24"
@@ -16,6 +16,7 @@ creator: {"github":"blackerking"}
 cover: "./submission-1.webp"
 release: "v1.1.1"
 download: "https://github.com/blackerking/UrbanRecomp/releases/tag/v1.1.1"
+oses: ["windows","linux"]
 ---
 
 A faithful recomp project of SimCity for the SNES. Adding widescreen, a new scenario, cheatmenu, freeplay of all scenarios. Fixing several small bugs, speeding up ma generation etc.

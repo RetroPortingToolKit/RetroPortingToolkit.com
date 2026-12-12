@@ -20,6 +20,7 @@ updated: "2026-10-03"
 added: "2026-06-04"
 release: "v1.2.0"
 download: "https://github.com/mstan/MegaManX6Recomp/releases/tag/v1.2.0"
+oses: ["windows"]
 ---
 
 Mega Man X6 is one of the most complete titles in the [PSXRecomp](/hardware/playstation) ecosystem.

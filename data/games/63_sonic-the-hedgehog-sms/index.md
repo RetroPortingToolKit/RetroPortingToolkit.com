@@ -17,6 +17,7 @@ added: "2026-06-23"
 cover: "./green-hill-zone.png"
 release: "v0.0.5"
 download: "https://github.com/mstan/SonicTheHedgehogSMSRecomp/releases/tag/v0.0.5"
+oses: ["windows"]
 ---
 
 This is the 8-bit Sonic the Hedgehog for Master System, not the Genesis game with the same name.

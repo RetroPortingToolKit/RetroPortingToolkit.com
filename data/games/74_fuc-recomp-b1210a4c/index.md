@@ -1,11 +1,11 @@
 ---
 title: "Fate Unlimited Codes"
 desc: "Hybrid native Fate/unlimited codes project: PSP static-recompilation/gameplay base with PS2 assets and controls in development. "
-kicker: "Community submission"
+kicker: "PSP"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/elprogramadorloco-arch/fuc-recomp"
-status: "Community submission"
+status: "Playable alpha"
 links: [{"label":"Project on GitHub","href":"https://github.com/elprogramadorloco-arch/fuc-recomp"}]
 added: "2026-09-16"
 updated: "2026-09-16"
@@ -15,6 +15,7 @@ creator: {"github":"elprogramadorloco-arch","discord":"elprogramadorloco_87045"}
 cover: "https://jetta.vgmtreasurechest.com/soundtracks/fate-unlimited-codes/Box%20Art%20PSP.jpg"
 release: "v0.0.5"
 download: "https://github.com/elprogramadorloco-arch/fuc-recomp/releases/tag/v0.0.5"
+group: "PSP"
 ---
 
 Hybrid native Fate/unlimited codes project: PSP static-recompilation/gameplay base with PS2 assets and controls in development.

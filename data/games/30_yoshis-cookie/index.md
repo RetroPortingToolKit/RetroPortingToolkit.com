@@ -19,6 +19,7 @@ added: "2026-03-29"
 cover: "/data/blog/20_nesrecomp-10-titles/YoshisCookieRecomp_L6PeM5RcYX.png"
 release: "v1.2.0"
 download: "https://github.com/mstan/YoshisCookieRecomp/releases/tag/v1.2.0"
+oses: ["windows"]
 ---
 
 Yoshi's Cookie runs as a native PC game through [NESRecomp](/hardware/nes).

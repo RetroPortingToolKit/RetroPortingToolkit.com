@@ -1214,3 +1214,73 @@ a.docs-card-link:hover {
   color: var(--ink);
   border-color: var(--ink);
 }
+
+/* Docs landing: Choose Your Path cards */
+.docs-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0 38px;
+}
+@media (max-width: 680px) {
+  .docs-paths {
+    grid-template-columns: 1fr;
+  }
+}
+.docs-path-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-soft);
+}
+.docs-path-eyebrow {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent, #0066cc);
+}
+.docs-path-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.docs-path-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.docs-path-links {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.docs-path-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.docs-path-links a:hover {
+  color: var(--accent, #0066cc);
+}
+.docs-sections-heading {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

@@ -17,6 +17,7 @@ added: "2026-08-07"
 cover: "./boxart.webp"
 release: "v0.3.19"
 download: "https://github.com/TechnicallyComputers/Marvel-vs.-Capcom-Clash-of-Super-Heroes-Recomp/releases/tag/v0.3.19"
+oses: ["windows","macos","linux"]
 ---
 
 Marvel vs. Capcom has a community [PSXRecomp](/hardware/playstation) build by TechnicallyComputers.

@@ -1,11 +1,11 @@
 ---
 title: "Bomberman Online Recompiled"
 desc: "Online-supported recomp of bomberman online for the dreamcast"
-kicker: "Community submission"
+kicker: "Dreamcast"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/nvd123-YT/BombermanOnlineRecomp"
-status: "Community submission"
+status: "Playable"
 links: [{"label":"Project on GitHub","href":"https://github.com/nvd123-YT/BombermanOnlineRecomp"}]
 added: "2026-11-08"
 updated: "2026-11-09"
@@ -14,6 +14,7 @@ draft: false
 creator: {"github":"nvd123-YT","discord":"nvd123_YT"}
 release: "v1.0.6"
 download: "https://github.com/nvd123-YT/BombermanOnlineRecomp/releases/tag/v1.0.6"
+group: "Dreamcast"
 ---
 
 Online-supported recomp of bomberman online for the dreamcast

@@ -19,6 +19,7 @@ added: "2026-03-15"
 cover: "./voxel-3d.webp"
 release: "v1.12.5"
 download: "https://github.com/mstan/LegendOfZeldaNESRecomp/releases/tag/v1.12.5"
+oses: ["windows"]
 ---
 
 The Legend of Zelda runs as a native PC game through [NESRecomp](/hardware/nes).

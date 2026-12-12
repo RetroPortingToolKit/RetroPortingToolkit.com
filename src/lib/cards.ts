@@ -1,4 +1,5 @@
 import { chipColorFor, CHIP_PALETTE } from "./chipColor";
+import { detectFeatures, detectOses, OS_LABELS, playabilityTier } from "./catalogMeta";
 import { pathFor, type SiteData } from "./content";
 import type { CardMedia, CatalogKind, Item } from "./types";
 
@@ -66,8 +67,22 @@ export function cardForItem(data: SiteData, item: Item, idx = 0): CardMedia {
 
   let chips: { label: string; color: string }[] | undefined;
   let weight: number | undefined;
-  if (kind === "game" && item.kicker) {
-    chips = [{ label: item.kicker, color }];
+  const tier = kind === "game" ? playabilityTier(item) : undefined;
+  const oses = kind === "game" ? detectOses(item) : undefined;
+  const features = kind === "game" ? detectFeatures(item) : undefined;
+
+  if (kind === "game") {
+    chips = [];
+    if (group || item.kicker) {
+      const label = group || item.kicker;
+      chips.push({ label, color: chipColorFor(label) ?? color });
+    }
+    if (tier) {
+      chips.push({ label: tier.label, color: tier.color });
+    }
+    if (item.release) {
+      chips.push({ label: item.release, color: "#334155" });
+    }
   } else if (kind === "hardware") {
     const count = data.games.filter((g) => g.platform === item.slug).length;
     weight = count;
@@ -86,11 +101,18 @@ export function cardForItem(data: SiteData, item: Item, idx = 0): CardMedia {
     color,
     image,
     video: clip?.mp4,
-    group,
+    group: group ?? (kind === "game" ? item.kicker : undefined),
     chips,
     weight,
     added: item.added,
     updated: item.updated,
+    tier: tier?.id,
+    tierRank: tier?.rank,
+    oses: oses?.map((o) => OS_LABELS[o] ? o : o),
+    features,
+    provenance: item.provenance ?? "core",
+    hasDownload: Boolean(item.download || item.release),
+    release: item.release,
   };
 }
 

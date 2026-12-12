@@ -18,6 +18,7 @@ cover: "./mmx2-wide.webp"
 release: "v0.2.4"
 download: "https://github.com/mstan/MegaManX2Recomp/releases/tag/v0.2.4"
 updated: "2026-12-08"
+oses: ["windows"]
 ---
 
 Mega Man X2 is a [SNESRecomp](/hardware/super-nintendo) project for the second SNES Mega Man X game.

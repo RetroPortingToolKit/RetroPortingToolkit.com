@@ -1,11 +1,11 @@
 ---
 title: "BattleTanx: Global Assault PC Port"
 desc: "Native Windows and Linux port of BattleTanx: Global Assault using N64Recomp, N64ModernRuntime, RT64, and SDL2. Requires a legally owned original game image; no copyrighted game data is included."
-kicker: "Community submission"
+kicker: "Nintendo 64"
 tags: ["Community"]
 provenance: "community"
 repo: "https://github.com/TheGh0stShip/BattleTanx-Global-Assault-PC-Port"
-status: "Community submission"
+status: "Playable alpha"
 links: [{"label":"Project on GitHub","href":"https://github.com/TheGh0stShip/BattleTanx-Global-Assault-PC-Port"}]
 added: "2026-10-15"
 updated: "2026-10-15"
@@ -15,6 +15,8 @@ creator: {"github":"TheGh0stShip"}
 cover: "./submission-1.webp"
 release: "v0.2.5"
 download: "https://github.com/TheGh0stShip/BattleTanx-Global-Assault-PC-Port/releases/tag/v0.2.5"
+group: "Nintendo 64"
+oses: ["windows"]
 ---
 
 Native Windows and Linux port of BattleTanx: Global Assault using N64Recomp, N64ModernRuntime, RT64, and SDL2. Requires a legally owned original game image; no copyrighted game data is included.
