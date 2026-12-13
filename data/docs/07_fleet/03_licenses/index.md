@@ -148,6 +148,13 @@ These live in the [RetroPortingToolKit organization](https://github.com/RetroPor
 | [mstan/UmJammerLammyRecomp](https://github.com/mstan/UmJammerLammyRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
 | [mstan/JerseyDevilRecomp](https://github.com/mstan/JerseyDevilRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
 | [mstan/HotelMarioRecomp](https://github.com/mstan/HotelMarioRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | |
+| [mstan/PokemonRedAndBlueRecomp](https://github.com/mstan/PokemonRedAndBlueRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | Plus `PERMISSIONS.md` |
+| [mstan/PokemonYellowRecomp](https://github.com/mstan/PokemonYellowRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | Plus `PERMISSIONS.md` |
+| [mstan/TetrisGBRecomp](https://github.com/mstan/TetrisGBRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | Plus `PERMISSIONS.md` |
+| [mstan/SuperMarioLand2Recomp](https://github.com/mstan/SuperMarioLand2Recomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | Plus `PERMISSIONS.md` |
+| [mstan/SonicRRecomp](https://github.com/mstan/SonicRRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | Plus `PERMISSIONS.md` |
+| [mstan/SonicTheHedgehog2Recomp](https://github.com/mstan/SonicTheHedgehog2Recomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | Plus `PERMISSIONS.md` |
+| [mstan/DragonBallGTFinalBoutRecomp](https://github.com/mstan/DragonBallGTFinalBoutRecomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | Plus `PERMISSIONS.md` |
 | [PeriBluGaming/ToyStory2Recomp](https://github.com/PeriBluGaming/ToyStory2Recomp) | PolyForm Noncommercial 1.0.0 | `LICENSE` | Required Notice lines limit it to the files `NOTICE.md` marks as original project code |
 
 One more repository in the fleet carries a proprietary all rights reserved
@@ -157,10 +164,6 @@ site does not name, link or describe it until its owner has been asked.
 ## Repositories with no license file
 
 This site does not state or imply a license for repositories that carry no license file.
-
-**mstan (7).** `PokemonRedAndBlueRecomp`, `PokemonYellowRecomp`,
-`TetrisGBRecomp`, `SuperMarioLand2Recomp`, `SonicRRecomp`,
-`SonicTheHedgehog2Recomp`, `DragonBallGTFinalBoutRecomp`.
 
 **TechnicallyComputers (11).** `Bomberman-Fantasy-Race-Recomp`,
 `Bomberman-World-Recomp`, `BombermanPartyEditionRecomp`,
