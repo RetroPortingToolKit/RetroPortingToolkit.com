@@ -30,7 +30,17 @@ After shipping [F-Zero Forever](/blog/f-zero-forever) and [Ridge Racer Type 4 Mo
 
 These are **not** *Super Mario All-Stars* or *WipEout Omega Collection* style compilations that just slap separate ports behind a launcher menu. Each project **blends an entire series into a single game, remade inside the Godot engine**. Moving them into a modern engine does two things at once: it **future-proofs** 30-year-old classics on today's hardware with native performance, widescreen and ultrawide support, and every modern graphics upgrade we can give them (real-time ray tracing, global illumination, per-material shading, curved vehicle smoothing, and volumetric tunnel lighting), and it lets every track, vehicle, era, and soundtrack live inside one cohesive game. You can go straight from a 1994 course into a 1995 arcade track into a 1998 circuit inside the same cup or campaign grid, while every single title keeps its own real driving or flight physics underneath instead of being flattened into a generic clone.
 
-All the gameplay and quality-of-life upgrades I first built for [Ridge Racer Type 4 Modernized](https://github.com/RidgeRacerForever/RidgeRacerType4Modernized) carry forward across all eleven games too: analog throttle and brake triggers, smooth widescreen camera, right-stick 360-degree look-around, instant hold-to-rewind, 4-player local split screen, and online rollback multiplayer.
+All the gameplay QOL I did for [Ridge Racer Type 4 Modernized](https://github.com/RidgeRacerForever/RidgeRacerType4Modernized) carry forward across all 11 games:
+
+- analog throttle and brake triggers
+
+- smooth widescreen camera
+
+- right-stick 360-degree look-around
+
+- Forza-style rewind(!)
+
+- 4-player local split screen, and online rollback multiplayer.
 
 Working with AI coding agents across Rust, C/C++, GDScript, Python, and custom GPU shaders, we built over **140,000 lines of original code** between the two Godot projects, backed by more than 130 automated tests and frame-by-frame visual checks against original hardware. I directed the architecture, game design, controls, campaigns, and visual QA while agents did the heavy lifting on the low-level engine plumbing, disc importers, and shaders.
 
@@ -193,7 +203,7 @@ Neither of these projects would exist without the reverse engineers, engine deve
 
 - **Retro Porting Toolkit** contributors behind [recomp-net](https://github.com/RetroPortingToolKit/recomp-net) for rollback and relay netplay, plus the **Godot Engine** and **godot-rust (`gdext`)** communities.
 
-## Coming soon: follow along
+## How to help: follow along, beta test, or just hit me up!
 
 Neither project is out yet. I am still tightening lighting, textures, and edge-case visual checks against original footage before opening the repos and posting public builds.
 
