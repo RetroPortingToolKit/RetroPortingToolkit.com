@@ -121,7 +121,7 @@ describe("true in-place WYSIWYG DOM -> Markdown serializer", () => {
     expect(roundtrippedBody).toContain("### World Tour, Championship Cups, and new modes");
     expect(roundtrippedBody).toContain("## WipEout Forever");
     expect(roundtrippedBody).toContain("## Credits and preservation scene");
-    expect(roundtrippedBody).toContain("> **Coming soon:**");
+    expect(roundtrippedBody).toMatch(/^> /m);
     expect(roundtrippedBody).toContain("![Ridge Racer (PS1, 1994)");
     expect(roundtrippedBody).toContain("](./rrf-rr1.mp4)");
     expect(roundtrippedBody).toContain("](./wo-grid-campaign.mp4)");

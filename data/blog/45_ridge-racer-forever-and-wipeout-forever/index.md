@@ -9,7 +9,6 @@ tags:
   - PlayStation
   - Announcement
 featured: false
-draft: true
 desc: >-
   The definitive, future-proof Godot homage to eleven classic Ridge Racer and WipEout games: blended into two unified
   games with original handling, ray-traced visuals, Modernized controls and rewind, 4-player split screen, and online
