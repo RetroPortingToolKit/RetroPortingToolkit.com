@@ -1,26 +1,34 @@
 ---
-title: "Announcing Ridge Racer Forever and WipEout Forever"
-authors: ["Shokunin"]
-kicker: "Announcement"
-tags: ["Ridge Racer", "WipEout", "PlayStation", "Announcement"]
+title: Announcing Ridge Racer Forever and WipEout Forever (and a call for beta testers!)
+authors:
+  - Shokunin
+kicker: Announcement
+tags:
+  - Ridge Racer
+  - WipEout
+  - PlayStation
+  - Announcement
 featured: false
 draft: true
-desc: "The definitive, future-proof Godot homage to eleven classic Ridge Racer and WipEout games: blended into two unified games with original handling, ray-traced visuals, Modernized controls and rewind, 4-player split screen, and online netplay. Coming soon."
-date: "2026-12-16"
-layout: "article"
-cover: "./cover.webp"
+desc: >-
+  The definitive, future-proof Godot homage to eleven classic Ridge Racer and WipEout games: blended into two unified
+  games with original handling, ray-traced visuals, Modernized controls and rewind, 4-player split screen, and online
+  netplay. Coming soon.
+date: '2026-12-16'
+layout: article
+cover: ./cover.webp
 heroVideos:
-  - src: "./ridge-racer-forever-showcase.mp4"
-    caption: "Ridge Racer Forever: Ridge Racer, Rave Racer, Revolution, Rage Racer, and Type 4."
-  - src: "./wipeout-forever-showcase.mp4"
-    caption: "WipEout Forever: WipEout, XL / 2097, WipEout 64, WipEout 3, Pure, and Pulse."
+  - src: ./ridge-racer-forever-showcase.mp4
+    caption: 'Ridge Racer Forever: Ridge Racer, Rave Racer, Revolution, Rage Racer, and Type 4, as one megamix game.'
+  - src: ./wipeout-forever-showcase.mp4
+    caption: 'WipEout Forever: WipEout, XL / 2097, WipEout 64, WipEout 3, Pure, and Pulse as one megamix game.'
 ---
 
-> **Coming soon:** Neither project is released yet. Both are in active final polish ahead of public builds and source releases, so there are no download links today.
+> **These projects are work in progress!** I could use some help beta testing them. Neither is ready to be released yet. Both are in active final polish ahead of public builds and source releases, so there are no download links today.
 
 After shipping [F-Zero Forever](/blog/f-zero-forever) and [Ridge Racer Type 4 Modernized](https://github.com/RidgeRacerForever/RidgeRacerType4Modernized), I wanted to build the **definitive homage** to the two [PlayStation](/hardware/playstation) racing series I love most: **Ridge Racer** and **WipEout**.
 
-These are **not** *Super Mario All-Stars* or *WipEout Omega Collection* style compilations that just slap separate ports behind a launcher menu. Each project **blends an entire series into a single game inside the Godot engine**. Moving them into a modern engine does two things at once: it **future-proofs** 30-year-old classics on today's hardware with native performance, widescreen and ultrawide support, and every modern graphics upgrade we can give them (real-time ray tracing, global illumination, per-material shading, curved vehicle smoothing, and volumetric tunnel lighting), and it lets every track, vehicle, era, and soundtrack live inside one cohesive game. You can go straight from a 1994 course into a 1995 arcade track into a 1998 circuit inside the same cup or campaign grid, while every single title keeps its own real driving or flight physics underneath instead of being flattened into a generic clone.
+These are **not** *Super Mario All-Stars* or *WipEout Omega Collection* style compilations that just slap separate ports behind a launcher menu. Each project **blends an entire series into a single game, remade inside the Godot engine**. Moving them into a modern engine does two things at once: it **future-proofs** 30-year-old classics on today's hardware with native performance, widescreen and ultrawide support, and every modern graphics upgrade we can give them (real-time ray tracing, global illumination, per-material shading, curved vehicle smoothing, and volumetric tunnel lighting), and it lets every track, vehicle, era, and soundtrack live inside one cohesive game. You can go straight from a 1994 course into a 1995 arcade track into a 1998 circuit inside the same cup or campaign grid, while every single title keeps its own real driving or flight physics underneath instead of being flattened into a generic clone.
 
 All the gameplay and quality-of-life upgrades I first built for [Ridge Racer Type 4 Modernized](https://github.com/RidgeRacerForever/RidgeRacerType4Modernized) carry forward across all eleven games too: analog throttle and brake triggers, smooth widescreen camera, right-stick 360-degree look-around, instant hold-to-rewind, 4-player local split screen, and online rollback multiplayer.
 
@@ -164,6 +172,7 @@ Ridge Racer Forever targets Windows and Apple Silicon macOS; WipEout Forever tar
 Neither of these projects would exist without the reverse engineers, engine developers, and artists across the Ridge Racer and WipEout communities. Full credit to everyone whose open-source work, decompilations, format research, or visual direction made this possible:
 
 ### Ridge Racer Forever
+
 - **Kris (`khasinski`)** for the native **Rage Racer PC** and **Ridge Racer Type 4 PC** decompilations that power both games' simulation cores inside Ridge Racer Forever.
 - **kazuyette** for [rr-decomp](https://github.com/kazuyette/rr-decomp) and [rr-pc-port](https://github.com/kazuyette/rr-pc-port), which made verifying PS1 Ridge Racer's rules, tables, and handling against retail possible.
 - **RobGreenUK** for [Ridge-Racer-PS1-Recomp](https://github.com/RobGreenUK/Ridge-Racer-PS1-Recomp) and [Ridge-Racer-Revolution-PS1-Recomp](https://github.com/RobGreenUK/Ridge-Racer-Revolution-PS1-Recomp), and **AcidicVoid** for [extraction-racer-revolution](https://github.com/AcidicVoid/extraction-racer-revolution), whose file-format research guided our PS1 Ridge Racer and Revolution importers.
@@ -172,6 +181,7 @@ Neither of these projects would exist without the reverse engineers, engine deve
 - **Rich Geldreich (`richgel999`)** for [neural_upsampler](https://github.com/richgel999/neural_upsampler) public-domain weights used in our local texture upscaler.
 
 ### WipEout Forever
+
 - **Ninja Dynamics** for **WO4K** (WipEout 2097 / XL modern mod), whose MIT-licensed work directly inspired and informed WipEout Forever's 4-bounce global illumination, wet puddles, volumetric tunnel light, hovercraft lighting, and visual direction.
 - **FURIA-dev** for [FURIA-LWP](https://github.com/FURIA-dev/FURIA-LWP), the WipEout HD Fury 3D particle-ship backdrop integrated behind the Grid front end (which I also contributed a native macOS Metal port to).
 - **topaxi** and contributors for [OpenAntiGrav](https://github.com/topaxi/OpenAntiGrav), whose MIT/Apache-2.0 format parsers and 3D anti-gravity physics power WipEout Pure and WipEout Pulse.
@@ -180,6 +190,7 @@ Neither of these projects would exist without the reverse engineers, engine deve
 - **NR74W** for [WipEout-Fonts](https://github.com/NR74W/WipEout-Fonts), providing faithful OpenType remakes of WipEout's era typography across all six HUDs.
 
 ### Shared infrastructure
+
 - **Retro Porting Toolkit** contributors behind [recomp-net](https://github.com/RetroPortingToolKit/recomp-net) for rollback and relay netplay, plus the **Godot Engine** and **godot-rust (`gdext`)** communities.
 
 ## Coming soon: follow along
