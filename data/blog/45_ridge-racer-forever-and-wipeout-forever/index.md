@@ -92,35 +92,47 @@ Original **WipEout** (1995) keeps its heavy pitch-sensitive nose and unforgiving
 
 ![WipEout 64 (1998) running Klies Bridge under a polar aurora sky with glowing track arches.](./wo-64.mp4)
 
-**WipEout 3 & Special Edition** (1999 / 2000) keeps its planted F7200 grip, sharp airbrakes, and Hyperthrust across the full Special Edition track roster including Classic and Prototype circuits.
+**WipEout 3 & Special Edition** (1999 / 2000) keeps its planted F7200 grip, sharp airbrakes, and Hyperthrust across the full Special Edition track roster including Classic and Prototype circuits. We are also actively integrating the native `ship3out` core to push WipEout 3: Special Edition fidelity even further.
 
 ![WipEout 3 Special Edition (1999 / 2000) gliding across Porto Kora at twilight.](./wo-3.mp4)
 
-**WipEout Pure** (2005) and **WipEout Pulse** (2007) run full rigid-body anti-gravity physics with double-tap sideshifts, airborne barrel rolls, weapon absorb, and vertical magnetic strips.
+**WipEout Pure** (2005) and **WipEout Pulse** (2007) run full rigid-body anti-gravity physics with double-tap sideshifts, airborne barrel rolls, weapon absorb, vertical magnetic strips, and title-specific Pure versus Pulse missile physics and soft volumetric particles.
 
-![WipEout Pure (2005) skimming across Blue Ridge with translucent water and glowing beacons.](./wo-pure.mp4)
+![WipEout Pure (2005) skimming across Vineta K with sunlit coastal reflections, underwater glass tunnels, and glowing beacons.](./wo-pure.mp4)
 
-![WipEout Pulse (2007) climbing Vertigo's near-vertical glowing magnetic strip.](./wo-pulse.mp4)
+![WipEout Pulse (2007) climbing Talon's Junction's near-vertical glowing magnetic strip.](./wo-pulse.mp4)
 
-### Fury-inspired Grid menu, 87-event campaign, and Zone Mode across all 6 games
+Each game also gets its own era-accurate HUD layout and series typography powered by `NR74W/WipEout-Fonts` (`F5000`, `2097`, `Amalgama`, `F500 Ang-ular`, `FX300 Angular`, and `X2`) so switching eras immediately feels right on screen.
 
-WipEout menus are half the identity of the series, so I wanted a front end that felt worthy of WipEout HD Fury. We built a standalone Grid menu backed by a real-time **16,384-particle 3D anti-gravity ship backdrop** that morphs between ship silhouettes natively on macOS, Windows, and Linux without external wallpaper software.
+![Authentic per-game series typography and modern lighting on WipEout XL / 2097 (Talon's Reach, left) and WipEout Pure (Vineta K, right).](./wo-hud-fonts.webp)
 
-![The built-in 3D particle ship backdrop powering WipEout Forever's Fury-inspired Grid menu.](./wo-fury-backdrop.mp4)
+### Fury Grid campaign, Ship Gallery, unlockable era themes, and Zone Mode
 
-Inside the Grid sits an **87-event campaign** spanning all six games across 9 objective types (plus an editable JSON grid tool if you want to customize events), alongside Single Race, Time Trial with translucent racing ghosts, Eliminator combat, and a multi-edition soundtrack jukebox pulling lossless music from PS1, Saturn, PC, N64, and PSP `.at3` releases.
+WipEout menus are half the identity of the series, so I wanted a front end that felt worthy of WipEout HD Fury. We built a standalone Grid front end backed by a real-time **16,384-particle 3D anti-gravity ship backdrop** that morphs between ship silhouettes natively on macOS, Windows, and Linux without external wallpaper software.
 
-One of my favorite additions is **Zone Mode across all six games**, not just Pure and Pulse. Thrust ramps up continuously as you survive higher speed classes, and the visual pulse reacts live to the actual FFT audio spectrum of whatever soundtrack track is playing.
+![The built-in 16,384-particle 3D ship backdrop powering WipEout Forever's Fury-inspired front end.](./wo-fury-backdrop.mp4)
+
+Inside the Grid sits an **8-class, 87-event campaign** spanning all six games from *Ignition*, *Slipstream*, *Surge*, and *Overdrive* up through *Apex*, *Redline*, *Zenith*, and *Singularity*. Events rotate across **9 distinct objectives** (Podium, Pursuit, Pole Position, Eliminator, Speed Lap, Negative Split, Clean Line, Boost Run, and Zone Endurance), with an offline JSON Grid editor included if you want to customize or rebalance events yourself.
+
+![WipEout Forever's live Fury Grid hex campaign board and 68-track cross-game Track Selection running with animated track flyovers.](./wo-grid-campaign.mp4)
+
+Clearing campaign milestones also unlocks **5 era UI themes** (*Fury*, *1995*, *2097*, *Wip3out*, and *Pure*) that restyle the entire interface on the fly. You also get a **3D Disc-Rendered Ship Gallery** that pulls every team's real geometry straight off your discs so you can spin FEISAR, AG Systems, Auricom, Qirex, and Piranha from 1995 through 2007 side by side.
+
+![Browsing the 3D Disc-Rendered Ship Gallery across 1995 to 2007 and switching live into the unlockable Wip3out Designer's Republic theme.](./wo-gallery-themes.mp4)
+
+Outside the campaign, you have Single Race, Time Trial with translucent racing ghosts, Eliminator combat, and a **multi-edition soundtrack jukebox** that pulls lossless music from PS1 (US/EU/JP and Special Edition), Sega Saturn (including Cold Storage's Saturn-exclusive soundtracks), PC/eXoDOS, N64, and PSP `.at3` / PS2 editions so you can race any track with any owned edition's music.
+
+One of my favorite additions is **Zone Mode across all six games**, not just Pure and Pulse. Thrust ramps up continuously past original speed ceilings as you survive higher speed classes, earlier titles get dedicated Zone shader palettes, and the visual pulse reacts live to the actual FFT audio spectrum of whatever soundtrack track is playing.
 
 ![Live soundtrack-reactive Zone Mode running in WipEout Forever.](./wo-zone.mp4)
 
-Like Ridge Racer Forever, WipEout Forever supports **1 to 4 player local split screen**, online multiplayer with a clean-room Rust UDP rollback and relay engine, solo rewind, and full controller remapping with PlayStation, Xbox, Nintendo, and keyboard prompts.
+Like Ridge Racer Forever, WipEout Forever supports **1 to 4 player local split screen** with per-seat joypad mapping, online multiplayer with a clean-room Rust UDP rollback and relay engine, solo rewind, and full controller remapping with PlayStation, Xbox, Nintendo, and keyboard prompts.
 
 ![Four-player local split screen running live in WipEout XL / 2097.](./wo-4p-split.webp)
 
 ### One button back to 1995
 
-Modern lighting is the default, because I want these games to look the way they felt in your head thirty years ago. Still, if you want crisp, dry classic pixels without ray tracing or modern shading, a single toggle switches straight back to Classic mode in both engines.
+Modern lighting is the default, because I want these games to look the way they felt in your head thirty years ago. Still, if you want crisp, dry classic pixels without ray tracing or modern shading, a single toggle switches straight back to Classic mode in both engines (with `F2` in WipEout Forever cycling live between Classic Parity, WO4K Remaster, and Ultra RT).
 
 ![Side-by-side split on Altima VII: Classic 1995 lighting on the left versus Modern real-time ray tracing and multi-bounce GI on the right.](./wo-classic-vs-modern.webp)
 
@@ -132,7 +144,7 @@ Neither project is an emulator wrapper, and neither is a thin shell glued over e
 
 **Ridge Racer Forever (~84,500 lines, 116 test suites):** For Ridge Racer, Rave Racer, and Ridge Racer Revolution, we wrote over 21,000 lines of clean-room Python importers and runtime engines that unpack PS1 discs and System 22 arcade ROMs directly on your computer (decoding planar-Z quad geometry, mid-course VRAM streaming, Q12 normals, SPU VAB audio, and C352 arcade sound) and verify handling against retail tables and frame-by-frame 68020 arcade CPU traces. For Rage Racer and Ridge Racer Type 4, we wrote a custom C/C++ GDExtension host and 27 surgical native patches over the compiled decompilations so both games run as embedded native libraries inside Godot. Our scene bridge intercepts PlayStation ordering tables, lighting matrices, mirrors, fog, off-screen shadow casters, PGXP transparency effects, and per-seat HUD packets every frame without touching the original race physics.
 
-**WipEout Forever (~56,300 lines, 35,000+ lines of clean-room MIT Rust across 10 crates):** The whole multi-console backend is original Rust inside a Godot 4.7 host. `wo-media` reads PS1, Saturn, PC/eXoDOS, N64, and PSP images and verifies editions by content signature. `wo-formats` parses Psygnosis LZSS/CMP archives, TIM textures (with 15-bit to 24-bit color debanding), WipEout 64 and 3 packs, and PSP VEXX containers. `wo-core-psx` and `wo-core-oag` run deterministic per-title physics, combat, and Zone Mode, while `wo-net` handles UDP rollback and relay netplay.
+**WipEout Forever (~56,300 lines, 35,000+ lines of clean-room MIT Rust across 10 crates):** The whole multi-console backend is original Rust inside a Godot 4.7 host. `wo-media` reads PS1, Saturn, PC/eXoDOS, N64, and PSP/PS2 images and verifies editions by content signature. `wo-formats` parses Psygnosis LZSS/CMP archives, TIM textures (with 15-bit to 24-bit color debanding), WipEout 64 and 3 packs, and PSP VEXX containers. `wo-core-psx` and `wo-core-oag` (with native `wo-core-ship3out` actively joining for WipEout 3: Special Edition) run deterministic per-title physics, combat, and Zone Mode, while `wo-net` handles UDP rollback and relay netplay and `wo-upscale` adds an optional clean-room Direct3D 12 bridge for NVIDIA DLSS 5 Neural Rendering on Windows RTX hardware (using a player-supplied runtime DLL with zero proprietary binaries shipped).
 
 ### Custom GPU ray tracing, GI, PBR, and curved geometry
 
@@ -141,13 +153,13 @@ PlayStation 1 racers used flat vertex lighting and painted shadows, so raising r
 - **Real-time GPU ray tracing (BVH):** at track load, each engine builds a **BVH** (Bounding Volume Hierarchy, a fast 3D tree that lets the graphics card trace light rays without checking every triangle on the course). That powers soft sun shadows, grounded vehicle shadows, 4-ray contact shadows in track creases, and real world reflections on car glass, ship canopies, wet puddles, skyscrapers, and glass tunnels.
 - **Multi-bounce Global Illumination (GI):** parallel multi-threaded radiosity bakers (8-bounce chromatic GI in Ridge Racer Forever, 4-bounce emissive SAH-BVH GI in WipEout Forever, cached locally on disk so tracks open immediately) let red barriers, cliffs, glowing tunnel signs, and neon arches bounce colored light naturally onto the road and passing vehicles.
 - **Per-texture PBR synthesis:** **PBR** (Physically Based Rendering) tells the shader how each material reacts to light. Instead of making everything look like wet plastic, our local PBR synthesizers (CUDA in Ridge Racer Forever, multi-threaded Rust at track load in WipEout Forever) generate normal, roughness, metallic, cavity, and clearcoat maps from your game's textures while keeping flat logos and sponsor text sharp. Asphalt stays dry and rough, tires stay matte, steel barriers catch grazing light, and windows reflect the sky.
-- **Curved smoothing, volumetric air, and crisp filtering:** clean-room 4x curved **PN-triangle** mesh refiners smooth blocky 1995 car fenders and ship hulls while preserving sharp creases. Per-quad UV clamping and clamped bicubic/anisotropic filtering remove PS1 texture shimmer and seam cracks, and depth-occluded Mie volumetric air compute shaders give tunnels and trackside lamps real glowing light shafts. Both engines also support native MetalFX and FSR 2 upscaling plus local HD texture upscaling tools.
+- **Curved smoothing, volumetric air, and crisp filtering:** clean-room 4x curved **PN-triangle** mesh refiners smooth blocky 1995 car fenders and ship hulls while preserving sharp creases. Per-quad UV clamping and clamped bicubic/anisotropic filtering remove PS1 texture shimmer and seam cracks, and depth-occluded Mie volumetric air compute shaders give tunnels and trackside lamps real glowing light shafts. Both engines support native MetalFX and FSR 2 upscaling plus local HD texture upscaling tools, with WipEout Forever also packaging zero-Godot standalone builds for Windows, Apple Silicon macOS, and Linux.
 
 Ridge Racer Forever targets Windows and Apple Silicon macOS; WipEout Forever targets Windows, Apple Silicon macOS, and Linux.
 
 ## Credit to the preservation scene
 
-Even when you write the engines, renderers, importers, campaigns, and multiplayer layers yourself, faithful handling starts with understanding the original binaries. Huge respect to the reverse engineers behind **rr-decomp**, **namco2x-decompile-custom**, **Revolution Recomp**, **rage-racer-pc**, **ridge-racer-type-4-pc**, **wipeout-rewrite**, **wo4k**, **OpenAntiGrav**, and Retro Porting Toolkit's **recomp-net**, whose research and open-source work made verifying behavior against retail hardware possible.
+Even when you write the engines, renderers, importers, campaigns, and multiplayer layers yourself, faithful handling starts with understanding the original binaries. Huge respect to the reverse engineers and artists behind **rr-decomp**, **namco2x-decompile-custom**, **Revolution Recomp**, **rage-racer-pc**, **ridge-racer-type-4-pc**, **wipeout-rewrite**, **wo4k**, **ship3out**, **OpenAntiGrav**, **NR74W/WipEout-Fonts**, and Retro Porting Toolkit's **recomp-net**, whose research and open-source work made verifying behavior and authentic presentation against retail hardware possible.
 
 ## Follow along
 
