@@ -41,7 +41,9 @@ All the gameplay QOL I did for [Ridge Racer Type 4 Modernized](https://github.co
 
 - 4-player local split screen, and online rollback multiplayer.
 
-Working with AI coding agents across Rust, C/C++, GDScript, Python, and custom GPU shaders, we built over **140,000 lines of original code** between the two Godot projects, backed by more than 130 automated tests and frame-by-frame visual checks against original hardware. I directed the architecture, game design, controls, campaigns, and visual QA while agents did the heavy lifting on the low-level engine plumbing, disc importers, and shaders.
+It is worth being clear about what actually went into this: **these are not existing recomps and decomps slapped together behind a launcher.** Each of those 11 games originally lived on different hardware (PS1, N64, PSP, and Namco System 22 arcade) with completely different renderers, asset formats, coordinate systems, cameras, audio pipelines, and input models. Gluing separate ports together just gives you 11 inconsistent windows.
+
+Turning an entire series into one cohesive megamix game meant building over **140,000 lines of original code** across Godot 4.7, Rust, C/C++, Python, and custom GPU shaders (working with AI coding agents, backed by more than 130 automated tests and frame-by-frame visual checks against original hardware): direct disc and ROM importers, native bridge layers feeding into one shared ray-traced renderer, cross-era campaigns, shared modes that never existed in the originals, reconstructed multi-seat split-screen HUDs, Forza-style rewind, and online rollback netplay. I directed the architecture, game design, controls, campaigns, and visual QA while agents did the heavy lifting on the low-level engine plumbing, importers, and shaders.
 
 ## Ridge Racer Forever
 
@@ -157,7 +159,7 @@ Modern lighting is the default, because I want these games to look the way they 
 
 ## How they work under the hood
 
-Neither project is an emulator wrapper, and neither is a thin shell glued over existing repos. In both projects, **Godot 4.7 is the single unified game** (front end, campaigns, renderer, lighting, audio mixer, controls, split screen, and online play), driving native simulation cores underneath so every game keeps its real feel.
+Existing decompilations and preservation research gave us the ground truth needed to verify authentic handling, but blending five or six separate 1990s and 2000s games into one modern game meant engineering everything around those cores ourselves. In both projects, **Godot 4.7 is the single unified game** (front end, campaigns, renderer, lighting, audio mixer, controls, split screen, and online play), driving native simulation cores underneath so every title keeps its real feel while sharing every modern upgrade.
 
 ### Blending multiple eras into one Godot game
 
