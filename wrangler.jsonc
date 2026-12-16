@@ -36,6 +36,9 @@
       "*/15 * * * *"
     ]
   },
+  "ai": {
+    "binding": "AI"
+  },
   "d1_databases": [
     {
       "binding": "WIKI_ACCESS",

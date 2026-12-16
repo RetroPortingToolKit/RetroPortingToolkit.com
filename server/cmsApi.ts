@@ -34,6 +34,7 @@ import {
   type StagedUpload,
 } from "./cmsCore";
 import { sha256Hex } from "./crypto";
+import { runAiPageEdit, type AiEditRequest } from "./cmsAi";
 import type { RepoStore } from "./repoStore";
 import { splitFrontmatterRaw } from "../scripts/cms-validate.mjs";
 
@@ -199,6 +200,19 @@ export async function handleCms(req: Request, env: Env, store: RepoStore): Promi
       beforeRefUpdate: () => assertNotSuspended(env, actor),
     });
     return json(result);
+  }
+
+  if (method === "POST" && sub === "ai-edit") {
+    const body = await readJsonBody<AiEditRequest>(req, 2 * 1024 * 1024);
+    if (!body.id || !canAccessId(actor, body.id)) {
+      throw new HttpError(403, "You cannot edit this page.");
+    }
+    if (body.id.startsWith("data/docs/") && !actor.wikiAdmin && (await isProtectedDoc(env.WIKI_ACCESS, body.id))) {
+      throw new HttpError(403, "This documentation page is protected and can only be edited by an org admin.");
+    }
+    await assertNotSuspended(env, actor);
+    await enforceHourlyLimit(env.WIKI_ACCESS, actor.login);
+    return json(await runAiPageEdit(env, body, url.origin));
   }
 
   if (method === "POST" && (sub === "new" || sub === "post")) {

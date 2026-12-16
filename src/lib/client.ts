@@ -836,7 +836,8 @@ if (corner) {
 const inlineEditBar = document.querySelector<HTMLElement>("[data-inline-edit-bar]");
 if (inlineEditBar) {
   const toggleBtn = inlineEditBar.querySelector<HTMLButtonElement>("[data-inline-edit-toggle]");
-  let editorPromise: Promise<{ toggle: () => Promise<void> }> | null = null;
+  const aiBtn = inlineEditBar.querySelector<HTMLButtonElement>("[data-inline-ai-open]");
+  let editorPromise: Promise<{ toggle: (opts?: { openAi?: boolean }) => Promise<void>; openAiChat: () => Promise<void> }> | null = null;
   const loadEditor = () => {
     if (!editorPromise) {
       editorPromise = import("./inlineEdit").then((m) => m.createInlineEditor(inlineEditBar));
@@ -844,22 +845,34 @@ if (inlineEditBar) {
     return editorPromise;
   };
 
+  const showLoadError = () => {
+    if (toggleBtn) toggleBtn.textContent = "Live edit";
+    if (aiBtn) aiBtn.textContent = "Ask AI";
+    const mount = document.querySelector<HTMLElement>("[data-inline-edit-mount]");
+    if (mount) {
+      mount.innerHTML = `<section class="inline-edit-panel inline-edit-panel--auth"><div class="inline-edit-bar"><strong>Could not load the live editor</strong></div><p class="inline-edit-hint">Try reloading the page or use Open in CMS instead.</p></section>`;
+    }
+  };
+
   toggleBtn?.addEventListener("click", () => {
     if (toggleBtn.dataset.ieBusy === "1") return;
     if (!editorPromise) toggleBtn.textContent = "Loading…";
     void loadEditor()
       .then((ed) => ed.toggle())
-      .catch(() => {
-        toggleBtn.textContent = "Live edit";
-        const mount = document.querySelector<HTMLElement>("[data-inline-edit-mount]");
-        if (mount) {
-          mount.innerHTML = `<section class="inline-edit-panel inline-edit-panel--auth"><div class="inline-edit-bar"><strong>Could not load the live editor</strong></div><p class="inline-edit-hint">Try reloading the page or use Open in CMS instead.</p></section>`;
-        }
-      });
+      .catch(showLoadError);
   });
 
-  // Reveal the bar on published pages for signed-in maintainers, and auto-open on ?edit=1.
-  if (inlineEditBar.dataset.isDraft !== "1" || new URLSearchParams(window.location.search).get("edit") === "1") {
+  aiBtn?.addEventListener("click", () => {
+    if (toggleBtn?.dataset.ieBusy === "1") return;
+    if (!editorPromise) aiBtn.textContent = "Loading…";
+    void loadEditor()
+      .then((ed) => ed.openAiChat())
+      .catch(showLoadError);
+  });
+
+  // Reveal the bar on published pages for signed-in maintainers, and auto-open on ?edit=1 or ?edit=ai.
+  const editParam = new URLSearchParams(window.location.search).get("edit");
+  if (inlineEditBar.dataset.isDraft !== "1" || editParam === "1" || editParam === "ai") {
     void loadEditor();
   }
 }

@@ -14,9 +14,21 @@ export interface AssetsFetcher {
   fetch(request: Request): Promise<Response>;
 }
 
+export interface WorkersAiBinding {
+  run(model: string, input: Record<string, unknown>): Promise<unknown>;
+}
+
 export interface Env {
   ASSETS?: AssetsFetcher;
+  AI?: WorkersAiBinding;
   WIKI_ACCESS?: D1Database;
+  AI_PROVIDER?: string;
+  AI_MODEL?: string;
+  AI_API_KEY?: string;
+  OPENAI_API_KEY?: string;
+  ANTHROPIC_API_KEY?: string;
+  GEMINI_API_KEY?: string;
+  OPENROUTER_API_KEY?: string;
   CMS_REPO_OWNER?: string;
   CMS_REPO_NAME?: string;
   CMS_REPO_BRANCH?: string;
