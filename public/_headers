@@ -12,6 +12,9 @@
   Cache-Control: public, max-age=600, stale-while-revalidate=604800
 /og/*
   Cache-Control: public, max-age=600, stale-while-revalidate=604800
+/embeds/*
+  Cache-Control: public, max-age=600, stale-while-revalidate=604800
+  X-Robots-Tag: noindex
 /search-index.json
   Cache-Control: public, max-age=300, stale-while-revalidate=3600
 /rss

@@ -471,6 +471,28 @@ document.querySelectorAll<HTMLDialogElement>("dialog").forEach((dlg) => {
   }
 });
 
+/* ------------- 6b. Interactive article embeds: size to content ------------- */
+/* An embed (public/embeds/*.html, sandboxed iframe) posts
+   { type: "rptk:embed-height", height } whenever its content resizes, and again
+   when the page sends { type: "rptk:embed-ping" }. Only a
+   message whose source is one of this page's embed frames is honoured. */
+if (document.querySelector("iframe[data-md-interactive]")) {
+  window.addEventListener("message", (e) => {
+    const data = e.data as { type?: unknown; height?: unknown } | null;
+    if (!data || data.type !== "rptk:embed-height" || typeof data.height !== "number") return;
+    if (!Number.isFinite(data.height)) return;
+    for (const frame of document.querySelectorAll<HTMLIFrameElement>("iframe[data-md-interactive]")) {
+      if (frame.contentWindow !== e.source) continue;
+      frame.style.height = `${Math.min(Math.max(Math.ceil(data.height), 120), 4000)}px`;
+      break;
+    }
+  });
+  // An embed that loaded before this script ran has already reported; ask again.
+  for (const frame of document.querySelectorAll<HTMLIFrameElement>("iframe[data-md-interactive]")) {
+    frame.contentWindow?.postMessage({ type: "rptk:embed-ping" }, "*");
+  }
+}
+
 /* ---------------- 7. Lazy Command & Search Palette (Cmd+K) ----------------- */
 const paletteDialog = document.getElementById("search-palette-dialog") as HTMLDialogElement | null;
 const paletteInput = document.getElementById("palette-input") as HTMLInputElement | null;

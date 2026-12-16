@@ -36,6 +36,24 @@ export function localAssetReferences(raw) {
   return [...refs];
 }
 
+const EMBED_MD_RE = /!\[[^\]]*\]\(\s*<?\/embeds\/([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
+const EMBED_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*\.html$/;
+
+/**
+ * Interactive embeds a page references as `![caption](/embeds/name.html)`.
+ * Each must be a committed file at public/embeds/<name>.html; the markdown
+ * renderer shows it in a sandboxed iframe. Returns `{ name, valid }` per reference.
+ */
+export function embedReferences(raw) {
+  const { body } = splitFrontmatterRaw(raw);
+  const out = new Map();
+  for (const m of body.matchAll(EMBED_MD_RE)) {
+    const name = m[1].split(/[?#]/, 1)[0];
+    out.set(name, { name, valid: EMBED_NAME_RE.test(name) });
+  }
+  return [...out.values()];
+}
+
 /**
  * Validate a markdown page before committing it to main.
  * Returns a human-readable error string, or null when valid.

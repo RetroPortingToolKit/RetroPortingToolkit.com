@@ -64,6 +64,23 @@ describe("unified build-time markdown renderer", () => {
     expect(html).toContain('src="/media/demo-1234.mp4"');
   });
 
+  it("renders /embeds/*.html as a sandboxed, self-sizing iframe and as a link in feeds", () => {
+    const md = "![Ecosystem map](/embeds/eco-map.html)\n\n![Not an embed](/embeds/../x.html)";
+    const { html } = renderMarkdown(md);
+    expect(html).toContain('class="md-figure md-figure--interactive"');
+    expect(html).toContain('src="/embeds/eco-map"');
+    expect(html).toContain('sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"');
+    expect(html).not.toContain("allow-same-origin");
+    expect(html).toContain("data-md-interactive");
+    expect(html).toContain('title="Ecosystem map"');
+    expect(html).toContain('<span class="md-figcaption">Ecosystem map</span>');
+    expect(html).not.toContain('src="/embeds/../x"');
+
+    const feed = renderMarkdown(md, { baseUrl: "https://example.com" }).html;
+    expect(feed).toContain('<a href="https://example.com/embeds/eco-map">Ecosystem map</a>');
+    expect(feed).not.toContain("<iframe");
+  });
+
   it("parses fence info cleanly", () => {
     expect(parseFenceInfo(["language-ts"], 'file="src/app.ts"')).toEqual({
       lang: "ts",

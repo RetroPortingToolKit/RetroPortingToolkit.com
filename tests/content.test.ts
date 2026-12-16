@@ -19,7 +19,7 @@ import {
   renderRobotsTxt,
   renderSitemapXml,
 } from "@/lib/agentSurfaces";
-import { contentProblem, homeJsonReferencesSlug } from "../scripts/cms-validate.mjs";
+import { contentProblem, embedReferences, homeJsonReferencesSlug } from "../scripts/cms-validate.mjs";
 
 const data = loadSiteData();
 
@@ -96,6 +96,34 @@ describe("site content corpus", () => {
         .map((e) => e.name);
       const raw = fs.readFileSync(path.join(data.root, item.sourcePath), "utf8");
       expect(contentProblem(raw, siblings, { requireTitle: true }), item.sourcePath).toBeNull();
+    }
+  });
+
+  it("finds interactive embed references, and every referenced embed is committed", () => {
+    const raw = [
+      "---",
+      'title: "T"',
+      "---",
+      "![Map](/embeds/eco-map.html)",
+      "",
+      "![Bad](/embeds/../secret.html)",
+      "",
+      "![Photo](./shot.webp)",
+    ].join("\n");
+    expect(embedReferences(raw)).toEqual([
+      { name: "eco-map.html", valid: true },
+      { name: "../secret.html", valid: false },
+    ]);
+
+    for (const item of data.allItems) {
+      const raw = fs.readFileSync(path.join(data.root, item.sourcePath), "utf8");
+      for (const embed of embedReferences(raw)) {
+        expect(embed.valid, `${item.sourcePath}: ${embed.name}`).toBe(true);
+        expect(
+          fs.existsSync(path.join(data.root, "public", "embeds", embed.name)),
+          `${item.sourcePath}: public/embeds/${embed.name}`,
+        ).toBe(true);
+      }
     }
   });
 

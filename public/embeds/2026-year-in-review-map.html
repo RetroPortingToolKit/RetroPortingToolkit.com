@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>2026: Year in Review, ecosystem map</title><!-- Framing only. The map itself (markup, script, data) is the 1379.tech HTML card, unchanged. --><style>html,body{margin:0;padding:0;background:transparent}html body>#rcg{left:auto;transform:none;width:100%;margin:0;border-radius:12px}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<div id="rcg">
+<style>
+#rcg{--bg:#0f1116;--panel:#181b23;--panel2:#1f232d;--line:#2b303c;--ink:#eef1f6;--mute:#8d95a5;--hi:#ffffff;
+ box-sizing:border-box;position:relative;left:50%;transform:translateX(-50%);width:min(1180px,calc(100vw - 24px));
+ margin:0 0 2.4em;padding:26px clamp(12px,2.6vw,30px) 22px;border-radius:18px;color:var(--ink);
+ font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;
+ background:radial-gradient(1200px 400px at 50% -10%,#222838 0%,transparent 60%),
+  linear-gradient(#ffffff06 1px,transparent 1px) 0 0/100% 4px,var(--bg)}
+#rcg *{box-sizing:border-box;min-width:0}
+#rcg h3{font:700 clamp(24px,3.4vw,38px)/1.05 "Chakra Petch",Inter,sans-serif;margin:0 0 6px;color:var(--hi);letter-spacing:0}
+#rcg .sub{margin:0;color:var(--mute);font-size:15px;max-width:62ch}
+#rcg .sub em{color:var(--ink)}
+#rcg .stage{position:relative;margin-top:14px}
+#rcg svg.w{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+#rcg .zone{position:relative;z-index:3;display:flex;align-items:flex-end;justify-content:center}
+#rcg .idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;transition:opacity .25s}
+#rcg .big{display:flex;gap:clamp(18px,5vw,56px);flex-wrap:wrap;justify-content:center}
+#rcg .big b{display:block;font:700 clamp(34px,5.4vw,58px)/1 "Chakra Petch",sans-serif;color:var(--hi)}
+#rcg .big span{color:var(--mute);font-size:14px}
+#rcg .hint{color:var(--mute);font-size:14px;margin-top:10px}
+#rcg .pop{position:absolute;bottom:10px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+#rcg .pop.flow{position:relative;bottom:auto;left:0!important;width:100%;display:none;margin-bottom:12px}
+#rcg .pop.flow.on{display:block}
+#rcg .pop.on{opacity:1;transform:none;pointer-events:auto}
+#rcg .ph{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 2px 8px;font-size:13px;color:var(--mute)}
+#rcg .ph strong{font:700 20px/1.1 "Chakra Petch",sans-serif;color:var(--hi)}
+#rcg .ph a{color:var(--mute);text-decoration:underline;text-decoration-color:#ffffff40;text-underline-offset:2px}
+#rcg .ph a:hover{color:var(--hi)}
+#rcg .tiles{display:grid;gap:6px}
+#rcg .tile{display:flex;align-items:center;gap:8px;min-height:40px;padding:7px 10px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);
+ color:var(--ink);text-decoration:none;font-size:13.5px;line-height:1.2;box-shadow:none;
+ opacity:0;transform:translateY(10px) scale(.96);transition:opacity .22s,transform .22s,border-color .15s,background .15s}
+#rcg .pop.on .tile{opacity:1;transform:none}
+#rcg .tile:hover,#rcg .tile:focus-visible{border-color:var(--c);background:#262b37;outline:none}
+#rcg .tile i{flex:none;width:8px;height:8px;background:var(--c);box-shadow:0 0 10px var(--c)}
+#rcg .note{padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px dashed var(--line);color:var(--mute);font-size:14px;max-width:420px}
+#rcg .row{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px}
+#rcg .grp{display:flex;flex-direction:column;gap:6px;align-items:center}
+#rcg .gl{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:6px}
+#rcg .gl i{width:7px;height:7px;border-radius:2px;background:var(--c)}
+#rcg .chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+#rcg button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#rcg .sys{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;min-height:48px;padding:5px 9px;border-radius:10px;
+ background:var(--panel);border:1px solid var(--line);transition:background .18s,border-color .18s,opacity .25s,transform .18s,color .18s}
+#rcg .sys .n{font:600 15px/1.1 "Chakra Petch",sans-serif;white-space:nowrap}
+#rcg .sys .k{font-size:11px;color:var(--mute);margin-top:2px;transition:color .18s}
+#rcg .sys.dev .n{font:italic 500 14px/1.1 Inter,sans-serif;color:#c3c9d4}
+#rcg .sys:hover,#rcg .sys:focus-visible,#rcg .sys.act{border-color:var(--c);transform:translateY(-2px);outline:none}
+#rcg .sys.act{background:var(--c);color:#0b0d12}
+#rcg .sys.act .k,#rcg .sys.act .n{color:#0b0d12}
+#rcg .sys.par{border-color:var(--c);border-style:dashed}
+#rcg .gap{height:clamp(70px,11vw,120px)}
+#rcg .core{display:flex;align-items:center;min-height:34px;padding:6px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line);font-size:13px;
+ transition:background .18s,border-color .18s,opacity .25s,color .18s,box-shadow .18s}
+#rcg .core:hover,#rcg .core:focus-visible{border-color:#fff8;outline:none}
+#rcg .core.lit{border-color:var(--c);color:var(--hi);box-shadow:0 0 0 1px var(--c) inset,0 0 18px -6px var(--c)}
+#rcg .core.act{background:#eef1f6;color:#0b0d12;border-color:#eef1f6}
+#rcg .dim{opacity:.22}
+#rcg .intro{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#rcg .how{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 6px 4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:13.5px}
+#rcg .how span{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--panel2);font-weight:600;font-size:12px}
+#rcg .how:hover,#rcg .how:focus-visible,#rcg .how[aria-expanded=true]{border-color:#fff8;outline:none}
+#rcg .howbox{position:absolute;z-index:6;top:calc(100% + 8px);left:0;width:min(420px,100%);padding:12px 16px;border-radius:12px;background:#232836;border:1px solid #3a4151;box-shadow:0 12px 32px -8px #000a;font-size:14px}
+#rcg .howbox[hidden]{display:none}
+#rcg .howbox ul{margin:0;padding:0 0 0 1.1em;display:grid;gap:6px}
+#rcg .howbox li{margin:0;padding:0;color:var(--mute)}
+#rcg .howbox b{color:var(--ink);font-weight:600}
+#rcg .howbox i{color:var(--ink)}
+#rcg path{fill:none;stroke-linecap:round}
+#rcg path.d{transition:stroke-dashoffset .5s ease-out}
+#rcg path.f{transition:opacity .35s}
+#rcg .stack{display:flex;flex-direction:column;align-items:center}
+#rcg .kids{position:relative;display:flex;gap:4px;padding-bottom:7px}
+#rcg .kids::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:7px;margin-left:-1px;background:var(--line);transition:background .18s}
+#rcg .stack.on .kids::after{background:var(--c)}
+#rcg .sys.kid{min-height:36px;min-width:38px;padding:3px 7px;border-radius:8px}
+#rcg .sys.kid .n{font-size:13px}
+#rcg .sys.kid .k{font-size:10px;margin-top:1px}
+#rcg .chips{align-items:flex-end}
+#rcg .sys.pin,#rcg .core.pin{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--c,#eef1f6)}
+#rcg .ph .eng{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-size:12.5px}
+#rcg .ph .eng:hover{border-color:var(--c);color:var(--hi)}
+#rcg .ph .tip{font-size:12px;color:var(--mute)}
+#rcg .ph .x{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:16px;line-height:1}
+#rcg .ph .x:hover,#rcg .ph .x:focus-visible{border-color:#fff8;outline:none}
+#rcg .tile .r{margin-left:auto;color:var(--mute);font-size:12px;opacity:0;transition:opacity .15s}
+#rcg .tile:hover .r,#rcg .tile:focus-visible .r{opacity:1}
+@media (prefers-reduced-motion:reduce){#rcg *{transition:none!important}}
+</style>
+<h3>Year in Review</h3>
+<div class="intro"><p class="sub">Native recompiler tools</p><button class="how" aria-expanded="false" aria-controls="rcg-how">How to read this <span aria-hidden="true">?</span></button>
+<div class="howbox" id="rcg-how" hidden><ul>
+<li><b>Hover a system</b> to see its cores and games. Click to pin it open.</li>
+<li><b>Hover a core</b> to see how far it reaches.</li>
+<li><b>Stacked systems</b> run on the engine below them.</li>
+<li><i>Italic</i> systems are still in development.</li>
+<li>Every line is a real dependency from the engines' source. Dotted ones come through a base engine.</li>
+</ul></div></div>
+<div class="stage">
+ <svg class="w" aria-hidden="true"></svg>
+ <div class="zone">
+  <div class="idle"><div class="big"></div><div class="hint">Hover a system, click to pin</div></div>
+  <div class="pop" role="region" aria-live="polite"></div>
+ </div>
+ <div class="row sysrow"></div>
+ <div class="gap"></div>
+ <div class="row corerow"></div>
+</div>
+<script>
+{
+const T={"nes":[["Super Mario Bros.","mstan/SuperMarioBrosNESRecomp"],["The Legend of Zelda","mstan/LegendOfZeldaNESRecomp"],["Metroid","mstan/MetroidNESRecomp"],["Mega Man","mstan/MegaMan1NESRecomp"],["Mega Man 2","mstan/MegaMan2NESRecomp"],["Mega Man 3","mstan/Megaman3NESRecomp"],["Mega Man 4","mstan/MegaMan4NESRecomp"],["Mega Man 5","mstan/MegaMan5NESRecomp"],["Mega Man 6","mstan/MegaMan6NESRecomp"],["Faxanadu","mstan/FaxanaduRecomp"],["Dr. Mario","mstan/DrMarioNesRecomp"],["Yoshi","mstan/YoshiNESRecomp"],["Yoshi's Cookie","mstan/YoshisCookieRecomp"],["Duck Hunt","mstan/DuckHuntNESRecomp"],["Gumshoe","mstan/GumshoeNESRecomp"],["Monster Party","mstan/MonsterPartyNESRecomp"]],"fds":[["Super Mario Bros. 2 (JP)","mstan/SuperMarioBros2JapanFDSRecomp"]],"snes":[["Super Mario World","mstan/SuperMarioWorldRecomp"],["A Link to the Past","mstan/ZeldaAlttPSNESRecomp"],["Super Metroid","mstan/SuperMetroidRecomp"],["Mega Man X","mstan/MegaManXSNESRecomp"],["Mega Man X2","mstan/MegaManX2Recomp"],["Mega Man X3","mstan/MegamanX3SNESRecomp"],["Star Fox","mstan/StarFoxSNESRecomp"],["Super Mario RPG","mstan/SuperMarioRPGRecomp"],["F-Zero Forever","RetroPortingToolKit/F-ZeroForever"],["Gundam Wing: Endless Duel","TechnicallyComputers/GundamWingEndlessDuelSNESRecomp"]],"gb":[["Pokémon Red & Blue","mstan/PokemonRedAndBlueRecomp"],["Pokémon Yellow","mstan/PokemonYellowRecomp"],["Tetris","mstan/TetrisGBRecomp"],["Super Mario Land 2","mstan/SuperMarioLand2Recomp"]],"vb":[["Mario's Tennis","mstan/MarioTennisVirtualBoyRecomp"],["Zero Racers","mstan/ZeroRacersVirtualBoyRecomp"],["SD Gundam Dimension War","mstan/SDGundamDimensionWarVirtualBoyRecomp"]],"gba":[["The Minish Cap","mstan/MinishCapRecomp"],["Pokémon FireRed & LeafGreen","mstan/FireRedLeafGreenRecomp"],["Pokémon Ruby & Sapphire","mstan/RubySapphireRecomp"],["Pokémon Emerald","mstan/EmeraldRecomp"],["Mega Man Zero","mstan/MegaManZeroRecomp"],["Mario Kart: Super Circuit","mstan/MarioKartSuperCircuitRecomp"],["Super Mario Advance 2","mstan/SuperMarioAdvance2Recomp"],["Super Mario Advance 4","mstan/SuperMarioAdvance4Recomp"],["WarioWare: Twisted!","mstan/WarioWareTwistedRecomp"],["DBZ: Legacy of Goku","mstan/DragonBallZLegacyOfGokuRecomp"],["DBZ: Legacy of Goku II","mstan/DragonBallZLegacyofGokuIIRecomp"],["DBZ: Buu's Fury","mstan/DragonBallZBuusFuryRecomp"],["Shrek (GBA Video)","mstan/ShrekGBAVideoRecomp"]],"nds":[["Metroid Prime Hunters","mstan/MetroidPrimeHuntersRecomp"],["Super Mario 64 DS","mstan/supermario64dsrecomp"],["Nintendo DS Menu","mstan/NintendoDSMenuRecomp"]],"wii":[["Mega Man 9","mstan/MegaMan9Recomp"],["Wii Menu","mstan/wii-menu-recomp"]],"sms":[["Sonic the Hedgehog (SMS)","mstan/SonicTheHedgehogSMSRecomp"],["Sonic Blast (Game Gear)","mstan/SonicBlastGGRecomp"]],"gen":[["Sonic the Hedgehog","mstan/SonicTheHedgehogRecomp"],["Sonic the Hedgehog 2","mstan/SonicTheHedgehog2Recomp"],["Sonic 3 & Knuckles","mstan/Sonic3AndKnucklesRecomp"],["Rocket Knight Adventures","mstan/RocketKnightAdventuresRecomp"],["Puyo Puyo","mstan/PuyoPuyoRecomp"]],"scd":[["Sonic CD","mstan/SonicCDRecomp"]],"sat":[["Sonic R","mstan/SonicRRecomp"]],"psx":[["Tomba!","mstan/TombaRecomp"],["Tomba! 2","mstan/Tomba2Recomp"],["Ape Escape","mstan/ApeEscapeRecomp"],["Mega Man X4","mstan/MegaManX4Recomp"],["Mega Man X5","mstan/MegaManX5Recomp"],["Mega Man X6","mstan/MegaManX6Recomp"],["Um Jammer Lammy","mstan/UmJammerLammyRecomp"],["Battle Arena Toshinden","mstan/BattleArenaToshindenRecomp"],["Jersey Devil","mstan/JerseyDevilRecomp"],["DBGT: Final Bout","mstan/DragonBallGTFinalBoutRecomp"],["Vigilante 8","mstan/Vigilante82PSXRecomp"],["Tsumu Light","mstan/TsumuLightRecomp"],["PlayStation BIOS","mstan/PlayStationBIOSRecomp"]],"zn2":[["Tetris The Grand Master","mstan/TGMRecomp"]],"psp":[["Maverick Hunter X","mstan/MaverickHunterXRecomp"],["PSP XMB","mstan/psp-xmb-recomp"]],"xbox":[["Blinx: The Time Sweeper","mstan/BlinxRecomp"],["Jet Set Radio Future","mstan/JSRFRecomp"],["Xbox Dashboard","mstan/XboxDashboardRecomp"]],"cdi":[["Hotel Mario","mstan/HotelMarioRecomp"],["CD-i Menu","mstan/CDiMenuRecomp"]]};
+const root=document.getElementById('rcg');
+const V={n:['Nintendo','#ff4655'],s:['Sega','#3d8bff'],y:['Sony','#21c4b5'],m:['Microsoft','#7ed957'],o:['Others','#f5b031']};
+const CG=[['Shared services',[
+ ['ui','UI','recomp-ui','Launcher and in-game menus'],
+ ['net','Netplay','recomp-net','Online play'],
+ ['rb','Rollback','rbengine','Rollback netcode'],
+ ['mod','Mods','recomp-mod-core','Guarded runtime mods'],
+ ['save','Saves','recomp-persistence-core','Native saves and snapshots'],
+ ['input','Input','recomp-input-core','Controllers and remapping'],
+ ['audio','Audio','recomp-audio-core','Audio output'],
+ ['pres','Presentation','recomp-presentation-core','Scaling, capture and pacing'],
+ ['image','Disc images','recomp-image-core','CD and disc image readers'],
+ ['diag','Diagnostics','recomp-diagnostics-core','Debug commands and replays']]],
+ ['CPU and hardware cores',[
+ ['m68k','68000','m68k-recomp-core','Motorola 68000 recompiler'],
+ ['z80','Z80','z80-recomp-core','Zilog Z80 recompiler'],
+ ['sh2','SH-2','sh2-recomp-core','Hitachi SH-2 recompiler'],
+ ['mips','MIPS','mips-recomp-core','MIPS recompiler'],
+ ['arm','ARM','arm-recomp-core','ARM and Thumb recompiler'],
+ ['ppc','PowerPC','powerpc-recomp-core','PowerPC recompiler'],
+ ['psg','Sega PSG','sega-psg-core','SN76489 sound chip'],
+ ['gcw','GC/Wii hardware','gc-wii-core','GameCube and Wii machine services'],
+ ['dsp','GC/Wii DSP','gc-dsp-core','GameCube and Wii audio DSP']]]];
+const CORE={};CG.forEach(g=>g[1].forEach(c=>CORE[c[0]]=c));
+// id, label, full name, vendor, engine repo, engine public?, base system it is built on, cores it pulls in itself
+// (cores resolved recursively from git submodules; UI added where the titles use recomp-ui)
+const S=[
+ ['nes','NES','Nintendo Entertainment System','n','mstan/nesrecomp',1,'','ui net rb mod save input audio pres diag'],
+ ['fds','FDS','Famicom Disk System','n','mstan/fdsrecomp',1,'nes','ui'],
+ ['gb','GB','Game Boy','n','mstan/gbcllr',1,'','ui net rb mod save input audio pres diag'],
+ ['snes','SNES','Super Nintendo','n','RetroPortingToolKit/snesrecomp',1,'','ui net rb mod save input audio pres diag'],
+ ['vb','VB','Virtual Boy','n','mstan/vbrecomp',1,'','ui net rb mod save input audio pres diag'],
+ ['gba','GBA','Game Boy Advance','n','mstan/gbarecomp',1,'','arm ui net rb mod save input audio pres diag'],
+ ['gc','GameCube','GameCube','n','gcnllr',0,'','ppc gcw dsp ui net rb mod save input audio pres diag image'],
+ ['nds','DS','Nintendo DS','n','RetroPortingToolKit/ndsrecomp',1,'','arm ui net rb mod save input audio pres diag'],
+ ['wii','Wii','Wii','n','mstan/wiillr',1,'','ppc gcw dsp arm ui net rb mod save input audio pres diag image'],
+ ['3ds','3DS','Nintendo 3DS','n','3dsrecomp',0,'','arm ui net rb mod save input audio pres diag'],
+ ['wiiu','Wii U','Wii U','n','wiiullr',0,'','ppc ui net rb mod save input audio pres diag image'],
+ ['sms','SMS/GG','Master System and Game Gear','s','mstan/smsggrecomp',1,'','z80 psg ui net rb mod save input audio pres diag'],
+ ['gen','Genesis','Genesis / Mega Drive','s','mstan/segagenesisrecomp',1,'','m68k z80 psg ui net rb mod save input audio pres diag'],
+ ['scd','Sega CD','Sega CD','s','mstan/segacdrecomp',1,'gen','image ui'],
+ ['32x','32X','Sega 32X','s','32xllr',0,'gen','sh2'],
+ ['sat','Saturn','Sega Saturn','s','mstan/saturnllr',1,'','sh2 m68k ui net rb mod save input audio pres diag image'],
+ ['dc','Dreamcast','Dreamcast','s','dreamcastllr',0,'','ui net rb mod save input audio pres diag image'],
+ ['psx','PS1','PlayStation','y','RetroPortingToolKit/psxrecomp',1,'','mips ui net rb mod save input audio pres diag image'],
+ ['zn2','ZN-2','Sony ZN-2 arcade board','y','mstan/zn2llr',1,'psx','ui'],
+ ['psp','PSP','PlayStation Portable','y','mstan/pspllr',1,'','mips ui net rb mod save input audio pres diag image'],
+ ['vita','Vita','PlayStation Vita','y','psvitarecomp',0,'','ui net rb mod save input audio pres diag'],
+ ['xbox','Xbox','Xbox','m','mstan/xboxllr',1,'','ui net rb mod save input audio pres diag image'],
+ ['x360','Xbox 360','Xbox 360','m','x360llr',0,'','ui net rb mod save input audio pres diag image'],
+ ['cdi','CD-i','Philips CD-i','o','mstan/cdirecomp',1,'','m68k ui net rb mod save input audio pres diag image'],
+ ['3do','3DO','3DO','o','3dollr',0,'','arm ui net rb mod save input audio pres diag image']
+].map(a=>({id:a[0],n:a[1],full:a[2],v:a[3],eng:a[4],pub:a[5],par:a[6],c:a[7].split(' '),t:T[a[0]]||[]}));
+const SY={};S.forEach(s=>SY[s.id]=s);
+const kids=id=>S.filter(s=>s.par===id);
+const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const q=s=>root.querySelector(s),stage=q('.stage'),svg=q('svg.w'),zone=q('.zone'),pop=q('.pop'),idle=q('.idle');
+const nS=S.filter(s=>s.t.length).length,nD=S.length-nS,nC=Object.keys(CORE).length;
+q('.big').innerHTML=[[nS,'systems shipped'],[nC,'shared cores']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+const chip=(s,k)=>`<button class="sys${k?' kid':''}${s.t.length?'':' dev'}" data-s="${s.id}" aria-label="${esc(s.full)}${s.t.length?`, ${s.t.length} titles`:', in development'}${s.par?`, built on ${esc(SY[s.par].full)}`:''}"><span class="n">${esc(s.n)}</span><span class="k">${s.t.length||'dev'}</span></button>`;
+q('.sysrow').innerHTML=Object.keys(V).map(v=>`<div class="grp" style="--c:${V[v][1]}"><div class="gl"><i></i>${V[v][0]}</div><div class="chips">${
+ S.filter(s=>s.v==v&&!s.par).map(s=>{const k=kids(s.id);return k.length?`<div class="stack" data-b="${s.id}"><div class="kids">${k.map(x=>chip(x,1)).join('')}</div>${chip(s)}</div>`:chip(s)}).join('')}</div></div>`).join('');
+q('.corerow').innerHTML=CG.map(g=>`<div class="grp"><div class="gl">${g[0]}</div><div class="chips">${g[1].map(c=>`<button class="core" data-c="${c[0]}" aria-label="${esc(c[2])}: ${esc(c[3])}">${esc(c[1])}</button>`).join('')}</div></div>`).join('');
+const sysEl={},coreEl={};
+root.querySelectorAll('.sys').forEach(e=>sysEl[e.dataset.s]=e);
+root.querySelectorAll('.core').forEach(e=>coreEl[e.dataset.c]=e);
+const inh=s=>s.par?SY[s.par].c.filter(c=>!s.c.includes(c)):[];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=null,pin=null,timer=0;
+function box(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return{x:r.left-s.left+r.width/2,t:r.top-s.top,b:r.bottom-s.top}}
+function wire(a,b,col,dashed){
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+ const y1=a.b,y2=b.t,m=Math.max(4,(y2-y1)*.55);
+ p.setAttribute('d',`M${a.x} ${y1}C${a.x} ${y1+m} ${b.x} ${y2-m} ${b.x} ${y2}`);
+ p.setAttribute('stroke',col);p.setAttribute('stroke-width',dashed?1.6:2.2);
+ svg.appendChild(p);
+ if(dashed){p.setAttribute('stroke-dasharray','3 5');p.setAttribute('class','f');p.style.opacity=0;requestAnimationFrame(()=>p.style.opacity=.8)}
+ else if(!reduce){const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.setAttribute('class','d');p.style.strokeDashoffset=0}
+}
+function clear(){
+ svg.innerHTML='';pop.classList.remove('on');idle.style.opacity=1;
+ root.querySelectorAll('.dim,.act,.lit,.par,.pin,.stack.on').forEach(e=>e.classList.remove('dim','act','lit','par','pin','on'));
+}
+const engLink=s=>s.pub?`<a class="eng" style="--c:${V[s.v][1]}" href="https://github.com/${esc(s.eng)}" target="_blank" rel="noopener">${esc(s.eng.split('/')[1])} ↗</a>`:`<span class="tip">${esc(s.eng)} (private)</span>`;
+const head=(title,meta)=>`<div class="ph"><strong>${title}</strong>${meta}${pin?`<button class="x" aria-label="Close">×</button>`:`<span class="tip">click to pin</span>`}</div>`;
+function tilesHTML(s){
+ const col=V[s.v][1],w=stage.clientWidth,max=Math.max(1,Math.floor((w+6)/(w<520?140:158))),n=s.t.length;
+ const rows=Math.ceil(n/Math.min(6,max)),cols=Math.ceil(n/rows);
+ const by=s.par?`<span class="tip">built on ${esc(SY[s.par].full)}</span>`:'';
+ if(!n)return head(esc(s.full),engLink(s)+by)+`<div class="note"><em>In development.</em> The engine is up and running on the shared cores below; nothing has been released for it yet.</div>`;
+ return head(esc(s.full),`<span>${n} title${n>1?'s':''}</span>`+engLink(s)+by)+`<div class="tiles" style="grid-template-columns:repeat(${cols},minmax(0,${w<520?'1fr':'160px'}))">${
+  s.t.map((t,i)=>`<a class="tile" style="--c:${col};transition-delay:${reduce?0:Math.min(i*18,300)}ms" href="https://github.com/${esc(t[1])}/releases" target="_blank" rel="noopener"><i></i><span>${esc(t[0])}</span><span class="r">↗</span></a>`).join('')}</div>`;
+}
+function open(html,anchor){
+ pop.innerHTML=html;pop.style.left='0px';
+ const a=box(anchor),w=stage.clientWidth,pw=pop.offsetWidth;
+ pop.style.left=Math.max(0,Math.min(w-pw,a.x-pw/2))+'px';idle.style.opacity=0;
+ requestAnimationFrame(()=>pop.classList.add('on'));
+}
+function showSys(id){
+ clear();cur='s'+id;
+ const s=SY[id],col=V[s.v][1],el=sysEl[id],eff=new Set([...s.c,...inh(s)]);
+ S.forEach(o=>{if(o.id!==id&&o.id!==s.par)sysEl[o.id].classList.add('dim')});
+ el.classList.add('act');if(pin===cur)el.classList.add('pin');
+ Object.keys(coreEl).forEach(c=>{const e=coreEl[c];if(eff.has(c)){e.classList.add('lit');e.style.setProperty('--c',col)}else e.classList.add('dim')});
+ const a=box(el);
+ if(s.par){
+  // solid line from the stacked system down to its base; inherited cores fan out from the base, dotted
+  const p=sysEl[s.par],pb=box(p);p.classList.add('par');p.closest('.stack').classList.add('on');
+  wire(a,pb,col,0);
+  inh(s).forEach(c=>wire(pb,box(coreEl[c]),col,1));
+ }
+ s.c.forEach(c=>wire(a,box(coreEl[c]),col,0));
+ open(tilesHTML(s),el);
+}
+function showCore(c){
+ clear();cur='c'+c;
+ const k=CORE[c],el=coreEl[c],b=box(el),direct=S.filter(s=>s.c.includes(c)),via=S.filter(s=>!s.c.includes(c)&&inh(s).includes(c));
+ Object.keys(coreEl).forEach(x=>{if(x!==c)coreEl[x].classList.add('dim')});el.classList.add('act');if(pin===cur)el.classList.add('pin');
+ S.forEach(s=>{if(!direct.includes(s)&&!via.includes(s))sysEl[s.id].classList.add('dim')});
+ direct.forEach(s=>wire(box(sysEl[s.id]),b,V[s.v][1],0));
+ via.forEach(s=>wire(box(sysEl[s.id]),box(sysEl[s.par]),V[s.v][1],0));
+ const all=[...direct,...via],titles=all.reduce((n,s)=>n+s.t.length,0);
+ open(head(esc(k[1]),`<a class="eng" href="https://github.com/RetroPortingToolKit/${esc(k[2])}" target="_blank" rel="noopener">${esc(k[2])} ↗</a>`)+`<div class="note" style="border-style:solid;color:var(--ink)">${esc(k[3])}. Used by <b>${all.length}</b> of ${S.length} systems, under <b>${titles}</b> released title${titles==1?'':'s'}.</div>`,el);
+}
+const show=key=>key[0]=='s'?showSys(key.slice(1)):showCore(key.slice(1));
+function reset(){pin=null;cur=null;clear()}
+function hold(){clearTimeout(timer)}
+function later(){if(pin)return;clearTimeout(timer);timer=setTimeout(()=>{cur=null;clear()},200)}
+function sizeZone(){
+ const narrow=stage.clientWidth<560;pop.classList.toggle('flow',narrow);zone.style.minHeight='150px';
+ if(narrow){zone.style.height='';return}
+ let h=150;const save=pop.innerHTML,on=pop.classList.contains('on');
+ pop.style.visibility='hidden';
+ S.forEach(s=>{if(s.t.length>8){pop.innerHTML=tilesHTML(s);h=Math.max(h,pop.offsetHeight+20)}});
+ pop.innerHTML=save;pop.style.visibility='';if(on)pop.classList.add('on');
+ zone.style.height=h+'px';
+}
+function bind(el,key){
+ el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!pin){hold();if(cur!==key)show(key)}});
+ el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')later()});
+ el.addEventListener('focus',()=>{if(!pin){hold();if(cur!==key)show(key)}});
+ el.addEventListener('blur',later);
+ el.addEventListener('click',e=>{e.stopPropagation();hold();if(pin===key){reset();return}pin=key;show(key)});
+}
+Object.values(sysEl).forEach(e=>bind(e,'s'+e.dataset.s));
+Object.values(coreEl).forEach(e=>bind(e,'c'+e.dataset.c));
+pop.addEventListener('pointerenter',hold);
+pop.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')later()});
+pop.addEventListener('focusin',hold);pop.addEventListener('focusout',later);
+pop.addEventListener('click',e=>{if(e.target.closest('.x')){e.stopPropagation();reset()}});
+const how=q('.how'),hb=q('.howbox');
+const setHow=o=>{hb.hidden=!o;how.setAttribute('aria-expanded',o)};
+how.addEventListener('click',e=>{e.stopPropagation();setHow(hb.hidden)});
+document.addEventListener('click',e=>{const t=e.target.closest?e.target:null;if(!t||!t.closest('#rcg .howbox'))setHow(false);if(!t||!t.closest('#rcg .pop,#rcg .sys,#rcg .core,#rcg .intro'))reset()});
+root.addEventListener('keydown',e=>{if(e.key==='Escape'){reset();setHow(false);document.activeElement&&document.activeElement.blur()}});
+let rw=0;const ro=new ResizeObserver(()=>{if(stage.clientWidth===rw)return;rw=stage.clientWidth;sizeZone();if(cur)show(cur);else clear()});
+ro.observe(stage);
+}
+
+</script>
+</div>
+
+<script>(function(){var last=0;function send(){var h=Math.ceil(document.body.getBoundingClientRect().height);if(h&&h!==last){last=h;parent.postMessage({type:'rptk:embed-height',height:h},'*')}}addEventListener('message',function(e){if(e.source===parent&&e.data&&e.data.type==='rptk:embed-ping'){last=0;send()}});new ResizeObserver(send).observe(document.body);addEventListener('load',send);send()})();</script>
+</body></html>

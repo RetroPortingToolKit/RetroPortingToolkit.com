@@ -123,6 +123,23 @@ embedded, never re-hosted:
 ![Watch the run](https://www.youtube.com/watch?v=VIDEO_ID)
 ```
 
+An interactive figure, such as a chart or map with its own script, is a
+self-contained HTML page committed at `public/embeds/<name>.html` and
+referenced with the same syntax and a root path:
+
+```markdown
+![Every system and shared core. Tap a system to see its games.](/embeds/ecosystem-map.html)
+```
+
+It renders in a sandboxed frame (scripts and new-tab links only, no access to
+the site's cookies, storage or page) at the article's width. The page reports
+its height so the frame never scrolls: post
+`{ type: "rptk:embed-height", height }` to `parent` whenever the content
+resizes, and again when the page sends `{ type: "rptk:embed-ping" }`. It must
+fit a 390px wide phone. Embeds are added in the repo, not through `/admin` or
+the API, and `npm run check:content` fails on a reference to one that does not
+exist. Feeds show the caption as a link to the embed.
+
 `public/previews/<slug>.mp4` plus `<slug>.webp` drive an animated card in place
 of a static cover. Encode clips as silent 720p H.264 with `faststart` and a
 first-frame WebP poster:
@@ -230,8 +247,9 @@ a bare path as the whole info string works when the block has no language
 - "Pokémon" keeps its accent.
 - Do not invent facts about a project. If a claim cannot be sourced, leave it
   out and link the source instead.
-- Never mention these non-public projects: Mario Kart DS, Super Mario 64 DS,
-  Pokémon Black, Rocket Knight Adventures, Legend of Legaia.
+- Never mention these non-public projects: Mario Kart DS, Pokémon Black,
+  Legend of Legaia. Exception: an owner article that names one itself is
+  ported as written.
 
 ## Before you call it done
 

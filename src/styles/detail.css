@@ -1133,6 +1133,23 @@ button {
   object-fit: cover;
   display: block;
 }
+/* Interactive article embed (public/embeds/*.html in a sandboxed iframe).
+   The frame starts at a sensible height and client.ts sizes it to the
+   height the embed reports, so it never scrolls inside the article. */
+.md-interactive {
+  display: block;
+  width: 100%;
+}
+.md-interactive iframe {
+  display: block;
+  width: 100%;
+  height: 640px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color-scheme: normal;
+}
+
 .md-embed .media-card-play {
   position: absolute;
   top: 50%;
