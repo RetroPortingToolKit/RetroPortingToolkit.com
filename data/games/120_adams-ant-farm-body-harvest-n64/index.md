@@ -1,25 +1,31 @@
 ---
-title: "Adam's Ant Farm (Body Harvest N64)"
+title: Adam's Ant Farm (Body Harvest N64)
 desc: "Adam's Ant Farm (Body Harvest): a native PC port of Body Harvest (N64), built on the decompilation."
-kicker: "Nintendo 64"
+kicker: Nintendo 64
 tags:
-  - "Community"
-  - "N64"
-  - "Recomp"
-provenance: "community"
-repo: "https://github.com/LunarLaurus/adams-ant-farm-recomp"
-status: "Mostly complete - 100% playable"
-links: [{"label":"Project on GitHub","href":"https://github.com/LunarLaurus/adams-ant-farm-recomp"}]
+  - Community
+  - N64
+  - Recomp
+provenance: community
+repo: https://github.com/LunarLaurus/adams-ant-farm-recomp
+status: Mostly complete - 100% playable
+links:
+  - label: Project on GitHub
+    href: https://github.com/LunarLaurus/adams-ant-farm-recomp
 added: "2026-12-03"
-updated: "2026-12-11"
-submissionId: "5c3b06978c42b1a4"
+updated: "2026-12-16"
+submissionId: 5c3b06978c42b1a4
 draft: false
-creator: {"github":"LunarLaurus","discord":"lunarlaurus"}
-cover: "./submission-1.webp"
-release: "v0.11.148"
-download: "https://github.com/LunarLaurus/adams-ant-farm-recomp/releases/tag/v0.11.148"
-group: "Nintendo 64"
-oses: ["windows","linux"]
+creator:
+  github: LunarLaurus
+  discord: lunarlaurus
+cover: ./submission-1.webp
+release: v0.11.152
+download: https://github.com/LunarLaurus/adams-ant-farm-recomp/releases/tag/v0.11.152
+group: Nintendo 64
+oses:
+  - windows
+  - linux
 ---
 
 Adam's Ant Farm \(Body Harvest\): a native PC port of Body Harvest \(N64\), built on the decompilation.
