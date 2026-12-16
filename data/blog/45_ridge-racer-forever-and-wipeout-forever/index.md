@@ -94,17 +94,17 @@ Original **WipEout** (1995) keeps its heavy pitch-sensitive nose and unforgiving
 
 ![WipEout 64 (1998) running Klies Bridge under a polar aurora sky with glowing track arches.](./wo-64.mp4)
 
-**WipEout 3 & Special Edition** (1999 / 2000) keeps its planted F7200 grip, sharp airbrakes, and Hyperthrust across the full Special Edition track roster including Classic and Prototype circuits. We are also actively wiring in a dedicated native WipEout 3: Special Edition core to push its fidelity even further.
+**WipEout 3 & Special Edition** (1999 / 2000) keeps its planted F7200 grip, sharp airbrakes, and Hyperthrust across the full Special Edition track roster including Classic and Prototype circuits. We are also actively integrating **hueponik**'s [ship3out](https://codeberg.org/hueponik/ship3out) core to push WipEout 3: Special Edition fidelity even further.
 
 ![WipEout 3 Special Edition (1999 / 2000) gliding across Porto Kora at twilight.](./wo-3.mp4)
 
-**WipEout Pure** (2005) and **WipEout Pulse** (2007) run full rigid-body anti-gravity physics with double-tap sideshifts, airborne barrel rolls, weapon absorb, vertical magnetic strips, and title-specific Pure versus Pulse missile behavior and soft volumetric particles.
+**WipEout Pure** (2005) and **WipEout Pulse** (2007) run full rigid-body anti-gravity physics (built on **topaxi** and contributors' [OpenAntiGrav](https://github.com/topaxi/OpenAntiGrav)) with double-tap sideshifts, airborne barrel rolls, weapon absorb, vertical magnetic strips, and title-specific Pure versus Pulse missile behavior and soft volumetric particles.
 
 ![WipEout Pure (2005) skimming across Vineta K with sunlit coastal reflections, underwater glass tunnels, and glowing beacons.](./wo-pure.mp4)
 
 ![WipEout Pulse (2007) climbing Talon's Junction's near-vertical glowing magnetic strip.](./wo-pulse.mp4)
 
-Each game also keeps its own era-accurate HUD layout and series typography (`F5000`, `2097`, `Amalgama`, `F500 Ang-ular`, `FX300 Angular`, and `X2`) so switching eras immediately feels right on screen.
+Each game also keeps its own era-accurate HUD layout and series typography (`F5000`, `2097`, `Amalgama`, `F500 Ang-ular`, `FX300 Angular`, and `X2`, courtesy of **NR74W**'s [WipEout-Fonts](https://github.com/NR74W/WipEout-Fonts)) so switching eras immediately feels right on screen.
 
 ![Authentic per-game series typography and modern lighting on WipEout XL / 2097 (Talon's Reach, left) and WipEout Pure (Vineta K, right).](./wo-hud-fonts.webp)
 
@@ -144,9 +144,9 @@ Neither project is an emulator wrapper, and neither is a thin shell glued over e
 
 ### Blending multiple eras into one Godot game
 
-**Ridge Racer Forever (~84,500 lines, 116 test suites):** For Ridge Racer, Rave Racer, and Ridge Racer Revolution, custom Python importers unpack your PS1 discs and arcade ROMs directly into Godot assets and run clean-room physics verified against retail tables and frame-by-frame arcade CPU traces. For Rage Racer and Ridge Racer Type 4, a custom C/C++ native extension runs the compiled game cores right inside Godot, feeding their track geometry, lighting, mirrors, fog, off-screen shadow casters, and per-seat HUDs straight into our modern renderer every frame without touching the original race physics.
+**Ridge Racer Forever (~84,500 lines, 116 test suites):** For Ridge Racer, Rave Racer, and Ridge Racer Revolution, custom Python importers unpack your PS1 discs and arcade ROMs directly into Godot assets and run clean-room physics verified against retail tables and frame-by-frame arcade CPU traces. For Rage Racer and Ridge Racer Type 4, a custom C/C++ native extension runs **Kris (`khasinski`)**'s compiled Rage Racer PC and Ridge Racer Type 4 PC decompilations right inside Godot, feeding their track geometry, lighting, mirrors, fog, off-screen shadow casters, and per-seat HUDs straight into our modern renderer every frame without touching the original race physics.
 
-**WipEout Forever (~56,300 lines, 35,000+ lines of clean-room Rust):** Godot sits over a clean-room Rust backend that reads your PS1, Saturn, PC, N64, and PSP/PS2 images directly, verifies editions automatically, and unpacks tracks, ships, textures (with 15-bit to 24-bit color debanding), and lossless soundtracks on your computer. Dedicated native cores handle each era's deterministic flight physics, combat, Zone Mode, and UDP rollback netplay. On Windows RTX hardware, an optional clean-room Direct3D 12 bridge also supports NVIDIA DLSS 5 Neural Rendering if you supply the runtime DLL (zero proprietary binaries are shipped).
+**WipEout Forever (~56,300 lines, 35,000+ lines of clean-room Rust):** Godot sits over a clean-room Rust backend that reads your PS1, Saturn, PC, N64, and PSP/PS2 images directly, verifies editions automatically, and unpacks tracks, ships, textures (with 15-bit to 24-bit color debanding), and lossless soundtracks on your computer. Dedicated native cores handle each era's deterministic flight physics, combat, Zone Mode, and UDP rollback netplay, adapting **Ninja Dynamics**'s MIT-licensed **WO4K** lighting and GI approach alongside **OpenAntiGrav** for Pure and Pulse. On Windows RTX hardware, an optional clean-room Direct3D 12 bridge also supports NVIDIA DLSS 5 Neural Rendering if you supply the runtime DLL (zero proprietary binaries are shipped).
 
 ### One shared modern rendering stack across every era
 
@@ -159,9 +159,28 @@ PlayStation 1 racers used flat vertex lighting and painted shadows, so raising r
 
 Ridge Racer Forever targets Windows and Apple Silicon macOS; WipEout Forever targets Windows, Apple Silicon macOS, and Linux (as zero-Godot standalone builds).
 
-## Credit to the preservation scene
+## Credits and preservation scene
 
-Even when you write the engines, renderers, importers, campaigns, and multiplayer layers yourself, faithful handling starts with understanding the original binaries. Huge respect to the reverse engineers, devs, and artists behind **rr-decomp**, **namco2x-decompile-custom**, **Revolution Recomp**, **rage-racer-pc**, **ridge-racer-type-4-pc**, **wipeout-rewrite**, **wo4k**, **ship3out**, **OpenAntiGrav**, **[FURIA-LWP](https://github.com/FURIA-dev/FURIA-LWP)** (by **FURIA-dev**), **NR74W/WipEout-Fonts**, and Retro Porting Toolkit's **recomp-net**, whose research and open-source work made verifying behavior and authentic presentation against retail hardware possible.
+Neither of these projects would exist without the reverse engineers, engine developers, and artists across the Ridge Racer and WipEout communities. Full credit to everyone whose open-source work, decompilations, format research, or visual direction made this possible:
+
+### Ridge Racer Forever
+- **Kris (`khasinski`)** for the native **Rage Racer PC** and **Ridge Racer Type 4 PC** decompilations that power both games' simulation cores inside Ridge Racer Forever.
+- **kazuyette** for [rr-decomp](https://github.com/kazuyette/rr-decomp) and [rr-pc-port](https://github.com/kazuyette/rr-pc-port), which made verifying PS1 Ridge Racer's rules, tables, and handling against retail possible.
+- **RobGreenUK** for [Ridge-Racer-PS1-Recomp](https://github.com/RobGreenUK/Ridge-Racer-PS1-Recomp) and [Ridge-Racer-Revolution-PS1-Recomp](https://github.com/RobGreenUK/Ridge-Racer-Revolution-PS1-Recomp), and **AcidicVoid** for [extraction-racer-revolution](https://github.com/AcidicVoid/extraction-racer-revolution), whose file-format research guided our PS1 Ridge Racer and Revolution importers.
+- **cmcrann (`spacestate1`)** for [namco22-decompile](https://github.com/spacestate1/namco22-decompile), **PantaRei1983** for `namco2x-decompile-custom`, and **MAME**'s **R. Belmont** and **superctr** (C352 sound emulation) for System 22 ROM decoding and Rave Racer arcade audio.
+- **Snake (`snake_p`)** for [R4GE](https://gitlab.com/snake_p/r4ge) (presentation and Godot front-end inspiration; zero code copied) and **Ishan (`i5han`)** for [R4-remix](https://github.com/i5han/R4-remix) (inspiration for our ray-traced and PBR lighting bar).
+- **Rich Geldreich (`richgel999`)** for [neural_upsampler](https://github.com/richgel999/neural_upsampler) public-domain weights used in our local texture upscaler.
+
+### WipEout Forever
+- **Ninja Dynamics** for **WO4K** (WipEout 2097 / XL modern mod), whose MIT-licensed work directly inspired and informed WipEout Forever's 4-bounce global illumination, wet puddles, volumetric tunnel light, hovercraft lighting, and visual direction.
+- **FURIA-dev** for [FURIA-LWP](https://github.com/FURIA-dev/FURIA-LWP), the WipEout HD Fury 3D particle-ship backdrop integrated behind the Grid front end (which I also contributed a native macOS Metal port to).
+- **topaxi** and contributors for [OpenAntiGrav](https://github.com/topaxi/OpenAntiGrav), whose MIT/Apache-2.0 format parsers and 3D anti-gravity physics power WipEout Pure and WipEout Pulse.
+- **hueponik** for [ship3out](https://codeberg.org/hueponik/ship3out), the WipEout 3: Special Edition reconstruction we are actively integrating for native WipEout 3 SE fidelity.
+- **Dominic Szablewski (`phoboslab`)** for [wipeout-rewrite](https://github.com/phoboslab/wipeout-rewrite) and **PierreBelmondo** for [vscode-wipeout](https://github.com/PierreBelmondo/vscode-wipeout), whose reverse engineering and format documentation helped verify classic Psygnosis data formats and audio mappings.
+- **NR74W** for [WipEout-Fonts](https://github.com/NR74W/WipEout-Fonts), providing faithful OpenType remakes of WipEout's era typography across all six HUDs.
+
+### Shared infrastructure
+- **Retro Porting Toolkit** contributors behind [recomp-net](https://github.com/RetroPortingToolKit/recomp-net) for rollback and relay netplay, plus the **Godot Engine** and **godot-rust (`gdext`)** communities.
 
 ## Follow along
 
