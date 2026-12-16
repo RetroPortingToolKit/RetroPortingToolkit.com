@@ -11,7 +11,7 @@ layout: "article"
 cover: "./cover.webp"
 heroVideos:
   - src: "./ridge-racer-forever-showcase.mp4"
-    caption: "Ridge Racer Forever: Rage Racer, Type 4, Ridge Racer, Revolution, and Rave Racer."
+    caption: "Ridge Racer Forever: Ridge Racer, Rave Racer, Revolution, Rage Racer, and Type 4."
   - src: "./wipeout-forever-showcase.mp4"
     caption: "WipEout Forever: WipEout, XL / 2097, WipEout 64, WipEout 3, Pure, and Pulse."
 ---
@@ -31,20 +31,20 @@ Today we are sharing a first look at **Ridge Racer Forever** and **WipEout Forev
 Ridge Racer Forever brings **five classic Ridge Racer titles** into one native Godot 4.7 app (~84,500 lines of original code across runtime, importers, native bridges, shaders, and 116 test suites):
 
 - **Ridge Racer** (PS1, 1994)
-- **Ridge Racer Revolution** (PS1, 1995)
-- **Rave Racer** (Namco System 22 arcade, 1995)
+- **Rave Racer** (Namco System 22 arcade, July 1995)
+- **Ridge Racer Revolution** (PS1, December 1995)
 - **Rage Racer** (PS1, 1996)
 - **Ridge Racer Type 4** (PS1, 1998)
 
 If you also own the Ridge Racer and Ridge Racer 2 arcade ROM sets, you can register them to pull their soundtracks straight into the shared music player.
 
-A player can feel a difference in drift timing before they can explain it, so we refused to flatten five distinct games into one generic driving model. Every game keeps its real handling, rivals, and race rules: the snappy arcade slide of original Ridge Racer, the uphill gear holds of Revolution, the heavy bite of Rage Racer, the drift versus grip split of Type 4, and the arcade pace of Rave Racer.
+A player can feel a difference in drift timing before they can explain it, so we refused to flatten five distinct games into one generic driving model. Every game keeps its real handling, rivals, and race rules: the snappy arcade slide of original Ridge Racer, the high-speed arcade pace of Rave Racer, the uphill gear holds of Revolution, the heavy bite of Rage Racer, and the drift versus grip split of Type 4.
 
 Around those five games, we built one cohesive modern package from scratch:
 
 - **World Tour and Championship Cups:** an 8-tier, 78-event cross-game World Tour weaving all five titles together across 10 objective types (Podium, Pursuit, Boss duels, Drift Chain, Speed Blitz, Clean Run, Negative Split, and Elimination), plus 6 multi-game Championship Cups and every title's classic progression ladder.
-- **Multiplayer and rewind:** 1 to 4 player local split screen (including full multi-seat HUD reconstruction for R4 and Rage Racer), 2 to 4 machine online rollback and relay netplay, and solo rewind when you miss an apex.
-- **Modern controls and soundtrack:** analog throttle and brake triggers, a smooth quantization-proof chase camera plus 360-degree right-stick look, widescreen and ultrawide framing, R4 and Rage Garages, and a cross-game jukebox importing CD audio, PS1 XA streams, and arcade music directly from your discs.
+- **Multiplayer and rewind:** 1 to 4 player local split screen (including full multi-seat HUD reconstruction for Rage Racer and Type 4), 2 to 4 machine online rollback and relay netplay, and solo rewind when you miss an apex.
+- **Modern controls and soundtrack:** analog throttle and brake triggers, a smooth quantization-proof chase camera plus 360-degree right-stick look, widescreen and ultrawide framing, Rage Racer and R4 Garages, and a cross-game jukebox importing CD audio, PS1 XA streams, and arcade music directly from your discs.
 
 ## WipEout Forever
 
@@ -71,9 +71,9 @@ Getting old games running natively is only step one. Turning eleven different 19
 
 ### Native bridges, binary parsers, and verified physics
 
-In **Ridge Racer Forever**, we did not just shell out to standalone executables. For **Rage Racer** and **Ridge Racer Type 4**, we wrote a custom C/C++ GDExtension host and 27 surgical native patches over the compiled decompilations so both games run as embedded native libraries inside Godot. Our scene bridge intercepts each game's PlayStation geometry ordering tables, lighting matrices, fog, rear-view mirrors, off-screen shadow casters, PGXP transparency effects, and per-seat HUD draw packets every frame, turning 1990s PlayStation renderers into live 3D worlds without altering a single line of original race physics.
+In **Ridge Racer Forever**, we did not just shell out to standalone executables. For **Ridge Racer**, **Rave Racer**, and **Ridge Racer Revolution**, we wrote over 21,000 lines of clean-room Python importers and runtime engines from scratch. They unpack original PS1 discs and Namco System 22 arcade ROMs directly on your machine (decoding planar-Z quad geometry, mid-course VRAM bank streaming, terrain occlusion, Q12 normals, SPU VAB audio, and C352 arcade sound) and drive each title with faithful handling verified against retail tables and frame-by-frame 68020 arcade CPU traces.
 
-For **Ridge Racer**, **Ridge Racer Revolution**, and **Rave Racer**, we wrote over 21,000 lines of clean-room Python importers and runtime engines from scratch. They unpack original PS1 discs and Namco System 22 arcade ROMs directly on your machine (decoding planar-Z quad geometry, mid-course VRAM bank streaming, terrain occlusion, Q12 normals, SPU VAB audio, and C352 arcade sound) and drive each title with faithful handling verified against retail tables and frame-by-frame 68020 arcade CPU traces.
+For **Rage Racer** and **Ridge Racer Type 4**, we wrote a custom C/C++ GDExtension host and 27 surgical native patches over the compiled decompilations so both games run as embedded native libraries inside Godot. Our scene bridge intercepts each game's PlayStation geometry ordering tables, lighting matrices, fog, rear-view mirrors, off-screen shadow casters, PGXP transparency effects, and per-seat HUD draw packets every frame, turning 1990s PlayStation renderers into live 3D worlds without altering a single line of original race physics.
 
 In **WipEout Forever**, we built the entire multi-console engine from scratch in Rust: a universal disc and ROM virtual filesystem (`wo-media`) with content-signature detection across PS1, Saturn, PC/eXoDOS, N64, and PSP; clean-room binary parsers (`wo-formats`) for Psygnosis LZSS/CMP archives, TIM textures with 15-bit to 24-bit color debanding, WipEout 64 and WipEout 3 packs, and PSP VEXX containers; two deterministic Rust simulation cores (`wo-core-psx` and `wo-core-oag`); a custom UDP rollback netcode crate (`wo-net`); and a procedural anti-gravity audio engine alongside authentic disc SFX extraction.
 
@@ -97,7 +97,7 @@ Ridge Racer Forever runs natively on Windows and Apple Silicon macOS. WipEout Fo
 
 ## Credit to the preservation community
 
-While both engines, renderers, importers, campaigns, and multiplayer layers are our own work, faithful behavior starts with understanding the original binaries. We are grateful to the reverse engineers and preservationists whose open-source decompilations and format documentation gave us accurate references to check against: **ridge-racer-type-4-pc**, **rage-racer-pc**, **rr-decomp**, **Revolution Recomp**, **namco2x-decompile-custom**, **wo4k**, **OpenAntiGrav**, **wipeout-rewrite**, and Retro Porting Toolkit's own **recomp-net**.
+While both engines, renderers, importers, campaigns, and multiplayer layers are our own work, faithful behavior starts with understanding the original binaries. We are grateful to the reverse engineers and preservationists whose open-source decompilations and format documentation gave us accurate references to check against: **rr-decomp**, **namco2x-decompile-custom**, **Revolution Recomp**, **rage-racer-pc**, **ridge-racer-type-4-pc**, **wipeout-rewrite**, **wo4k**, **OpenAntiGrav**, and Retro Porting Toolkit's own **recomp-net**.
 
 ## What comes next
 
