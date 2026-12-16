@@ -338,7 +338,7 @@ const gameFeatureSummary = gameFeatures.map((f) => FEATURE_LABELS[f].toLowerCase
         )}
 
         {item.heroVideos && item.heroVideos.length > 0 ? (
-          <div class:list={["article-hero-videos", { "article-hero-videos--pair": item.heroVideos.length >= 2 }]}>
+          <div class="article-hero-videos">
             {item.heroVideos.map((v) => (
               <figure class="article-hero-video">
                 <video
