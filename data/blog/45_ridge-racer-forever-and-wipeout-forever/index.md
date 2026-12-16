@@ -110,9 +110,9 @@ Each game also keeps its own era-accurate HUD layout and series typography (`F50
 
 ### Fury Grid campaign, Ship Gallery, unlockable era themes, and Zone Mode
 
-WipEout menus are half the identity of the series, so I wanted a front end that felt worthy of WipEout HD Fury. We built a standalone Grid front end backed by a real-time **16,384-particle 3D anti-gravity ship backdrop** that morphs between ship silhouettes natively on macOS, Windows, and Linux without external wallpaper software.
+WipEout menus are half the identity of the series, so I wanted a front end that felt worthy of WipEout HD Fury. The Grid front end integrates **[FURIA-LWP](https://github.com/FURIA-dev/FURIA-LWP)**, the WipEout HD Fury 3D particle-ship backdrop created by **FURIA-dev** (which I also contributed to with a native macOS Metal port), alongside a lightweight built-in Godot fallback so the menu works out of the box across macOS, Windows, and Linux.
 
-![The built-in 16,384-particle 3D ship backdrop powering WipEout Forever's Fury-inspired front end.](./wo-fury-backdrop.mp4)
+![FURIA-LWP by FURIA-dev, the real-time 3D particle ship backdrop integrated behind WipEout Forever's Fury-inspired front end.](./wo-fury-backdrop.mp4)
 
 Inside the Grid sits an **8-class, 87-event campaign** spanning all six games from *Ignition*, *Slipstream*, *Surge*, and *Overdrive* up through *Apex*, *Redline*, *Zenith*, and *Singularity*. Events rotate across **9 distinct objectives** (Podium, Pursuit, Pole Position, Eliminator, Speed Lap, Negative Split, Clean Line, Boost Run, and Zone Endurance), with an offline JSON Grid editor included if you want to customize or rebalance events yourself.
 
@@ -161,7 +161,7 @@ Ridge Racer Forever targets Windows and Apple Silicon macOS; WipEout Forever tar
 
 ## Credit to the preservation scene
 
-Even when you write the engines, renderers, importers, campaigns, and multiplayer layers yourself, faithful handling starts with understanding the original binaries. Huge respect to the reverse engineers and artists behind **rr-decomp**, **namco2x-decompile-custom**, **Revolution Recomp**, **rage-racer-pc**, **ridge-racer-type-4-pc**, **wipeout-rewrite**, **wo4k**, **ship3out**, **OpenAntiGrav**, **NR74W/WipEout-Fonts**, and Retro Porting Toolkit's **recomp-net**, whose research and open-source work made verifying behavior and authentic presentation against retail hardware possible.
+Even when you write the engines, renderers, importers, campaigns, and multiplayer layers yourself, faithful handling starts with understanding the original binaries. Huge respect to the reverse engineers, devs, and artists behind **rr-decomp**, **namco2x-decompile-custom**, **Revolution Recomp**, **rage-racer-pc**, **ridge-racer-type-4-pc**, **wipeout-rewrite**, **wo4k**, **ship3out**, **OpenAntiGrav**, **[FURIA-LWP](https://github.com/FURIA-dev/FURIA-LWP)** (by **FURIA-dev**), **NR74W/WipEout-Fonts**, and Retro Porting Toolkit's **recomp-net**, whose research and open-source work made verifying behavior and authentic presentation against retail hardware possible.
 
 ## Follow along
 
