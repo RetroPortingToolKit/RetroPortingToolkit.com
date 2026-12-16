@@ -5,7 +5,7 @@ kicker: "Announcement"
 tags: ["Ridge Racer", "WipEout", "PlayStation", "Announcement"]
 featured: false
 draft: true
-desc: "The definitive, future-proof Godot homage to eleven classic Ridge Racer and WipEout games: blended into two unified games with original handling, ray-traced visuals, Modernized controls and rewind, 4-player split screen, and online netplay."
+desc: "The definitive, future-proof Godot homage to eleven classic Ridge Racer and WipEout games: blended into two unified games with original handling, ray-traced visuals, Modernized controls and rewind, 4-player split screen, and online netplay. Coming soon."
 date: "2026-12-16"
 layout: "article"
 cover: "./cover.webp"
@@ -16,6 +16,8 @@ heroVideos:
     caption: "WipEout Forever: WipEout, XL / 2097, WipEout 64, WipEout 3, Pure, and Pulse."
 ---
 
+> **Coming soon:** Neither project is released yet. Both are in active final polish ahead of public builds and source releases, so there are no download links today.
+
 After shipping [F-Zero Forever](/blog/f-zero-forever) and [Ridge Racer Type 4 Modernized](https://github.com/RidgeRacerForever/RidgeRacerType4Modernized), I wanted to build the **definitive homage** to the two [PlayStation](/hardware/playstation) racing series I love most: **Ridge Racer** and **WipEout**.
 
 These are **not** *Super Mario All-Stars* or *WipEout Omega Collection* style compilations that just slap separate ports behind a launcher menu. Each project **blends an entire series into a single game inside the Godot engine**. Moving them into a modern engine does two things at once: it **future-proofs** 30-year-old classics on today's hardware with native performance, widescreen and ultrawide support, and every modern graphics upgrade we can give them (real-time ray tracing, global illumination, per-material shading, curved vehicle smoothing, and volumetric tunnel lighting), and it lets every track, vehicle, era, and soundtrack live inside one cohesive game. You can go straight from a 1994 course into a 1995 arcade track into a 1998 circuit inside the same cup or campaign grid, while every single title keeps its own real driving or flight physics underneath instead of being flattened into a generic clone.
@@ -23,8 +25,6 @@ These are **not** *Super Mario All-Stars* or *WipEout Omega Collection* style co
 All the gameplay and quality-of-life upgrades I first built for [Ridge Racer Type 4 Modernized](https://github.com/RidgeRacerForever/RidgeRacerType4Modernized) carry forward across all eleven games too: analog throttle and brake triggers, smooth widescreen camera, right-stick 360-degree look-around, instant hold-to-rewind, 4-player local split screen, and online rollback multiplayer.
 
 Working with AI coding agents across Rust, C/C++, GDScript, Python, and custom GPU shaders, we built over **140,000 lines of original code** between the two Godot projects, backed by more than 130 automated tests and frame-by-frame visual checks against original hardware. I directed the architecture, game design, controls, campaigns, and visual QA while agents did the heavy lifting on the low-level engine plumbing, disc importers, and shaders.
-
-Both projects are still in active polish before public release, but they are far enough along to show properly.
 
 ## Ridge Racer Forever
 
@@ -182,9 +182,9 @@ Neither of these projects would exist without the reverse engineers, engine deve
 ### Shared infrastructure
 - **Retro Porting Toolkit** contributors behind [recomp-net](https://github.com/RetroPortingToolKit/recomp-net) for rollback and relay netplay, plus the **Godot Engine** and **godot-rust (`gdext`)** communities.
 
-## Follow along
+## Coming soon: follow along
 
-Both projects are in final polish right now. I am still tightening lighting, textures, and edge-case visual checks against original footage before opening the repos and posting public builds.
+Neither project is out yet. I am still tightening lighting, textures, and edge-case visual checks against original footage before opening the repos and posting public builds.
 
 If you want to follow progress, see more clips, or tell me which tracks and modes you want tested first, follow me on X at **[@tetrisgm](https://x.com/tetrisgm)** or ping me on Discord as **@tetrisgm** in the [Retro Porting Toolkit Discord](https://discord.gg/Jn6ZgtC85u).
 
