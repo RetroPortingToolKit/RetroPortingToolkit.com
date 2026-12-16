@@ -62,6 +62,8 @@ describe("unified build-time markdown renderer", () => {
     expect(html).toContain('class="md-table-wrap"');
     expect(html).toContain('data-yt-embed="sbqPnJhb3uk"');
     expect(html).toContain('src="/media/demo-1234.mp4"');
+    expect(html).toContain("autoplay");
+    expect(html).toContain("loop");
   });
 
   it("renders /embeds/*.html as a sandboxed, self-sizing iframe and as a link in feeds", () => {

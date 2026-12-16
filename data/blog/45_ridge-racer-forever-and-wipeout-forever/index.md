@@ -9,6 +9,11 @@ desc: "Two sister projects uniting eleven classic Ridge Racer and WipEout games 
 date: "2026-12-16"
 layout: "article"
 cover: "./cover.webp"
+heroVideos:
+  - src: "./ridge-racer-forever-showcase.mp4"
+    caption: "Ridge Racer Forever: Rage Racer, Type 4, Ridge Racer, Revolution, and Rave Racer."
+  - src: "./wipeout-forever-showcase.mp4"
+    caption: "WipEout Forever: WipEout, XL / 2097, WipEout 64, WipEout 3, Pure, and Pulse."
 ---
 
 If you played games in the mid-1990s, two racing series defined what 3D consoles felt like.
@@ -31,8 +36,6 @@ Ridge Racer Forever brings **five classic Ridge Racer titles** into a single God
 
 If you also own the Ridge Racer and Ridge Racer 2 arcade ROM sets, you can register them to pull their soundtracks straight into the shared music player.
 
-![Five Ridge Racer eras running in one engine: Rage Racer, Ridge Racer Type 4, Ridge Racer, Ridge Racer Revolution, and Rave Racer with real-time ray tracing and modern lighting.](./ridge-racer-forever-showcase.mp4)
-
 A player can feel a difference in drift timing before they can explain it. Because of that, we refused to fake the driving with one generic car physics model. Every title keeps its own handling, rivals, and race rules. You still get the snappy arcade slide of original Ridge Racer, the uphill gear holds of Revolution, the heavy bite of Rage Racer, and the drift versus grip split of Type 4.
 
 Around those five games sits one cohesive package:
@@ -51,8 +54,6 @@ WipEout Forever unites **all six pre-Omega Collection WipEout titles** inside on
 - **WipEout 3 & Special Edition** (1999 / 2000)
 - **WipEout Pure** (2005)
 - **WipEout Pulse** (2007)
-
-![All six pre-Omega WipEout games running in WipEout Forever: WipEout, WipEout XL / 2097, WipEout 64, WipEout 3, WipEout Pure, and WipEout Pulse.](./wipeout-forever-showcase.mp4)
 
 WipEout fans know every game flew differently, and WipEout Forever keeps each era's physics separate. Original WipEout keeps its pitch-sensitive nose and unforgiving dead-stop walls. XL/2097 keeps its fast wall-scraping carve. WipEout 64 keeps its analog suspension. WipEout 3 keeps its planted F7200 grip and Hyperthrust. Pure and Pulse run rigid-body hover physics with double-tap sideshifts, airborne barrel rolls, mag-strips, and weapon absorb.
 

@@ -133,6 +133,22 @@ describe("site content corpus", () => {
     expect(homeJsonReferencesSlug(homeRaw, "blog", "building-enhancing-recomps")).toBe(true);
     expect(homeJsonReferencesSlug(homeRaw, "game", "nonexistent-slug")).toBe(false);
   });
+
+  it("validates local heroVideos assets in frontmatter", () => {
+    const raw = [
+      "---",
+      'title: "Dual Video Post"',
+      'cover: "./cover.webp"',
+      "heroVideos:",
+      '  - src: "./a.mp4"',
+      '    caption: "Clip A"',
+      '  - "./b.mp4"',
+      "---",
+      "Body text.",
+    ].join("\n");
+    expect(contentProblem(raw, ["cover.webp", "a.mp4", "b.mp4"], { requireTitle: true })).toBeNull();
+    expect(contentProblem(raw, ["cover.webp", "a.mp4"], { requireTitle: true })).toContain("b.mp4");
+  });
 });
 
 describe("feeds and machine-readable agent surfaces", () => {

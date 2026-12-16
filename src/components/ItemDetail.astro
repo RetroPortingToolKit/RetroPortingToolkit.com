@@ -201,7 +201,7 @@ const gameFeatureSummary = gameFeatures.map((f) => FEATURE_LABELS[f].toLowerCase
     </article>
   ) : (
     <article class={`modal-body modal-body--${kind} modal-body--article`}>
-      <header class:list={["article-masthead", { "article-masthead--band": !item.cover }]}>
+      <header class:list={["article-masthead", { "article-masthead--band": !item.heroVideos?.length && (!item.cover || item.hideCover) }]}>
         {kind === "blog" && item.kicker && <div class="modal-kicker">{item.kicker}</div>}
         <h1 class="modal-title">{item.title}</h1>
 
@@ -337,16 +337,35 @@ const gameFeatureSummary = gameFeatures.map((f) => FEATURE_LABELS[f].toLowerCase
           </div>
         )}
 
-        {item.cover && (
+        {item.heroVideos && item.heroVideos.length > 0 ? (
+          <div class:list={["article-hero-videos", { "article-hero-videos--pair": item.heroVideos.length >= 2 }]}>
+            {item.heroVideos.map((v) => (
+              <figure class="article-hero-video">
+                <video
+                  class="img"
+                  src={v.src}
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  controls
+                  preload="auto"
+                  aria-label={v.caption || item.title}
+                />
+                {v.caption && <figcaption class="article-cover-cap md-figcaption">{v.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        ) : item.cover && !item.hideCover ? (
           <figure class="article-cover">
             {isVideoUrl(item.cover) ? (
-              <video class="img" src={item.cover} muted loop playsinline autoplay preload="metadata" />
+              <video class="img" src={item.cover} muted loop playsinline autoplay preload="auto" />
             ) : (
               <img class="img" src={item.cover} alt={item.title} decoding="async" fetchpriority="high" />
             )}
             {item.coverCaption && <figcaption class="article-cover-cap md-figcaption">{item.coverCaption}</figcaption>}
           </figure>
-        )}
+        ) : null}
       </header>
 
       {item.html && <div class="modal-content" set:html={item.html} />}

@@ -398,6 +398,24 @@ export function loadSiteData(root = process.cwd()): SiteData {
 
       const rawCover = str(fm.cover);
       const cover = rawCover ? resolveUrl(rawCover) : undefined;
+      const heroVideos = Array.isArray(fm.heroVideos)
+        ? fm.heroVideos
+            .map((entry) => {
+              if (typeof entry === "string") {
+                const src = entry.trim();
+                return src ? { src: resolveUrl(src) } : null;
+              }
+              if (entry && typeof entry === "object") {
+                const obj = entry as Record<string, unknown>;
+                const src = str(obj.src);
+                if (!src) return null;
+                const caption = str(obj.caption) || undefined;
+                return { src: resolveUrl(src), ...(caption ? { caption } : {}) };
+              }
+              return null;
+            })
+            .filter((v): v is { src: string; caption?: string } => v !== null)
+        : [];
 
       // Determine OG image (prefer preview poster, then authored image cover)
       let ogImage: string | undefined;
@@ -431,6 +449,8 @@ export function loadSiteData(root = process.cwd()): SiteData {
         desc: str(fm.desc),
         cover,
         coverCaption: str(fm.coverCaption) || undefined,
+        hideCover: fm.hideCover === true || undefined,
+        heroVideos: heroVideos.length ? heroVideos : undefined,
         ogImage,
         links: parseLinks(fm.links),
         body,

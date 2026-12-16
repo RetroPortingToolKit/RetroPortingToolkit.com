@@ -26,6 +26,11 @@ export interface LinkRef {
   href: string;
 }
 
+export interface HeroVideo {
+  src: string;
+  caption?: string;
+}
+
 export interface TocHeading {
   depth: 2 | 3;
   id: string;
@@ -45,6 +50,8 @@ export interface Item {
   desc: string;
   cover?: string;
   coverCaption?: string;
+  hideCover?: boolean;
+  heroVideos?: HeroVideo[];
   ogImage?: string;
   links: LinkRef[];
   /** Reader-facing markdown body (appendix stripped, media URLs resolved) */

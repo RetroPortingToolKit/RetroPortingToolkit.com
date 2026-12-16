@@ -388,9 +388,11 @@ export function renderMarkdown(
             className: ["md-inline-video"],
             src,
             controls: true,
+            autoPlay: true,
+            loop: true,
             muted: true,
             playsInline: true,
-            preload: "metadata",
+            preload: "auto",
             ariaLabel: alt || "Video",
           }),
         ];

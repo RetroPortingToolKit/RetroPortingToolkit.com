@@ -231,6 +231,33 @@
 .article-cover-cap {
   text-align: left;
 }
+.article-hero-videos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 0 0 32px;
+}
+.article-hero-videos--pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.article-hero-video {
+  margin: 0;
+}
+.article-hero-video .img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  background: #000;
+  outline: 1px solid var(--hairline);
+  outline-offset: -1px;
+}
+@media (max-width: 680px) {
+  .article-hero-videos--pair {
+    grid-template-columns: 1fr;
+  }
+}
 
 /* ---------- prose (Apple-Newsroom shape: narrow column, media steps out) ---------- */
 .modal-body--article .modal-content {

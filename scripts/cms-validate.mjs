@@ -31,6 +31,12 @@ export function localAssetReferences(raw) {
   };
 
   add(frontmatter.cover);
+  if (Array.isArray(frontmatter.heroVideos)) {
+    for (const entry of frontmatter.heroVideos) {
+      if (typeof entry === "string") add(entry);
+      else if (entry && typeof entry === "object") add(entry.src);
+    }
+  }
   for (const m of body.matchAll(LOCAL_MD_MEDIA_RE)) add(m[1]);
   for (const m of body.matchAll(LOCAL_HTML_SRC_RE)) add(m[1]);
   return [...refs];
