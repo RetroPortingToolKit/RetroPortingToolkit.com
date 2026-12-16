@@ -1,23 +1,24 @@
 ---
-title: "Super Metroid"
-kicker: "Super Nintendo"
+title: Super Metroid
+kicker: Super Nintendo
 tags: []
 featured: false
-desc: "An early SNESRecomp build of Super Metroid."
+desc: An early SNESRecomp build of Super Metroid.
 year: "2026"
-status: "Partial"
-availability: "Public build"
-provenance: "core"
-platform: "super-nintendo"
-repo: "https://github.com/mstan/SuperMetroidRecomp"
-group: "Super Nintendo"
+status: Partial
+availability: Public build
+provenance: core
+platform: super-nintendo
+repo: https://github.com/mstan/SuperMetroidRecomp
+group: Super Nintendo
 verified: "2026-08-20"
-updated: "2026-12-08"
+updated: "2026-12-16"
 added: "2026-06-08"
-cover: "./boxart.webp"
-release: "v0.4.18"
-download: "https://github.com/mstan/SuperMetroidRecomp/releases/tag/v0.4.18"
-oses: ["windows"]
+cover: ./boxart.webp
+release: v0.4.19
+download: https://github.com/mstan/SuperMetroidRecomp/releases/tag/v0.4.19
+oses:
+  - windows
 ---
 
 Super Metroid has an early [SNESRecomp](/hardware/super-nintendo) build.
