@@ -1528,9 +1528,17 @@ img.article-endcard-avatar {
   opacity: 0.88;
 }
 
-/* Zero-React in-page live editor (shown only when an editor opens Live edit) */
+/* Zero-React in-page live editor (mounts right under the top action bar) */
+.inline-edit-mount {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 44px);
+}
+.inline-edit-mount:empty {
+  display: none;
+}
 .inline-edit-panel {
-  margin: 0 0 28px;
+  margin: 16px 0 8px;
   padding: 16px 18px;
   border-radius: 12px;
   border: 1px solid var(--hairline);
@@ -1538,6 +1546,44 @@ img.article-endcard-avatar {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+.inline-edit-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.inline-edit-col {
+  min-width: 0;
+}
+.inline-edit-preview-col {
+  min-width: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.inline-edit-preview-head {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--bg-soft);
+}
+.inline-edit-preview-body {
+  padding: 14px 18px;
+  max-height: 540px;
+  overflow-y: auto;
+  font-size: 15px;
+}
+@media (max-width: 960px) {
+  .inline-edit-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inline-edit-preview-body {
+    max-height: 360px;
+  }
 }
 .inline-edit-bar {
   display: flex;

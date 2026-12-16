@@ -835,7 +835,33 @@ if (corner) {
 
 const inlineEditBar = document.querySelector<HTMLElement>("[data-inline-edit-bar]");
 if (inlineEditBar) {
-  void import("./inlineEdit").then((m) => m.initInlineEdit(inlineEditBar));
+  const toggleBtn = inlineEditBar.querySelector<HTMLButtonElement>("[data-inline-edit-toggle]");
+  let editorPromise: Promise<{ toggle: () => Promise<void> }> | null = null;
+  const loadEditor = () => {
+    if (!editorPromise) {
+      editorPromise = import("./inlineEdit").then((m) => m.createInlineEditor(inlineEditBar));
+    }
+    return editorPromise;
+  };
+
+  toggleBtn?.addEventListener("click", () => {
+    if (toggleBtn.dataset.ieBusy === "1") return;
+    if (!editorPromise) toggleBtn.textContent = "Loading…";
+    void loadEditor()
+      .then((ed) => ed.toggle())
+      .catch(() => {
+        toggleBtn.textContent = "Live edit";
+        const mount = document.querySelector<HTMLElement>("[data-inline-edit-mount]");
+        if (mount) {
+          mount.innerHTML = `<section class="inline-edit-panel inline-edit-panel--auth"><div class="inline-edit-bar"><strong>Could not load the live editor</strong></div><p class="inline-edit-hint">Try reloading the page or use Open in CMS instead.</p></section>`;
+        }
+      });
+  });
+
+  // Reveal the bar on published pages for signed-in maintainers, and auto-open on ?edit=1.
+  if (inlineEditBar.dataset.isDraft !== "1" || new URLSearchParams(window.location.search).get("edit") === "1") {
+    void loadEditor();
+  }
 }
 
 // Keep long video-rich articles buttery smooth: play autoplaying inline videos
