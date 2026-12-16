@@ -9,7 +9,6 @@ date: "2026-12-16"
 venue: "1379.tech"
 layout: "article"
 cover: "./cover.webp"
-draft: true
 links:
   - { label: "Read the original on 1379.tech", href: "https://1379.tech/2026-year-in-review/" }
   - { label: "NES", href: "/hardware/nes" }

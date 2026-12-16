@@ -247,8 +247,9 @@ a bare path as the whole info string works when the block has no language
 - "Pokémon" keeps its accent.
 - Do not invent facts about a project. If a claim cannot be sourced, leave it
   out and link the source instead.
-- Never mention these non-public projects: Mario Kart DS, Super Mario 64 DS,
-  Pokémon Black, Rocket Knight Adventures, Legend of Legaia.
+- Never mention these non-public projects: Mario Kart DS, Pokémon Black,
+  Legend of Legaia. Exception: an owner article that names one itself is
+  ported as written.
 
 ## Before you call it done
 
