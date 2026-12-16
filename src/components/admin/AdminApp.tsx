@@ -167,9 +167,13 @@ export function AdminApp() {
   }
 
   if (!auth.authed || !auth.user) {
+    const nextParam =
+      typeof window !== "undefined"
+        ? `?next=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`
+        : "";
     return (
       <div className="applecms" style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 24 }}>
-        <div style={{ maxWidth: 420, width: "100%", padding: 32, border: "1px solid var(--hairline)", borderRadius: 16, background: "var(--bg)" }}>
+        <div style={{ maxWidth: 420, width: 100 + "%", padding: 32, border: "1px solid var(--hairline)", borderRadius: 16, background: "var(--bg)" }}>
           <h1 style={{ margin: "0 0 10px", fontSize: 26 }}>Retro Porting Toolkit CMS</h1>
           <p style={{ color: "var(--muted)", marginBottom: 24 }}>
             {auth.suspended
@@ -178,12 +182,12 @@ export function AdminApp() {
           </p>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {auth.providers.github && (
-              <a className="btn btn-primary" style={{ textAlign: "center" }} href="/api/cms/auth/github/start">
+              <a className="btn btn-primary" style={{ textAlign: "center" }} href={`/api/cms/auth/github/start${nextParam}`}>
                 Sign in with GitHub
               </a>
             )}
             {auth.providers.discord && (
-              <a className="btn btn-secondary" style={{ textAlign: "center" }} href="/api/cms/auth/discord/start">
+              <a className="btn btn-secondary" style={{ textAlign: "center" }} href={`/api/cms/auth/discord/start${nextParam}`}>
                 Sign in with Discord
               </a>
             )}

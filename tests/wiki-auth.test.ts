@@ -3,7 +3,7 @@ import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
 import { handleApiRequest } from "../worker/index";
-import { clearAuthCaches, signCookieValue } from "../server/cmsAuth";
+import { clearAuthCaches, safeReturnPath, signCookieValue } from "../server/cmsAuth";
 import { hmacSignHex } from "../server/crypto";
 import type { D1Database, D1PreparedStatement, Env } from "../server/env";
 import type { RepoStore } from "../server/repoStore";
@@ -219,5 +219,16 @@ describe("Wiki access, OAuth PKCE, D1 suspensions, rate limits & Discord bridge"
     expect(allowed.status).toBe(200);
     expect(files["data/games/01_tomba/index.md"]).toMatch(/status:\s*"?Beta"?/);
     expect(files["data/games/01_tomba/index.md"]).toContain("New widescreen fix");
+  });
+
+  it("sanitizes OAuth return paths so deep links stay strictly same-origin", () => {
+    expect(safeReturnPath("/blog/ridge-racer-forever-and-wipeout-forever?edit=1")).toBe(
+      "/blog/ridge-racer-forever-and-wipeout-forever?edit=1",
+    );
+    expect(safeReturnPath("/admin?at=%2Fblog%2Ftest")).toBe("/admin?at=%2Fblog%2Ftest");
+    expect(safeReturnPath("https://evil.example/steal")).toBe("/admin");
+    expect(safeReturnPath("//evil.example/steal")).toBe("/admin");
+    expect(safeReturnPath("/blog/ok\r\nSet-Cookie: bad=1")).toBe("/admin");
+    expect(safeReturnPath(null)).toBe("/admin");
   });
 });

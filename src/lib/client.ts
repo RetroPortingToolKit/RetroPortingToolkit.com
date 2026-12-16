@@ -832,3 +832,8 @@ if (corner) {
     check();
   }
 }
+
+const inlineEditBar = document.querySelector<HTMLElement>("[data-inline-edit-bar]");
+if (inlineEditBar) {
+  void import("./inlineEdit").then((m) => m.initInlineEdit(inlineEditBar));
+}

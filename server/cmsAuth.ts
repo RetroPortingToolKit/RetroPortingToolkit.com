@@ -361,6 +361,15 @@ export function canAccessId(actor: Actor, id: string): boolean {
   return false;
 }
 
+/** Sanitize an optional same-origin return path for OAuth redirects. */
+export function safeReturnPath(raw: string | null | undefined): string {
+  const s = typeof raw === "string" ? raw.trim() : "";
+  if (!s || !s.startsWith("/") || s.startsWith("//") || /[\r\n\\]/.test(s)) {
+    return "/admin";
+  }
+  return s;
+}
+
 /** OAuth start/callback handlers for GitHub & Discord (with PKCE S256). */
 export async function startGitHubOAuth(env: Env, req: Request): Promise<Response> {
   if (!env.CMS_GITHUB_CLIENT_ID || !env.CMS_SESSION_SECRET) {
@@ -369,9 +378,11 @@ export async function startGitHubOAuth(env: Env, req: Request): Promise<Response
   const url = new URL(req.url);
   const state = randomB64Url(24);
   const link = url.searchParams.get("link") === "1";
+  const next = safeReturnPath(url.searchParams.get("next"));
   const cookie = await signCookieValue(env.CMS_SESSION_SECRET, {
     state,
     link,
+    next,
     exp: Date.now() + 600_000,
   });
   const redirectUri = `${url.origin}/api/cms/auth/github/callback`;
@@ -401,7 +412,7 @@ export async function finishGitHubOAuth(env: Env, req: Request): Promise<Respons
   const code = url.searchParams.get("code") || "";
   const state = url.searchParams.get("state") || "";
   const cookies = parseCookies(req);
-  const saved = await verifyCookieValue<{ state: string; link?: boolean }>(
+  const saved = await verifyCookieValue<{ state: string; link?: boolean; next?: string }>(
     env.CMS_SESSION_SECRET,
     cookies[GH_OAUTH_COOKIE],
   );
@@ -473,7 +484,7 @@ export async function finishGitHubOAuth(env: Env, req: Request): Promise<Respons
   } satisfies SessionPayload);
 
   const secure = isHttpsRequest(req);
-  const headers = new Headers({ location: "/admin" });
+  const headers = new Headers({ location: safeReturnPath(saved.next) });
   headers.append("set-cookie", serializeCookie(SESSION_COOKIE, sessionToken, { maxAge: 7 * 86400, secure }));
   headers.append("set-cookie", serializeCookie(GH_OAUTH_COOKIE, "", { maxAge: 0, secure }));
   return new Response(null, { status: 302, headers });
@@ -488,11 +499,13 @@ export async function startDiscordOAuth(env: Env, req: Request): Promise<Respons
   const verifier = randomB64Url(32);
   const challenge = await sha256B64Url(verifier);
   const link = url.searchParams.get("link") === "1";
+  const next = safeReturnPath(url.searchParams.get("next"));
 
   const cookie = await signCookieValue(env.CMS_SESSION_SECRET, {
     state,
     verifier,
     link,
+    next,
     exp: Date.now() + 600_000,
   });
 
@@ -525,7 +538,7 @@ export async function finishDiscordOAuth(env: Env, req: Request): Promise<Respon
   const code = url.searchParams.get("code") || "";
   const state = url.searchParams.get("state") || "";
   const cookies = parseCookies(req);
-  const saved = await verifyCookieValue<{ state: string; verifier: string; link?: boolean }>(
+  const saved = await verifyCookieValue<{ state: string; verifier: string; link?: boolean; next?: string }>(
     env.CMS_SESSION_SECRET,
     cookies[DC_OAUTH_COOKIE],
   );
@@ -622,7 +635,7 @@ export async function finishDiscordOAuth(env: Env, req: Request): Promise<Respon
   } satisfies SessionPayload);
 
   const secure = isHttpsRequest(req);
-  const headers = new Headers({ location: "/admin" });
+  const headers = new Headers({ location: safeReturnPath(saved.next) });
   headers.append("set-cookie", serializeCookie(SESSION_COOKIE, sessionToken, { maxAge: 7 * 86400, secure }));
   headers.append("set-cookie", serializeCookie(DC_OAUTH_COOKIE, "", { maxAge: 0, secure }));
   return new Response(null, { status: 302, headers });

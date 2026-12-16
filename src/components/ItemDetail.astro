@@ -79,7 +79,22 @@ const gameFeatureSummary = gameFeatures.map((f) => FEATURE_LABELS[f].toLowerCase
 <main class="item-page-shell">
   <div class="item-page-bar">
     <a class="item-back-link" href={backHref}>← All {backLabel}</a>
-    {item.draft && <span class="article-draft-badge">Draft</span>}
+    <div
+      class="item-page-actions"
+      data-inline-edit-bar
+      data-cms-id={item.sourcePath}
+      data-cms-at={pathFor(kind, item.slug)}
+      data-is-draft={item.draft ? "1" : "0"}
+      hidden={!item.draft}
+    >
+      {item.draft && <span class="article-draft-badge">Draft</span>}
+      <button type="button" class="item-action-btn item-action-btn--primary" data-inline-edit-toggle>
+        Live edit
+      </button>
+      <a class="item-action-btn" href={`/admin?at=${encodeURIComponent(pathFor(kind, item.slug))}`}>
+        Open in CMS
+      </a>
+    </div>
   </div>
 
   {isHardware ? (
