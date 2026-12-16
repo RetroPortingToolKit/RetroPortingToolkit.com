@@ -1,6 +1,15 @@
-// Zero-React inline live editor for blog, game, and hardware detail pages.
-// Lazy-loaded ONLY on pages with [data-inline-edit-bar]; js-yaml and marked
-// are dynamically imported ONLY when the user actually enters Live Edit mode.
+// True in-place WYSIWYG live editor for blog, game, and hardware detail pages.
+// Click "Live edit" -> click directly on the headline, paragraphs, lists, headings,
+// or media captions on the page and edit them in place. Zero separate preview box.
+// Lazy-loaded ONLY on pages with [data-inline-edit-bar]; js-yaml is imported only when saving
+// or opening the optional Raw YAML drawer.
+
+import {
+  domToMarkdown,
+  extractMarkdownFences,
+  extractMarkdownMediaUrls,
+  unhashMediaUrl,
+} from "./domToMarkdown";
 
 interface CmsAuthInfo {
   authed: boolean;
@@ -23,8 +32,6 @@ interface CmsReadDoc {
   error?: string;
 }
 
-const VIDEO_EXT_RE = /\.(?:mp4|webm|mov)(?:$|[?#])/i;
-
 function splitRawDoc(raw: string): { fmText: string; body: string } {
   const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!m) return { fmText: "", body: raw };
@@ -44,65 +51,6 @@ function setStatus(el: HTMLElement, text: string, tone: "muted" | "ok" | "err" =
   el.dataset.tone = tone;
 }
 
-/**
- * Scrape built hashed `/media/<name>-<hash>.<ext>` URLs from the initial DOM
- * so relative `./clip.mp4` and `./shot.webp` links keep working during live preview.
- */
-function buildMediaMap(root: HTMLElement | null): Map<string, string> {
-  const map = new Map<string, string>();
-  if (!root) return map;
-  root.querySelectorAll<HTMLImageElement | HTMLVideoElement>("img[src], video[src]").forEach((el) => {
-    const src = el.getAttribute("src") || "";
-    const file = src.split("/").pop()?.split(/[?#]/)[0] || "";
-    if (!file) return;
-    map.set(file, src);
-    // Astro media helper appends `-<10hex>` before the extension: `wo-xl-a1b2c3d4e5.mp4` -> `wo-xl.mp4`
-    const unhashed = file.replace(/-[0-9a-f]{8,16}(\.[a-z0-9]+)$/i, "$1");
-    if (unhashed !== file) map.set(unhashed, src);
-  });
-  return map;
-}
-
-function resolveMediaUrl(rawSrc: string, mediaMap: Map<string, string>): string {
-  if (/^https?:\/\//i.test(rawSrc) || rawSrc.startsWith("/")) return rawSrc;
-  const clean = rawSrc.replace(/^\.\//, "");
-  return mediaMap.get(clean) || rawSrc;
-}
-
-function upgradePreviewMedia(container: HTMLElement, mediaMap: Map<string, string>): void {
-  container.querySelectorAll<HTMLImageElement>("img").forEach((img) => {
-    const rawSrc = img.getAttribute("src") || "";
-    const resolved = resolveMediaUrl(rawSrc, mediaMap);
-    const alt = img.getAttribute("alt") || "";
-    if (VIDEO_EXT_RE.test(rawSrc) || VIDEO_EXT_RE.test(resolved)) {
-      const fig = document.createElement("figure");
-      fig.className = "md-figure";
-      const vid = document.createElement("video");
-      vid.className = "md-inline-video";
-      vid.src = resolved;
-      vid.autoplay = true;
-      vid.muted = true;
-      vid.loop = true;
-      vid.playsInline = true;
-      vid.controls = true;
-      vid.preload = "metadata";
-      if (alt) vid.setAttribute("aria-label", alt);
-      fig.appendChild(vid);
-      if (alt) {
-        const cap = document.createElement("figcaption");
-        cap.className = "md-figcaption";
-        cap.textContent = alt;
-        fig.appendChild(cap);
-      }
-      const p = img.parentElement;
-      if (p && p.tagName === "P" && p.childNodes.length === 1) p.replaceWith(fig);
-      else img.replaceWith(fig);
-    } else if (resolved !== rawSrc) {
-      img.src = resolved;
-    }
-  });
-}
-
 function getMountHost(bar: HTMLElement): HTMLElement {
   const existing = document.querySelector<HTMLElement>("[data-inline-edit-mount]");
   if (existing) return existing;
@@ -116,6 +64,109 @@ function getMountHost(bar: HTMLElement): HTMLElement {
     bar.parentNode?.insertBefore(host, bar.nextSibling);
   }
   return host;
+}
+
+/**
+ * Tag every rendered figure and fenced code block with its original Markdown URL/fence
+ * and configure contentEditable boundaries so media stays live and unbreakable while
+ * captions and prose remain directly editable in place.
+ */
+function prepareInPlaceDom(
+  contentEl: HTMLElement,
+  bodyMd: string,
+): { origByBase: Map<string, string> } {
+  const { ordered: mdUrls, byBase } = extractMarkdownMediaUrls(bodyMd);
+  const mdFences = extractMarkdownFences(bodyMd);
+
+  const figures = Array.from(contentEl.querySelectorAll<HTMLElement>(".md-figure"));
+  figures.forEach((fig, i) => {
+    fig.contentEditable = "false";
+    const vid = fig.querySelector<HTMLVideoElement>("video");
+    const img = fig.querySelector<HTMLImageElement>("img");
+    const ytBtn = fig.querySelector<HTMLElement>("[data-yt-embed]");
+    const iframe = fig.querySelector<HTMLIFrameElement>("iframe");
+
+    let resolvedOrig = "";
+    const renderedSrc = vid?.getAttribute("src") || img?.getAttribute("src") || "";
+    if (renderedSrc) {
+      const candidate = unhashMediaUrl(renderedSrc, byBase);
+      if (candidate !== renderedSrc || byBase.size > 0) resolvedOrig = candidate;
+    } else if (ytBtn?.dataset.ytEmbed) {
+      resolvedOrig =
+        mdUrls.find((u) => u.includes(ytBtn.dataset.ytEmbed!)) ||
+        `https://www.youtube.com/watch?v=${ytBtn.dataset.ytEmbed}`;
+    } else if (iframe?.getAttribute("src")) {
+      const s = iframe.getAttribute("src")!;
+      resolvedOrig = mdUrls.find((u) => u.startsWith(s)) || `${s}.html`;
+    }
+    if (!resolvedOrig && mdUrls[i]) resolvedOrig = mdUrls[i];
+    if (resolvedOrig) fig.dataset.mdSrc = resolvedOrig;
+
+    const cap = fig.querySelector<HTMLElement>(".md-figcaption");
+    if (cap) {
+      cap.contentEditable = "true";
+      cap.setAttribute("spellcheck", "true");
+    }
+  });
+
+  const codeFigs = Array.from(contentEl.querySelectorAll<HTMLElement>("figure.md-code"));
+  codeFigs.forEach((fig, i) => {
+    if (mdFences[i]) fig.dataset.mdFence = mdFences[i];
+    const head = fig.querySelector<HTMLElement>(".md-code-head");
+    if (head) head.contentEditable = "false";
+    const code = fig.querySelector<HTMLElement>("pre code");
+    if (code) {
+      code.contentEditable = "true";
+      code.setAttribute("spellcheck", "false");
+    }
+  });
+
+  return { origByBase: byBase };
+}
+
+function wrapSelectionInline(tag: "strong" | "em" | "code"): boolean {
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0) return false;
+  if (tag === "strong") return document.execCommand("bold", false);
+  if (tag === "em") return document.execCommand("italic", false);
+  const range = sel.getRangeAt(0);
+  if (range.collapsed) return false;
+  const text = range.toString();
+  const codeEl = document.createElement("code");
+  codeEl.textContent = text;
+  range.deleteContents();
+  range.insertNode(codeEl);
+  sel.collapseToEnd();
+  return true;
+}
+
+function insertOrEditLink(contentEl: HTMLElement): boolean {
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0) return false;
+  const anchorNode = sel.anchorNode;
+  const existingLink =
+    anchorNode instanceof HTMLElement
+      ? anchorNode.closest<HTMLAnchorElement>("a")
+      : anchorNode?.parentElement?.closest<HTMLAnchorElement>("a");
+
+  if (existingLink && contentEl.contains(existingLink)) {
+    const next = window.prompt("Link URL (leave blank to unlink):", existingLink.getAttribute("href") || "");
+    if (next === null) return false;
+    if (!next.trim()) {
+      existingLink.replaceWith(document.createTextNode(existingLink.textContent || ""));
+    } else {
+      existingLink.setAttribute("href", next.trim());
+    }
+    return true;
+  }
+
+  if (sel.isCollapsed) {
+    window.alert("Highlight some text on the page first, then click Link.");
+    return false;
+  }
+  const url = window.prompt("Link URL:", "https://");
+  if (!url || !url.trim()) return false;
+  return document.execCommand("createLink", false, url.trim());
 }
 
 export function createInlineEditor(bar: HTMLElement): { toggle: () => Promise<void> } {
@@ -153,11 +204,11 @@ export function createInlineEditor(bar: HTMLElement): { toggle: () => Promise<vo
     const cmsHref = `/admin?at=${encodeURIComponent(cmsAt)}`;
     box.innerHTML = `
       <div class="inline-edit-bar">
-        <strong>Sign in to live edit this page</strong>
+        <strong>Sign in to live edit directly on this page</strong>
         <button type="button" class="item-action-btn" data-ie-close>Close</button>
       </div>
       <p class="inline-edit-hint">
-        Sign in with your GitHub maintainer account and you will land right back here with the live editor open.
+        Sign in with your GitHub maintainer account and you will land right back here ready to click and edit any text in place.
       </p>
       <div class="inline-edit-auth-actions">
         ${auth.providers?.github !== false ? `<a class="item-action-btn item-action-btn--primary" href="${escapeHtml(ghHref)}">Sign in with GitHub</a>` : ""}
@@ -199,60 +250,28 @@ export function createInlineEditor(bar: HTMLElement): { toggle: () => Promise<vo
       const article = document.querySelector<HTMLElement>(".modal-body--article, .project-split-inner");
       const contentEl = article?.querySelector<HTMLElement>(".modal-content") ?? null;
       const titleEl = article?.querySelector<HTMLElement>(".modal-title") ?? null;
+      const heroCaps = Array.from(
+        article?.querySelectorAll<HTMLElement>(".article-hero-video figcaption") ?? [],
+      );
       if (!article || !contentEl) {
         window.location.href = `/admin?at=${encodeURIComponent(cmsAt)}`;
         return;
       }
 
-      const origTitle = titleEl?.textContent || "";
-      const origHtml = contentEl.innerHTML;
-      const mediaMap = buildMediaMap(contentEl);
-
-      const panel = document.createElement("section");
-      panel.className = "inline-edit-panel";
-      panel.innerHTML = `
-        <div class="inline-edit-bar">
-          <span class="inline-edit-status" data-ie-status data-tone="muted">Loading page source…</span>
-          <button type="button" class="item-action-btn" data-ie-close>Close</button>
+      // Mount slim sticky ribbon right away with loading status.
+      const ribbon = document.createElement("div");
+      ribbon.className = "inline-edit-ribbon";
+      ribbon.innerHTML = `
+        <div class="inline-edit-ribbon-row">
+          <span class="inline-edit-live-dot" aria-hidden="true"></span>
+          <span class="inline-edit-status" data-ie-status data-tone="muted">Preparing live editing…</span>
+          <button type="button" class="item-action-btn" data-ie-close>Cancel</button>
         </div>
       `;
-      mount.replaceChildren(panel);
-      activeHost = panel;
-      toggleBtn!.textContent = "Close editor";
-      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      mount.replaceChildren(ribbon);
+      activeHost = ribbon;
+      toggleBtn!.textContent = "Done editing";
 
-      let savedHtml = origHtml;
-      let savedTitle = origTitle;
-
-      const onKeyDown = (ev: KeyboardEvent) => {
-        if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "s") {
-          ev.preventDefault();
-          void doSaveRef?.();
-        }
-      };
-
-      const closeEditor = () => {
-        if (dirty && !window.confirm("Discard unsaved edits?")) return;
-        if (dirty) {
-          if (titleEl) titleEl.textContent = savedTitle;
-          contentEl.innerHTML = savedHtml;
-        }
-        panel.remove();
-        activeHost = null;
-        closeActive = null;
-        dirty = false;
-        toggleBtn!.textContent = "Live edit";
-        window.removeEventListener("keydown", onKeyDown);
-        if (window.location.search.includes("edit=1")) {
-          const clean = new URL(window.location.href);
-          clean.searchParams.delete("edit");
-          window.history.replaceState({}, "", clean.pathname + clean.search + clean.hash);
-        }
-      };
-      closeActive = closeEditor;
-      panel.querySelector("[data-ie-close]")?.addEventListener("click", closeEditor);
-
-      let doSaveRef: (() => Promise<void>) | null = null;
       let doc: CmsReadDoc;
       try {
         const r = await fetch(`/api/cms/read?id=${encodeURIComponent(cmsId)}`, {
@@ -260,193 +279,219 @@ export function createInlineEditor(bar: HTMLElement): { toggle: () => Promise<vo
         });
         doc = (await r.json()) as CmsReadDoc;
         if (!r.ok || doc.error || doc.type !== "markdown") {
-          const st = panel.querySelector<HTMLElement>("[data-ie-status]");
-          if (st) setStatus(st, doc.error || `Could not open editor (${r.status}).`, "err");
+          const st = ribbon.querySelector<HTMLElement>("[data-ie-status]");
+          if (st) setStatus(st, doc.error || `Could not enable live edit (${r.status}).`, "err");
+          closeActive = () => {
+            ribbon.remove();
+            activeHost = null;
+            closeActive = null;
+            toggleBtn!.textContent = "Live edit";
+          };
+          ribbon.querySelector("[data-ie-close]")?.addEventListener("click", closeActive);
           return;
         }
       } catch {
-        const st = panel.querySelector<HTMLElement>("[data-ie-status]");
+        const st = ribbon.querySelector<HTMLElement>("[data-ie-status]");
         if (st) setStatus(st, "Network error loading page source.", "err");
+        closeActive = () => {
+          ribbon.remove();
+          activeHost = null;
+          closeActive = null;
+          toggleBtn!.textContent = "Live edit";
+        };
+        ribbon.querySelector("[data-ie-close]")?.addEventListener("click", closeActive);
         return;
       }
 
-      const [yamlMod, markedMod] = await Promise.all([import("js-yaml"), import("marked")]);
-      const yaml = yamlMod.default ?? yamlMod;
-      const marked = markedMod.marked;
+      const origTitle = titleEl?.textContent || "";
+      const origHtml = contentEl.innerHTML;
+      const origHeroCaps = heroCaps.map((c) => c.textContent || "");
+
+      let savedTitle = origTitle;
+      let savedHtml = origHtml;
+      let savedHeroCaps = [...origHeroCaps];
 
       let baseSha = doc.baseSha;
       let fm: Record<string, unknown> = { ...(doc.frontmatter || {}) };
-      const bodyText = doc.body ?? splitRawDoc(doc.raw || "").body;
-      let rawText = doc.raw || "";
-      let rawMode = false;
+      const initialBody = doc.body ?? splitRawDoc(doc.raw || "").body;
+      let rawOpen = false;
+      let rawEdited = false;
       let saving = false;
 
-      panel.innerHTML = `
-        <div class="inline-edit-bar">
-          <div class="inline-edit-modes" role="tablist" aria-label="Editor mode">
-            <button type="button" class="inline-edit-tab is-active" data-ie-mode="visual">Edit + live preview</button>
-            <button type="button" class="inline-edit-tab" data-ie-mode="raw">Raw YAML</button>
+      const { origByBase } = prepareInPlaceDom(contentEl, initialBody);
+
+      // Enable true in-place editing directly on the page's real elements.
+      document.documentElement.classList.add("is-live-editing");
+      if (titleEl) {
+        titleEl.contentEditable = "true";
+        titleEl.setAttribute("spellcheck", "true");
+      }
+      heroCaps.forEach((cap) => {
+        cap.contentEditable = "true";
+        cap.setAttribute("spellcheck", "true");
+      });
+      contentEl.contentEditable = "true";
+      contentEl.setAttribute("spellcheck", "true");
+
+      ribbon.innerHTML = `
+        <div class="inline-edit-ribbon-row">
+          <div class="inline-edit-ribbon-left">
+            <span class="inline-edit-live-dot" aria-hidden="true"></span>
+            <span class="inline-edit-status" data-ie-status data-tone="muted">Live editing: click any text on the page to edit.</span>
           </div>
-          <div class="inline-edit-controls">
+          <div class="inline-edit-ribbon-tools" role="toolbar" aria-label="Text formatting">
+            <button type="button" class="inline-edit-fmt" data-ie-fmt="strong" title="Bold (⌘B)"><strong>B</strong></button>
+            <button type="button" class="inline-edit-fmt" data-ie-fmt="em" title="Italic (⌘I)"><em>I</em></button>
+            <button type="button" class="inline-edit-fmt" data-ie-fmt="code" title="Inline code"><code>&lt;/&gt;</code></button>
+            <button type="button" class="inline-edit-fmt" data-ie-fmt="link" title="Add or edit link">Link</button>
+          </div>
+          <div class="inline-edit-ribbon-right">
             <label class="inline-edit-draft-toggle">
               <input type="checkbox" data-ie-draft />
-              <span>Draft (unlisted)</span>
+              <span>Draft</span>
             </label>
-            <a class="item-action-btn" href="${escapeHtml(`/admin?at=${encodeURIComponent(cmsAt)}`)}">Full CMS</a>
+            <button type="button" class="item-action-btn" data-ie-raw-toggle title="Edit raw YAML frontmatter & Markdown">Raw</button>
             <button type="button" class="item-action-btn item-action-btn--primary" data-ie-save>Save</button>
             <button type="button" class="item-action-btn" data-ie-close>Done</button>
           </div>
         </div>
-
-        <div class="inline-edit-split">
-          <div class="inline-edit-col">
-            <div class="inline-edit-fields" data-ie-visual>
-              <label class="inline-edit-field">
-                <span>Title</span>
-                <input type="text" data-ie-title />
-              </label>
-              <label class="inline-edit-field">
-                <span>Card description</span>
-                <input type="text" data-ie-desc />
-              </label>
-              <label class="inline-edit-field">
-                <span>Article body (Markdown)</span>
-                <textarea data-ie-body rows="18" spellcheck="true"></textarea>
-              </label>
-            </div>
-
-            <div class="inline-edit-fields" data-ie-raw-wrap hidden>
-              <label class="inline-edit-field">
-                <span>Full file (YAML frontmatter + Markdown)</span>
-                <textarea data-ie-raw rows="24" spellcheck="false"></textarea>
-              </label>
-            </div>
+        <div class="inline-edit-raw-drawer" data-ie-raw-drawer hidden>
+          <textarea data-ie-raw rows="18" spellcheck="false"></textarea>
+          <div class="inline-edit-foot">
+            <input type="text" class="inline-edit-summary" data-ie-summary placeholder="Optional commit note (e.g. tighten intro)" />
+            <a class="item-action-btn" href="${escapeHtml(`/admin?at=${encodeURIComponent(cmsAt)}`)}">Full CMS</a>
           </div>
-
-          <div class="inline-edit-preview-col">
-            <div class="inline-edit-preview-head">Live preview (page below updates too)</div>
-            <div class="inline-edit-preview-body modal-content" data-ie-preview></div>
-          </div>
-        </div>
-
-        <div class="inline-edit-foot">
-          <input type="text" class="inline-edit-summary" data-ie-summary placeholder="Optional commit note (e.g. tighten intro)" />
-          <span class="inline-edit-status" data-ie-status data-tone="muted">Live preview active. Press ⌘S to save to main.</span>
         </div>
       `;
 
-      const titleInput = panel.querySelector<HTMLInputElement>("[data-ie-title]")!;
-      const descInput = panel.querySelector<HTMLInputElement>("[data-ie-desc]")!;
-      const bodyArea = panel.querySelector<HTMLTextAreaElement>("[data-ie-body]")!;
-      const rawArea = panel.querySelector<HTMLTextAreaElement>("[data-ie-raw]")!;
-      const draftCheck = panel.querySelector<HTMLInputElement>("[data-ie-draft]")!;
-      const summaryInput = panel.querySelector<HTMLInputElement>("[data-ie-summary]")!;
-      const statusEl = panel.querySelector<HTMLElement>("[data-ie-status]")!;
-      const saveBtn = panel.querySelector<HTMLButtonElement>("[data-ie-save]")!;
-      const visualWrap = panel.querySelector<HTMLElement>("[data-ie-visual]")!;
-      const rawWrap = panel.querySelector<HTMLElement>("[data-ie-raw-wrap]")!;
-      const previewEl = panel.querySelector<HTMLElement>("[data-ie-preview]")!;
-      const modeBtns = Array.from(panel.querySelectorAll<HTMLButtonElement>("[data-ie-mode]"));
+      const statusEl = ribbon.querySelector<HTMLElement>("[data-ie-status]")!;
+      const draftCheck = ribbon.querySelector<HTMLInputElement>("[data-ie-draft]")!;
+      const rawToggleBtn = ribbon.querySelector<HTMLButtonElement>("[data-ie-raw-toggle]")!;
+      const rawDrawer = ribbon.querySelector<HTMLElement>("[data-ie-raw-drawer]")!;
+      const rawArea = ribbon.querySelector<HTMLTextAreaElement>("[data-ie-raw]")!;
+      const summaryInput = ribbon.querySelector<HTMLInputElement>("[data-ie-summary]")!;
+      const saveBtn = ribbon.querySelector<HTMLButtonElement>("[data-ie-save]")!;
 
-      titleInput.value = String(fm.title || origTitle);
-      descInput.value = String(fm.desc || "");
-      bodyArea.value = bodyText;
-      rawArea.value = rawText;
       draftCheck.checked = fm.draft === true;
 
-      const buildRaw = (): string => {
-        if (rawMode) return rawText;
+      const markDirty = (msg = "Unsaved edits. Press Save (⌘S) to publish to main.") => {
+        dirty = true;
+        setStatus(statusEl, msg, "muted");
+      };
+
+      const buildMarkdownDoc = async (): Promise<string> => {
+        if (rawOpen && rawEdited) return rawArea.value;
+        const yamlMod = await import("js-yaml");
+        const yaml = yamlMod.default ?? yamlMod;
         const nextFm: Record<string, unknown> = { ...fm };
-        nextFm.title = titleInput.value.trim() || String(fm.title || "");
-        const descVal = descInput.value.trim();
-        if (descVal) nextFm.desc = descVal;
-        else delete nextFm.desc;
+        const liveTitle = (titleEl?.textContent || "").replace(/\s+/g, " ").trim();
+        if (liveTitle) nextFm.title = liveTitle;
         if (draftCheck.checked) nextFm.draft = true;
         else delete nextFm.draft;
+
+        if (Array.isArray(nextFm.heroVideos) && heroCaps.length) {
+          nextFm.heroVideos = (nextFm.heroVideos as Array<Record<string, unknown>>).map((v, i) => {
+            if (!v || typeof v !== "object") return v;
+            const cap = heroCaps[i]?.textContent?.replace(/\s+/g, " ").trim();
+            return cap !== undefined ? { ...v, caption: cap } : v;
+          });
+        }
+
+        const bodyMd = domToMarkdown(contentEl, { origByBase });
         const dumped = yaml.dump(nextFm, { lineWidth: 120, noRefs: true }).trimEnd();
-        return `---\n${dumped}\n---\n\n${bodyArea.value.trimStart()}`;
+        return `---\n${dumped}\n---\n\n${bodyMd}\n`;
       };
 
-      const renderLivePreview = (updateArticle = true) => {
-        const mdBody = rawMode ? splitRawDoc(rawArea.value).body : bodyArea.value;
-        if (updateArticle && titleEl) {
-          if (rawMode) {
-            try {
-              const parsed = yaml.load(splitRawDoc(rawArea.value).fmText) as Record<string, unknown> | null;
-              if (parsed && typeof parsed.title === "string" && parsed.title.trim()) {
-                titleEl.textContent = parsed.title.trim();
-              }
-            } catch {}
-          } else {
-            titleEl.textContent = titleInput.value || origTitle;
-          }
-        }
-        const html = marked.parse(mdBody, { async: false }) as string;
-        previewEl.innerHTML = html;
-        upgradePreviewMedia(previewEl, mediaMap);
-        if (updateArticle) {
-          contentEl.innerHTML = html;
-          upgradePreviewMedia(contentEl, mediaMap);
+      // Plain-text paste so pasting never injects ugly inline styles.
+      const onPastePlain = (ev: ClipboardEvent) => {
+        ev.preventDefault();
+        const text = ev.clipboardData?.getData("text/plain") ?? "";
+        if (text) document.execCommand("insertText", false, text);
+      };
+
+      // Prevent newlines in single-line title / hero captions.
+      const onSingleLineKey = (ev: KeyboardEvent) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          (ev.currentTarget as HTMLElement).blur();
         }
       };
 
-      renderLivePreview(false);
-
-      const markDirty = () => {
-        dirty = true;
-        setStatus(statusEl, "Unsaved changes. Press Save (⌘S) to commit to main.", "muted");
-        renderLivePreview(true);
+      // Clicking a link inside editable prose places the caret to edit its text instead of navigating.
+      const onContentClick = (ev: MouseEvent) => {
+        const target = ev.target as HTMLElement | null;
+        const a = target?.closest<HTMLAnchorElement>("a");
+        if (a && contentEl.contains(a) && !ev.metaKey && !ev.ctrlKey) {
+          ev.preventDefault();
+        }
       };
 
-      titleInput.addEventListener("input", markDirty);
-      descInput.addEventListener("input", () => {
-        dirty = true;
-        setStatus(statusEl, "Unsaved changes. Press Save (⌘S) to commit to main.", "muted");
-      });
-      bodyArea.addEventListener("input", markDirty);
-      rawArea.addEventListener("input", () => {
-        rawText = rawArea.value;
+      const onInput = () => {
+        rawEdited = false;
         markDirty();
+      };
+
+      const onKeyDown = (ev: KeyboardEvent) => {
+        if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "s") {
+          ev.preventDefault();
+          void doSave();
+        }
+      };
+
+      titleEl?.addEventListener("input", onInput);
+      titleEl?.addEventListener("keydown", onSingleLineKey);
+      titleEl?.addEventListener("paste", onPastePlain);
+      heroCaps.forEach((cap) => {
+        cap.addEventListener("input", onInput);
+        cap.addEventListener("keydown", onSingleLineKey);
+        cap.addEventListener("paste", onPastePlain);
       });
+      contentEl.addEventListener("input", onInput);
+      contentEl.addEventListener("click", onContentClick);
+      contentEl.addEventListener("paste", onPastePlain);
+      window.addEventListener("keydown", onKeyDown);
+
       draftCheck.addEventListener("change", () => {
-        dirty = true;
-        setStatus(
-          statusEl,
-          draftCheck.checked ? "Marked as unlisted draft. Press Save to apply." : "Will publish live on /blog. Press Save to apply.",
-          "muted",
+        rawEdited = false;
+        markDirty(
+          draftCheck.checked
+            ? "Marked as unlisted draft. Press Save (⌘S) to apply."
+            : "Ready to publish live on /blog. Press Save (⌘S) to apply.",
         );
       });
 
-      for (const btn of modeBtns) {
+      rawArea.addEventListener("input", () => {
+        rawEdited = true;
+        markDirty();
+      });
+
+      rawToggleBtn.addEventListener("click", async () => {
+        rawOpen = !rawOpen;
+        rawDrawer.hidden = !rawOpen;
+        rawToggleBtn.classList.toggle("is-active", rawOpen);
+        if (rawOpen) {
+          rawArea.value = await buildMarkdownDoc();
+          rawEdited = false;
+        }
+      });
+
+      ribbon.querySelectorAll<HTMLButtonElement>("[data-ie-fmt]").forEach((btn) => {
+        // Keep current page text selection alive when clicking toolbar buttons.
+        btn.addEventListener("mousedown", (ev) => ev.preventDefault());
         btn.addEventListener("click", () => {
-          const nextRaw = btn.dataset.ieMode === "raw";
-          if (nextRaw === rawMode) return;
-          if (nextRaw) {
-            rawText = buildRaw();
-            rawArea.value = rawText;
-          } else {
-            const split = splitRawDoc(rawArea.value);
-            try {
-              const parsed = yaml.load(split.fmText);
-              if (parsed && typeof parsed === "object") {
-                fm = parsed as Record<string, unknown>;
-                titleInput.value = String(fm.title || "");
-                descInput.value = String(fm.desc || "");
-                draftCheck.checked = fm.draft === true;
-              }
-            } catch {
-              setStatus(statusEl, "Fix YAML syntax before switching back to structured view.", "err");
-              return;
-            }
-            bodyArea.value = split.body;
+          const kind = btn.dataset.ieFmt;
+          let changed = false;
+          if (kind === "strong" || kind === "em" || kind === "code") {
+            changed = wrapSelectionInline(kind);
+          } else if (kind === "link") {
+            changed = insertOrEditLink(contentEl);
           }
-          rawMode = nextRaw;
-          visualWrap.hidden = rawMode;
-          rawWrap.hidden = !rawMode;
-          for (const b of modeBtns) b.classList.toggle("is-active", b === btn);
-          renderLivePreview(true);
+          if (changed) {
+            rawEdited = false;
+            markDirty();
+          }
         });
-      }
+      });
 
       async function doSave(): Promise<void> {
         if (saving) return;
@@ -454,7 +499,7 @@ export function createInlineEditor(bar: HTMLElement): { toggle: () => Promise<vo
         saveBtn.disabled = true;
         setStatus(statusEl, "Saving to GitHub…", "muted");
         try {
-          const nextRaw = buildRaw();
+          const nextRaw = await buildMarkdownDoc();
           const r = await fetch("/api/cms/save", {
             method: "POST",
             credentials: "same-origin",
@@ -466,33 +511,36 @@ export function createInlineEditor(bar: HTMLElement): { toggle: () => Promise<vo
               summary: summaryInput.value.trim() || undefined,
             }),
           });
-          const res = (await r.json()) as { ok?: boolean; baseSha?: string; sha?: string; error?: string };
+          const res = (await r.json()) as {
+            ok?: boolean;
+            baseSha?: string;
+            sha?: string;
+            error?: string;
+          };
           if (!r.ok || !res.ok) {
             setStatus(statusEl, res.error || `Save failed (${r.status}).`, "err");
             return;
           }
           baseSha = res.baseSha || res.sha || baseSha;
-          rawText = nextRaw;
-          const split = splitRawDoc(nextRaw);
+          const yamlMod = await import("js-yaml");
+          const yaml = yamlMod.default ?? yamlMod;
           try {
-            const parsed = yaml.load(split.fmText);
+            const parsed = yaml.load(splitRawDoc(nextRaw).fmText);
             if (parsed && typeof parsed === "object") fm = parsed as Record<string, unknown>;
           } catch {}
           dirty = false;
+          rawEdited = false;
           summaryInput.value = "";
+          savedTitle = titleEl?.textContent || savedTitle;
           savedHtml = contentEl ? contentEl.innerHTML : savedHtml;
-          savedTitle = titleEl?.textContent || origTitle;
+          savedHeroCaps = heroCaps.map((c) => c.textContent || "");
+
           const shortSha = (res.sha || baseSha).slice(0, 7);
-          const badges = document.querySelectorAll<HTMLElement>(".article-draft-badge");
           const nowDraft = fm.draft === true;
-          badges.forEach((b) => {
+          document.querySelectorAll<HTMLElement>(".article-draft-badge").forEach((b) => {
             b.hidden = !nowDraft;
           });
-          setStatus(
-            statusEl,
-            `Saved (${shortSha}). Cloudflare is deploying and your changes are already live below.`,
-            "ok",
-          );
+          setStatus(statusEl, `Saved (${shortSha}). Changes are live on this page and deploying.`, "ok");
         } catch {
           setStatus(statusEl, "Network error saving changes.", "err");
         } finally {
@@ -501,10 +549,56 @@ export function createInlineEditor(bar: HTMLElement): { toggle: () => Promise<vo
         }
       }
 
-      doSaveRef = doSave;
+      const teardownEditable = () => {
+        document.documentElement.classList.remove("is-live-editing");
+        if (titleEl) {
+          titleEl.removeAttribute("contenteditable");
+          titleEl.removeEventListener("input", onInput);
+          titleEl.removeEventListener("keydown", onSingleLineKey);
+          titleEl.removeEventListener("paste", onPastePlain);
+        }
+        heroCaps.forEach((cap) => {
+          cap.removeAttribute("contenteditable");
+          cap.removeEventListener("input", onInput);
+          cap.removeEventListener("keydown", onSingleLineKey);
+          cap.removeEventListener("paste", onPastePlain);
+        });
+        contentEl.removeAttribute("contenteditable");
+        contentEl.removeEventListener("input", onInput);
+        contentEl.removeEventListener("click", onContentClick);
+        contentEl.removeEventListener("paste", onPastePlain);
+        contentEl.querySelectorAll<HTMLElement>("[contenteditable]").forEach((el) => {
+          el.removeAttribute("contenteditable");
+        });
+        window.removeEventListener("keydown", onKeyDown);
+      };
+
+      const closeEditor = () => {
+        if (dirty && !window.confirm("Discard unsaved edits?")) return;
+        const restore = dirty;
+        teardownEditable();
+        if (restore) {
+          if (titleEl) titleEl.textContent = savedTitle;
+          contentEl.innerHTML = savedHtml;
+          heroCaps.forEach((cap, i) => {
+            cap.textContent = savedHeroCaps[i] ?? "";
+          });
+        }
+        ribbon.remove();
+        activeHost = null;
+        closeActive = null;
+        dirty = false;
+        toggleBtn!.textContent = "Live edit";
+        if (window.location.search.includes("edit=1")) {
+          const clean = new URL(window.location.href);
+          clean.searchParams.delete("edit");
+          window.history.replaceState({}, "", clean.pathname + clean.search + clean.hash);
+        }
+      };
+
+      closeActive = closeEditor;
       saveBtn.addEventListener("click", () => void doSave());
-      panel.querySelector("[data-ie-close]")?.addEventListener("click", closeEditor);
-      window.addEventListener("keydown", onKeyDown);
+      ribbon.querySelector("[data-ie-close]")?.addEventListener("click", closeEditor);
     } finally {
       opening = false;
       delete toggleBtn!.dataset.ieBusy;
@@ -521,7 +615,7 @@ export function createInlineEditor(bar: HTMLElement): { toggle: () => Promise<vo
     });
   }
 
-  // Returning from OAuth with ?edit=1 opens the live editor right away.
+  // Returning from OAuth with ?edit=1 enables in-place live editing right away.
   if (new URLSearchParams(window.location.search).get("edit") === "1") {
     bar.hidden = false;
     void toggle();
