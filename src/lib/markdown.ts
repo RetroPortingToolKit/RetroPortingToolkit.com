@@ -83,6 +83,15 @@ export function isVideoUrl(url: string | undefined): boolean {
   return !!url && VIDEO_EXT_RE.test(url);
 }
 
+/** An interactive figure: a self-contained page committed under public/embeds/,
+    referenced as `![caption](/embeds/name.html)`. Returns the served address
+    (the Worker drops `.html`), or null for anything else. */
+const EMBED_RE = /^\/embeds\/([A-Za-z0-9][A-Za-z0-9._-]*)\.html$/;
+export function interactiveEmbedPath(url: string | undefined): string | null {
+  const name = url?.trim().match(EMBED_RE)?.[1];
+  return name ? `/embeds/${name}` : null;
+}
+
 /** Strip trailing working notes ("## Sources" / "## Next") that stay in git
     for editors but should never leak to readers, feeds, search, or llms.txt. */
 export function stripAppendix(md: string): string {
@@ -302,7 +311,7 @@ export function renderMarkdown(
       return node;
     }
 
-    // 7. Images -> figure, YouTube click-to-play poster, or inline video
+    // 7. Images -> figure, YouTube click-to-play poster, inline video, or interactive embed
     if (node.tagName === "img") {
       const rawSrc = typeof node.properties?.src === "string" ? node.properties.src : "";
       const alt = typeof node.properties?.alt === "string" ? node.properties.alt : "";
@@ -340,6 +349,36 @@ export function renderMarkdown(
           );
         }
         return el("span", { className: ["md-figure"] }, figChildren);
+      }
+
+      const embed = interactiveEmbedPath(rawSrc);
+      if (embed) {
+        if (baseUrl) {
+          return el("a", { href: `${baseUrl}${embed}` }, [
+            { type: "text", value: alt || "Open the interactive figure" },
+          ]);
+        }
+        // Sandboxed without allow-same-origin: the embed runs scripts in an
+        // opaque origin, so it cannot touch the site's cookies, storage or DOM.
+        // It reports its height with postMessage (see client.ts).
+        const figChildren: ElementContent[] = [
+          el("span", { className: ["md-interactive"] }, [
+            el("iframe", {
+              src: embed,
+              title: alt || "Interactive figure",
+              loading: "lazy",
+              sandbox: ["allow-scripts", "allow-popups", "allow-popups-to-escape-sandbox"],
+              referrerPolicy: "no-referrer",
+              dataMdInteractive: "",
+            }),
+          ]),
+        ];
+        if (alt) {
+          figChildren.push(
+            el("span", { className: ["md-figcaption"] }, [{ type: "text", value: alt }]),
+          );
+        }
+        return el("span", { className: ["md-figure", "md-figure--interactive"] }, figChildren);
       }
 
       const src = transformUrl(rawSrc);

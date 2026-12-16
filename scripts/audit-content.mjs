@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { contentProblem, splitFrontmatterRaw } from "./cms-validate.mjs";
+import { contentProblem, embedReferences, splitFrontmatterRaw } from "./cms-validate.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_DIR = path.join(ROOT, "data");
@@ -36,6 +36,11 @@ for (const file of pages) {
   const raw = fs.readFileSync(file, "utf8");
   const problem = contentProblem(raw, siblings, { requireTitle: true });
   if (problem) errors.push(`${rel}: ${problem}`);
+  for (const embed of embedReferences(raw)) {
+    if (!embed.valid) errors.push(`${rel}: invalid embed name /embeds/${embed.name} (want /embeds/<name>.html)`);
+    else if (!fs.existsSync(path.join(PUBLIC_DIR, "embeds", embed.name)))
+      errors.push(`${rel}: missing embed public/embeds/${embed.name}`);
+  }
 
   try {
     const { frontmatter } = splitFrontmatterRaw(raw);

@@ -202,6 +202,10 @@ A YouTube link in the body embeds as a player:
 ![Watch the run](https://www.youtube.com/watch?v=VIDEO_ID)
 ```
 
+An interactive figure already committed at `public/embeds/<name>.html` is
+shown with `![caption](/embeds/<name>.html)`. The API cannot add one; new
+embeds go in through the repository.
+
 Limits: `png jpg jpeg webp gif avif svg mp4 webm mov`, **3 MB per file**. If a
 video is bigger, link to it instead of attaching it.
 
