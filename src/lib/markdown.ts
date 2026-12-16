@@ -392,7 +392,7 @@ export function renderMarkdown(
             loop: true,
             muted: true,
             playsInline: true,
-            preload: "auto",
+            preload: "metadata",
             ariaLabel: alt || "Video",
           }),
         ];

@@ -837,3 +837,32 @@ const inlineEditBar = document.querySelector<HTMLElement>("[data-inline-edit-bar
 if (inlineEditBar) {
   void import("./inlineEdit").then((m) => m.initInlineEdit(inlineEditBar));
 }
+
+// Keep long video-rich articles buttery smooth: play autoplaying inline videos
+// when near the viewport and pause them when scrolled away.
+const autoVideos = Array.from(document.querySelectorAll<HTMLVideoElement>("video.md-inline-video[autoplay]"));
+if (autoVideos.length && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const v = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) {
+          if (v.dataset.userPaused !== "1") void v.play().catch(() => {});
+        } else if (!v.paused) {
+          v.pause();
+        }
+      }
+    },
+    { rootMargin: "240px 0px" },
+  );
+  for (const v of autoVideos) {
+    v.addEventListener("pause", () => {
+      const rect = v.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < window.innerHeight) v.dataset.userPaused = "1";
+    });
+    v.addEventListener("play", () => {
+      delete v.dataset.userPaused;
+    });
+    io.observe(v);
+  }
+}
