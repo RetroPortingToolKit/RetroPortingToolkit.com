@@ -1,10 +1,16 @@
 import { randomB64Url } from "./crypto";
+import { challenge } from "./betaSecurity";
+import type { Env } from "./env";
+
+const escapeHtml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 
 // Titles, paths and file names come from the portal's allowlists. Never
 // interpolate form fields, LaunchOps responses or fragment data into HTML.
-function page(title: string, content: string, script = "", status = 200) {
+function page(title: string, content: string, script = "", status = 200, turnstile = false) {
   const nonce = randomB64Url();
-  const csp = `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`;
+  const csp = `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'${turnstile ? "; frame-src https://challenges.cloudflare.com" : ""}`;
+  title = escapeHtml(title);
   return new Response(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,27 +36,33 @@ button:hover{background:#d0ffac}button:disabled{opacity:.55;cursor:wait}a{color:
 </style></head><body><main>
 <header><a href="/">Retro Porting Toolkit</a><span>Private beta</span></header>
 <h1>${title}</h1>${content}
-<footer>Keep your invite, codes and builds private. Use only game data you legally own.</footer>
-</main>${script ? `<script nonce="${nonce}">${script}</script>` : ""}</body></html>`, {
+<footer><a href="/beta/privacy">Beta privacy policy</a> · Keep your invite, codes and builds private. Use only game data you legally own.</footer>
+</main>${turnstile ? `<script nonce="${nonce}" src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>` : ""}${script ? `<script nonce="${nonce}">${script}</script>` : ""}</body></html>`, {
     status, headers: { "content-type": "text/html; charset=utf-8", "content-security-policy": csp, "cache-control": "no-store" },
   });
 }
 
+// Keep the Origin header for same-origin CSRF checks while sending no Referer.
+const browserPost = `
+function submitHere(path, body, headers = {}) {
+  return fetch(path, { method:"POST", mode:"same-origin", referrer:"", referrerPolicy:"same-origin",
+    redirect:"manual", body, headers });
+}`;
+
 const helpers = `
+${browserPost}
 const byId = id => document.getElementById(id);
 async function post(path, data) {
   const form = data instanceof FormData;
-  const response = await fetch(path, {
-    method:"POST", headers:form ? {} : {"content-type":"application/json"},
-    body:form ? data : JSON.stringify(data)
-  });
+  const response = await submitHere(path, form ? data : JSON.stringify(data),
+    form ? {} : {"content-type":"application/json"});
   const result = await response.json();
-  if (!response.ok || !result.ok) throw new Error(result.error);
+  if (!response.ok || !result.ok) throw new Error(response.status === 429 ? "rate_limit" : "rejected");
   return result;
 }`;
 
-export function claimPage(game?: string, title = "Beta access") {
-  const endpoint = game ? "/api/beta/" + game + "/client/claim" : "/claim";
+export function claimPage(game?: string, title = "Beta access", activeHash?: string) {
+  const endpoint = game ? "/beta/" + game + "/claim" : "/claim";
   return page(title, `
 <section><h2>Claim your invitation</h2>
 <p id="info">Continue to accept your personal invitation. If you receive a store code, save it now. It is shown only once.</p>
@@ -61,6 +73,13 @@ export function claimPage(game?: string, title = "Beta access") {
 let token = location.hash.slice(1);
 history.replaceState(null, "", location.pathname);
 ${helpers}
+${activeHash && game ? `
+// A fragment is invisible to the server. Compare locally without redeeming another invite.
+if (!token) location.replace("/beta/${game}");
+else crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)).then(bytes => {
+  const hash = Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join("");
+  if (hash === "${activeHash}") location.replace("/beta/${game}");
+});` : ""}
 function connected() {
   byId("claim").hidden = true;
   byId("connect").hidden = false;
@@ -73,6 +92,7 @@ byId("claim").onclick = async function() {
   this.disabled = true;
   try {
     const result = await post("${endpoint}", {token});
+    if (result.path) return location.replace(result.path);
     token = "";
     connected();
     byId("code").textContent = result.code || "";
@@ -104,38 +124,74 @@ interface Portal {
   files?: { name: string; size: number }[];
 }
 
-export function portalPage({ title, path, notice, status, staging, build, files }: Portal) {
-  const intro = (notice ? `<p class="notice" role="status">${notice}</p>` : "") +
+export async function portalPage({ title, path, notice, status, staging, build, files }: Portal, env: Env) {
+  const siteKey = env.TURNSTILE_SITE_KEY;
+  const controls = async (action: string) => `
+<input type="hidden" name="challenge" value="${await challenge(env, path + "/" + action)}">
+<div hidden><label>Leave blank<input name="website" tabindex="-1" autocomplete="off"></label></div>
+${siteKey ? `<div class="cf-turnstile" data-sitekey="${escapeHtml(siteKey)}" data-action="${action}"></div>` : ""}`;
+  if (build) build = escapeHtml(build);
+  const intro = (notice ? `<p class="notice" role="status">${escapeHtml(notice)}</p>` : "") +
     (staging ? `<p>Builds staging soon. ${build ? "Your access is ready. Check back here for downloads." : "Join the waitlist or claim your invite now."}</p>` : "");
   if (!build) return page(title, `${intro}
 <div class="grid"><section><h2>Enter Invite Code</h2>
 <form method="post" action="${path}/unlock">
+${await controls("unlock")}
 <label>Invite code<input name="code" type="password" autocomplete="one-time-code" maxlength="256" required></label>
 <button>Unlock downloads</button></form>
 <p>Got a personal link? Open it directly to claim access and enable pairing. <a href="${path}/claim">Already claimed?</a></p>
 </section><section><h2>Join Beta Waitlist</h2>
 <form method="post" action="${path}/waitlist">
+${await controls("waitlist")}
 <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
 <label>Operating system<select name="platform" required><option value="">Select your OS</option>
 <option value="macos">macOS</option><option value="windows">Windows</option><option value="linux">Linux</option></select></label>
 <label>Controller or keyboard<input name="controller" maxlength="200" required></label>
 <label>Which game discs do you legally own?<textarea name="discs" rows="2" maxlength="500" required></textarea></label>
 <p>List titles only. No ROMs or disc uploads. We’ll email you if a spot opens.</p>
-<button>Join waitlist</button></form></section></div>`, "", status);
+<button>Join waitlist</button></form></section></div>`, `
+${browserPost}
+for (const form of document.querySelectorAll("main form")) {
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const button = form.querySelector("button");
+    button.disabled = true;
+    const message = document.createElement("output");
+    form.append(message);
+    try {
+      const result = await submitHere(form.action, new FormData(form));
+      if (result.type === "opaqueredirect") return location.replace("${path}");
+      if (result.ok) {
+        form.reset();
+        message.textContent = await result.text();
+        return;
+      }
+      message.textContent = result.status === 401 ? "Invitation not accepted." :
+        result.status === 429 ? "Too many attempts. Please wait and try again." : "Could not submit. Check your details.";
+    } catch {
+      message.textContent = "Could not submit.";
+    }
+    const reload = document.createElement("a");
+    reload.href = location.pathname;
+    reload.textContent = " Reload for a new form.";
+    message.append(reload);
+  };
+}`, status, !!siteKey);
 
-  const links = files?.map(({ name, size }) => `<div class="file"><a href="${path}/files/${name}" download>${name}</a>
+  const links = files?.map(({ name, size }) => `<div class="file"><a href="${path}/files/${escapeHtml(name)}" download>${escapeHtml(name)}</a>
 <small>${size < 1048576 ? size + " B" : (size / 1048576).toFixed(1) + " MiB"}</small></div>`).join("");
   return page(title, `${intro}
 <section><h2>Downloads · ${build}</h2>${links || "No files available yet."}</section>
 <div class="grid"><div><section><h2>Quick start</h2>
 <ol><li>Download the archive for your OS and processor. Check its SHA-256 against SHA256SUMS when available.</li>
-<li>Extract the entire archive into a new folder and launch ${title}.</li>
+<li>Extract the entire archive into a new folder and launch ${escapeHtml(title)}.</li>
 <li>Import your own game data locally, then check your controls before the first race.</li></ol></section>
 <section><h2>Pair your game</h2>
 <p>Claim your personal link in this browser first. Enter the code in the game within ten minutes. Reporting starts off.</p>
 <button id="pair">Get 10-char Pairing Code</button><output id="ticket"></output><output id="help"></output></section></div>
 <section><h2>Report Bug / Feedback</h2>
 <form id="report" method="post" enctype="multipart/form-data" action="${path}/feedback">
+${await controls("feedback")}
 <label>Type<select name="category"><option value="bug">Bug</option><option value="feature">Suggestion</option></select></label>
 <label>Summary<input name="summary" required maxlength="200"></label>
 <label>Steps, platform and what happened<textarea name="details" rows="4" maxlength="8000"></textarea></label>
@@ -150,7 +206,7 @@ byId("pair").onclick = async function() {
     const result = await post("${path}/pair-ticket", {});
     byId("ticket").textContent = result.ticket;
   } catch (error) {
-    byId("help").textContent = error.message === "ticket_limit" ? "Wait ten minutes and try again." :
+    byId("help").textContent = error.message === "rate_limit" ? "Wait ten minutes and try again." :
       "Open your personal claim link in this browser. An invite code alone only unlocks downloads.";
   }
   this.disabled = false;
@@ -161,12 +217,69 @@ byId("report").onsubmit = async function(event) {
   button.disabled = true;
   try {
     const result = await post(this.action, new FormData(this));
+    this.reset();
     byId("receipt").textContent = result.attachmentStored === false ?
       "Report received. The diagnostics could not be stored." : "Thanks! Your report was received.";
-    this.reset();
   } catch {
-    byId("receipt").textContent = "Could not send. Check the form, JSON records and your session, then retry.";
+    byId("receipt").textContent = "Could not send. Check the form, JSON records and your session, then reload.";
   }
-  button.disabled = false;
-};`);
+  const reload = document.createElement("a");
+  reload.href = location.pathname;
+  reload.textContent = " Reload for a new form.";
+  byId("receipt").append(reload);
+};`, status, !!siteKey);
+}
+
+export function privacyPage() {
+  return page("Beta privacy", `
+<section><h2>Your game data stays on your device</h2>
+<p>This covers WipEout Forever and Ridge Racer Forever. We collect zero ROM bytes and zero disc contents.
+We ask for titles only. Pairing does not upload game files, disc images, paths or raw logs.
+Keep personal details, keys and game data out of text fields and diagnostics.</p>
+<p>Our beta records contain zero raw IP addresses from connection headers. Cloudflare Workers must process
+your IP to deliver requests and limit abuse. Cloudflare infrastructure and security logs may contain it.
+We do not add it to tester records, forward it as a client field or send it to Siteverify.
+If Turnstile is enabled, your browser contacts Cloudflare for a bot check, including network and browser signals.
+We check the response token, hostname and action.</p></section>
+<section><h2>What we receive and why</h2>
+<p>The site Worker uses Cloudflare D1 for abuse prevention. It keeps a keyed digest of the address per action,
+a count and an expiry, plus random used form IDs and keyed pairing ticket digests for up to ten minutes. Forms send a signed timestamp, ID, blank spam trap and
+an optional Turnstile response. Limits reset after one minute or 15 minutes for failed unlocks.
+Form IDs expire after two hours. Later requests clear expired rows.</p>
+<p>The LaunchOps Worker keeps beta records in D1, including IDs, game and timestamps.</p>
+<ul>
+<li>Waitlist — email, operating system, controller or keyboard and disc titles, to select testers and send
+invitations. Signing up again can update your entry. We track invitation, access and delivery status.
+When configured, MXroute SMTP handles recipient addresses and mail content, including invitation links and updates.</li>
+<li>Access — your invite code or personal link token is checked against a hash. The link fragment is removed
+from the address bar and submitted only when you click. Signed, secure, HTTP-only cookies last up to seven days
+and hold access proofs for claims, pairing or downloads. Cookies may include a code or link hash, a signed session, expiry time and a browser credential. We track uses and revocations. A full archive download
+can record the build, filename and time, linked to a tester for invite codes. Private R2 bucket
+<code>forever-beta-builds</code> holds the release files.</li>
+<li>Feedback — category, severity if supplied, summary, details, build, platform or client, report status
+and links to your tester, installation or session where available. When enabled, Cloudflare Workers AI uses
+report text, game, category, severity, platform and client for bug triage. We can save its summary and subsystem.
+Configured team alerts may include report excerpts, ID, build, severity, platform and subsystem.</li>
+<li>Optional diagnostics — portal uploads are parsed in memory. We keep only reconstructed events, never the
+original file or filename. Private R2 bucket <code>launchops-attachments</code> stores attachments and diagnostic
+bundles. Each bundle allows up to 200 records and 64 KiB of JSON. Records contain kind (open, background,
+close, interrupted, hang, error or crash), optional registered error signature, elapsed or duration milliseconds
+and count.</li></ul></section>
+<section><h2>Optional in-game pairing</h2>
+<p>A single-use ticket lasts ten minutes. Pairing creates an installation ID with platform, invite link,
+game-specific credential hash and pairing time. Your client sends a ticket and credential hash to pair, then a bearer credential on authenticated requests. Connecting this browser also creates an installation. We check the credential
+for access, updates and fix notices. We store consent choices, version and time. You can unpair to revoke access.</p>
+<p>Journey reporting and automatic diagnostics both start off. With journey consent, batches of up to 50 events
+(32 KiB) send session ID, build, sequence, event and receipt times, kind (open, milestone, background, close,
+interrupted, crash or error), optional registered milestone, error signature and elapsed milliseconds.
+Automatic diagnostics require separate consent. An explicit report can include a bundle even with that switch off.
+Bundles include session, build and receipt time, with report ID for submitted bundles.</p></section>
+<section><h2>Retention and deletion</h2>
+<p>LaunchOps schedules hourly cleanup of journey events and automatic diagnostics after 30 days and
+diagnostic bundles submitted through a paired client after 90 days. These timers do not cover waitlist,
+access, delivery or feedback records. Attachments submitted with an invite code stay with the report.</p>
+<p>To leave the beta or request deletion, email <a href="mailto:hello@retroportingtoolkit.com">hello@retroportingtoolkit.com</a>
+from the waitlist address and name the game. Do not send your invite or pairing code. Once we verify the request,
+we remove linked tester records, installations, reports and files. Anonymous spent-code records and fingerprints
+remain to prevent reuse. Unpairing alone does not erase earlier reports.</p></section>`);
 }

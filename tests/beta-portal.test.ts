@@ -1,4 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { registerTicket } from "../server/betaSecurity";
 import worker from "../worker/index";
 import { hmacSignHex, randomHex, sha256Hex } from "../server/crypto";
 import type { Env } from "../server/env";
@@ -12,11 +13,24 @@ const archive = "WipEoutForever-macOS-arm64.zip";
 const file = base + "/files/" + archive;
 const key = game + "/beta-1/" + archive;
 const request = (path: string, env: Env, init?: RequestInit) => worker.fetch(new Request(origin + path, init), env);
-const post = (body: BodyInit, cookie = "") => ({ method: "POST", headers: { cookie }, body });
+const post = (body: BodyInit, cookie = "") => ({ method: "POST", headers: { cookie, origin }, body });
 const postJson = (data: object, cookie = "") => ({
-  method: "POST", headers: { cookie, "content-type": "application/json" }, body: JSON.stringify(data),
+  method: "POST", headers: { cookie, origin, "content-type": "application/json" }, body: JSON.stringify(data),
 });
 const cookieOf = (res: Response) => res.headers.get("set-cookie")!.split(";")[0];
+
+beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); });
+afterEach(() => { vi.useRealTimers(); });
+
+async function form(path: string, env: Env, body: FormData | URLSearchParams, cookie = "") {
+  const html = await (await request(path.slice(0, path.lastIndexOf("/")), env, { headers: { cookie } })).text();
+  const challenge = html.split('action="' + path + '"')[1]?.match(/name="challenge" value="([^"]+)"/)?.[1];
+  if (!challenge) throw new Error("Missing challenge");
+  body.set("challenge", challenge);
+  body.set("website", "");
+  vi.setSystemTime(Date.now() + 1000);
+  return request(path, env, post(body, cookie));
+}
 
 function setup() {
   const codeHash = randomHex(32);
@@ -47,7 +61,7 @@ function setup() {
     LAUNCHOPS_RIDGE_RACER: { ...ops, getConfig: async () => ({ slug: ridge }) },
     LAUNCHOPS_HTTP: { fetch },
   };
-  const unlock = async (path = base) => cookieOf(await request(path + "/unlock", env, post(new URLSearchParams({ code: "test" }))));
+  const unlock = async (path = base) => cookieOf(await form(path + "/unlock", env, new URLSearchParams({ code: "test" })));
   return { env, ops, fetch, bucket, unlock, codeHash };
 }
 
@@ -73,7 +87,7 @@ describe("private beta portal", () => {
     expect(html).toContain("Enter Invite Code");
     expect(html).toContain("Join Beta Waitlist");
     expect(html).not.toContain(archive);
-    const result = await request(base + "/unlock", env, post(new URLSearchParams({ code: "invite-sample" })));
+    const result = await form(base + "/unlock", env, new URLSearchParams({ code: "invite-sample" }));
     expect(ops.verifyCode).toHaveBeenCalledWith("invite-sample", { recordRedeem: true });
     expect(result.status).toBe(303);
     expect(result.headers.get("location")).toBe(base);
@@ -123,7 +137,7 @@ describe("private beta portal", () => {
     expect(await (await request(path, env)).text()).toContain("Builds staging soon");
     expect(await (await request(path, env, { headers: { cookie: await unlock(path) } })).text()).toContain("Builds staging soon");
     const fields = new URLSearchParams({ email: "player@example.org", platform: "linux", controller: "keyboard", discs: "R4" });
-    const result = await request(path + "/waitlist", env, post(fields));
+    const result = await form(path + "/waitlist", env, fields);
     expect(result.ok).toBe(true);
     expect(await result.text()).not.toContain("private@example.org");
     expect(ops.addWaitlist).toHaveBeenCalledWith({
@@ -139,20 +153,20 @@ describe("private beta portal", () => {
     const data = new FormData();
     data.set("summary", "Race froze");
     data.set("details", "Lap three");
-    data.set("testerId", "other");
+    data.set("category", "bug");
     const records = [{ kind: "hang", durationMs: 240, path: "/Users/player", error_signature: "unknown" }];
-    data.set("diagnostics", new Blob([JSON.stringify({ records, email: "private" })]), "personal.json");
+    data.set("diagnostics", new Blob([JSON.stringify({ records, email: "private" })], { type: "application/json" }), "personal.json");
     const path = base + "/feedback";
     expect((await request(path, env, post(data))).status).toBe(401);
     const cookie = await unlock();
-    const result = await request(path, env, post(data, cookie));
+    const result = await form(path, env, data, cookie);
     expect(await result.json()).toEqual({ ok: true, attachmentStored: true });
     const [report, attachment] = ops.submitFeedback.mock.calls[0];
     expect(report).toMatchObject({ testerId: "tester", summary: "Race froze", body: "Lap three" });
     expect(attachment?.name).toBe("diagnostics.json");
     expect(JSON.parse(new TextDecoder().decode(attachment?.bytes))).toEqual([{ kind: "hang", durationMs: 240 }]);
     data.set("diagnostics", new Blob(["binary"]), "disc.bin");
-    expect((await request(path, env, post(data, cookie))).status).toBe(400);
+    expect((await form(path, env, data, cookie)).status).toBe(400);
     expect(ops.submitFeedback).toHaveBeenCalledTimes(1);
   });
 
@@ -173,11 +187,16 @@ describe("private beta portal", () => {
 
 describe("LaunchOps client binding", () => {
   it.each(["pair", "consent", "unpair", "updates", "events", "diagnostics", "feedback", "claim"])(
-    "forwards %s with method, query, client credentials and response status intact", async route => {
+    "proxies %s with scoped credentials, bounded query and generic upstream errors", async route => {
       const { env, fetch } = setup();
       const token = randomHex(32);
       fetch.mockResolvedValueOnce(Response.json({ ok: false, error: "pair_limit" }, { status: 429 }));
-      const body = route === "updates" ? undefined : JSON.stringify({ example: 1 });
+      if (route === "pair") await registerTicket(env, game, "ABCDE23456");
+      const payload = route === "claim" ? { token } : route === "pair" ? { ticket: "ABCDE23456", tokenHash: await sha256Hex(token) } :
+        route === "unpair" ? {} : route === "consent" ? { journey_enabled: false, consent_version: "1" } :
+        { session: randomHex(), build: "beta-1", ...(route === "feedback" ? { summary: "Frozen" } :
+          route === "events" ? { events: [{ seq: 1, at: new Date().toISOString(), kind: "open" }] } : { records: [{ kind: "hang" }] }) };
+      const body = route === "updates" ? undefined : JSON.stringify(payload);
       const res = await request(api + route + "?v=1", env, {
         method: body ? "POST" : "GET", body, headers: {
           authorization: "Bearer " + token, cookie: "cms_session=irrelevant", "content-type": "application/json",
@@ -185,18 +204,19 @@ describe("LaunchOps client binding", () => {
         },
       });
       const [forward] = fetch.mock.calls[0];
-      expect(forward.url).toBe("https://launchops.internal/v1/client/" + route + "?v=1");
+      expect(forward.url).toBe("https://launchops.internal/v1/client/" + route + (route === "claim" ? "" : "?v=1"));
       expect(forward.headers.has("cookie")).toBe(false);
-      expect(forward.headers.get("authorization")).toBe("Bearer " + token);
-      expect(forward.headers.get("cf-connecting-ip")).toBe("192.0.2.1");
+      expect(forward.headers.get("authorization")).not.toBe("Bearer " + token);
+      expect(forward.headers.has("cf-connecting-ip")).toBe(false);
       expect(forward.method).toBe(body ? "POST" : "GET");
-      expect(await forward.text()).toBe(body ?? "");
+      if (route === "pair") expect((await forward.json()).tokenHash).not.toBe(payload.tokenHash);
+      else expect(await forward.text()).toBe(body ?? "");
       expect(res.status).toBe(429);
-      expect(await res.json()).toEqual({ ok: false, error: "pair_limit" });
+      expect(await res.json()).toEqual({ error: "Too many attempts." });
     },
   );
 
-  it("keeps fragment claims inert until a click, preserves the cookie and requests a ticket", async () => {
+  it("keeps fragment claims inert until a click, restricts the claim cookie to browser connection", async () => {
     const { env, fetch } = setup();
     for (const path of ["/claim", base + "/claim"]) {
       const html = await (await request(path, env)).text();
@@ -211,13 +231,10 @@ describe("LaunchOps client binding", () => {
     const set = cookie + "; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=604800";
     fetch.mockResolvedValueOnce(Response.json({ ok: true }, { headers: { "set-cookie": set } }));
     const claim = await request("/claim", env, postJson({ token: randomHex(32) }));
-    expect(claim.headers.get("set-cookie")).toBe(set);
-    const ticket = "ABCDE23456";
-    fetch.mockResolvedValueOnce(Response.json({ ok: true, ticket }));
+    expect(cookieOf(claim)).toBe(cookie);
     const result = await request(base + "/pair-ticket", env, postJson({}, "cms_session=other; " + cookie));
-    expect(await result.json()).toEqual({ ok: true, ticket });
-    expect(fetch.mock.calls[1][0].headers.get("cookie")).toBe(cookie);
-    expect(fetch.mock.calls[1][0].url).toMatch(/\/v1\/client\/pair-ticket$/);
+    expect(result.status).toBe(401);
+    expect(fetch).toHaveBeenCalledTimes(1);
   });
 
   it("binds the browser to the paired app and checks installation revocation before R2", async () => {

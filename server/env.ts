@@ -46,6 +46,8 @@ interface BetaBuildBucket {
 }
 
 export interface Env {
+  TURNSTILE_SITE_KEY?: string;
+  TURNSTILE_SECRET_KEY?: string;
   LAUNCHOPS_WIPEOUT?: AppOps;
   LAUNCHOPS_RIDGE_RACER?: AppOps;
   LAUNCHOPS_HTTP?: AssetsFetcher;

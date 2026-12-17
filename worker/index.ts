@@ -20,15 +20,15 @@ export async function handleApiRequest(
   storeOverride?: RepoStore,
 ): Promise<Response> {
   const { pathname } = new URL(request.url);
+  if (isPortal(pathname) || pathname.startsWith("/api/beta/")) {
+    return handleBetaPortal(request, env);
+  }
   const method = request.method.toUpperCase();
   if (method !== "GET" && method !== "HEAD" && method !== "POST") {
     return new Response("Method not allowed", { status: 405, headers: { allow: "GET, POST" } });
   }
 
   try {
-    if (isPortal(pathname) || pathname.startsWith("/api/beta/")) {
-      return await handleBetaPortal(request, env);
-    }
     if (pathname === "/api/cms" || pathname.startsWith("/api/cms/")) {
       const store = storeOverride ?? new GitHubRepoStore(env);
       return await handleCms(request, env, store);

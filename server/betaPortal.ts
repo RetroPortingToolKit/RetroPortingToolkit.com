@@ -1,7 +1,9 @@
-import { checkSameOrigin, HttpError, json, parseCookies, serializeCookie, type AppOps, type Env } from "./env";
+import { HttpError, json, parseCookies, serializeCookie, type AppOps, type Env } from "./env";
 import { signCookieValue, verifyCookieValue } from "./cmsAuth";
 import { randomHex, sha256Hex } from "./crypto";
-import { claimPage, portalPage } from "./betaViews";
+import { claimPage, portalPage, privacyPage } from "./betaViews";
+import { client, clientRoutes, digest, forward, portalCookie, readClientBody, rejectedClaim, unauthorized } from "./betaClient";
+import { boundedBody, guardRequest, invalid, rateLimit, resetUnlock, secureResponse, unavailable, verifyForm } from "./betaSecurity";
 
 const games = {
   "wipeout-forever": { title: "WipEout Forever", binding: "LAUNCHOPS_WIPEOUT" },
@@ -13,28 +15,11 @@ function isGame(value: unknown): value is Game {
 }
 
 const ttl = 7 * 86400;
-const portalCookie = "__Host-lo_portal";
+const receiptName = "__Host-rpt-claim";
 const cookieName = (game: Game) => "__Host-rpt-" + game;
-const digest = /^[a-f0-9]{64}$/;
 const fileName = /^(?:SHA256SUMS|[a-zA-Z0-9][\w.-]{0,159}\.(?:zip|tar\.gz))$/;
-const unavailable = () => json({ ok: false, error: "beta_unavailable" }, 503);
 const missing = () => new Response("Not found", { status: 404 });
-type Session = { codeHash: string; testerId?: string } | { token: string; portal: string };
-
-// Bound repeated public form submissions per isolate, even without a separate
-// rate limiter binding. LaunchOps enforces its own pairing limits.
-const attempts = new Map<string, { minute: number; count: number }>();
-function limitForms(req: Request, route: string) {
-  const ip = req.headers.get("cf-connecting-ip");
-  if (!ip) return;
-  const key = route + "/" + ip;
-  const minute = Math.floor(Date.now() / 60000);
-  const prev = attempts.get(key);
-  const count = prev?.minute === minute ? prev.count + 1 : 1;
-  if (attempts.size >= 4096 && !prev) attempts.delete(attempts.keys().next().value!);
-  attempts.set(key, { minute, count });
-  if (count > 10) throw new HttpError(429, "Please wait a minute before trying again.");
-}
+type Session = { codeHash: string; testerId?: string } | { token: string; portal: string; claimHash?: string };
 
 async function sessionCookie(env: Env, game: Game, session: Session) {
   // Domain separate beta signatures from the site's CMS session format.
@@ -62,31 +47,39 @@ async function authenticate(req: Request, env: Env, game: Game, ops: AppOps): Pr
   return response.ok && (await response.json()).ok ? session : null;
 }
 
-// The HTTP binding also serves admin endpoints. Only expose the client protocol,
-// forwarding neither the site's cookies nor any admin credentials.
-const clientRoutes = new Set(["claim", "pair-ticket", "pair", "consent", "unpair", "updates", "events", "diagnostics", "feedback"]);
-async function client(req: Request, env: Env, route: string, portal?: string) {
-  if (!clientRoutes.has(route)) return missing();
-  if (req.method !== (route === "updates" ? "GET" : "POST")) return json({ error: "method_not_allowed" }, 405);
-  if (!env.LAUNCHOPS_HTTP) return unavailable();
-  const headers = new Headers();
-  for (const key of ["content-type", "content-encoding", "cf-connecting-ip", "authorization"]) {
-    const value = req.headers.get(key);
-    if (value) headers.set(key, value);
+// A signed receipt ties a consumed fragment to this browser. Never reveal a store code twice.
+type Receipt = { claimHash: string; portalHash: string; game?: Game };
+async function receipt(req: Request, env: Env, portal: string) {
+  const saved = await verifyCookieValue<Receipt>("beta-claim:" + env.CMS_SESSION_SECRET, parseCookies(req)[receiptName]);
+  return saved && saved.portalHash === await sha256Hex(portal) ? saved : null;
+}
+
+async function claim(req: Request, env: Env, game?: Game) {
+  const data = await readClientBody(req, "claim");
+  if (Object.keys(data).length !== 1 || typeof data.token !== "string" || !digest.test(data.token)) return rejectedClaim();
+  const claimHash = await sha256Hex(data.token);
+  const portal = parseCookies(req)[portalCookie];
+  const saved = portal && await receipt(req, env, portal);
+  const target = game ?? (saved ? saved.game : undefined);
+  if (target) {
+    const ops = env[games[target].binding];
+    const session = ops && await authenticate(req, env, target, ops);
+    if (session && "token" in session && session.claimHash === claimHash) {
+      return json({ ok: true, path: "/beta/" + target });
+    }
   }
-  if (route === "pair-ticket") {
-    const cookie = portal ?? parseCookies(req)[portalCookie];
-    if (cookie && /^[\w.-]+$/.test(cookie)) headers.set("cookie", portalCookie + "=" + cookie);
+  if (saved && saved.claimHash === claimHash && saved.game === game) {
+    // A receipt alone can resume the connection prompt, never authorize a download.
+    return json({ ok: true });
   }
-  const url = "https://launchops.internal/v1/client/" + route + new URL(req.url).search;
-  const init = { method: req.method, headers, body: req.body, duplex: "half", redirect: "manual" } as const;
-  const response = await env.LAUNCHOPS_HTTP.fetch(new Request(url, init));
-  const out = new Headers({ "content-type": "application/json; charset=utf-8" });
-  const cookie = response.headers.get("set-cookie");
-  if (route === "claim" && cookie?.startsWith(portalCookie + "=")) out.set("set-cookie", cookie);
-  const retry = response.headers.get("retry-after");
-  if (retry) out.set("retry-after", retry);
-  return new Response(response.body, { status: response.status, headers: out });
+  const res = await forward(env, "claim", data);
+  if (!res.ok) return res;
+  const value = res.headers.get("set-cookie")!.split(";")[0].slice(portalCookie.length + 1);
+  const signed = await signCookieValue("beta-claim:" + env.CMS_SESSION_SECRET, {
+    claimHash, game, portalHash: await sha256Hex(value), exp: Date.now() + ttl * 1000,
+  });
+  res.headers.append("set-cookie", serializeCookie(receiptName, signed, { maxAge: ttl, sameSite: "Strict" }));
+  return res;
 }
 
 // Personal links have no AppOps code hash. On explicit request, pair this
@@ -95,49 +88,39 @@ async function connectBrowser(req: Request, env: Env) {
   if (!env.CMS_SESSION_SECRET || !env.LAUNCHOPS_HTTP) return unavailable();
   const portal = parseCookies(req)[portalCookie];
   if (!portal) return json({ error: "invalid_session" }, 401);
-  const post = (route: string, data: object) => client(new Request(new URL("/", req.url), {
-    method: "POST", headers: { "content-type": "application/json", "cf-connecting-ip": req.headers.get("cf-connecting-ip") || "" },
-    body: JSON.stringify(data),
-  }), env, route, portal);
-  const ticket = await post("pair-ticket", { platform: "web" });
+  if (!/^[\w.-]{1,512}$/.test(portal)) return unauthorized();
+  if (Object.keys(await readClientBody(req, "connect")).length) throw invalid();
+  const saved = await receipt(req, env, portal);
+  const ticket = await forward(env, "pair-ticket", { platform: "web" }, new Headers({ cookie: portalCookie + "=" + portal }));
   if (!ticket.ok) return ticket;
   const token = randomHex(32);
-  const paired = await post("pair", {
+  const paired = await forward(env, "pair", {
     ticket: (await ticket.json()).ticket, tokenHash: await sha256Hex(token), platform: "web",
   });
   if (!paired.ok) return paired;
   const game = (await paired.json()).config?.slug;
   if (!isGame(game)) return missing();
-  return json({ ok: true, path: "/beta/" + game }, 200, {
-    "set-cookie": await sessionCookie(env, game, { token, portal }),
+  const response = json({ ok: true, path: "/beta/" + game }, 200, {
+    "set-cookie": await sessionCookie(env, game, { token, portal, claimHash: saved?.claimHash }),
   });
+  if (saved && saved.game !== game) {
+    const signed = await signCookieValue("beta-claim:" + env.CMS_SESSION_SECRET, { ...saved, game });
+    response.headers.append("set-cookie", serializeCookie(receiptName, signed, { maxAge: ttl, sameSite: "Strict" }));
+  }
+  return response;
 }
 
 async function formBody(req: Request, limit = 8192) {
-  if (Number(req.headers.get("content-length")) > limit) throw new HttpError(413, "Form too large.");
-  const reader = req.body?.getReader();
-  if (!reader) throw new HttpError(400, "Missing form.");
-  const chunks: Uint8Array<ArrayBuffer>[] = [];
-  let size = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if ((size += value.byteLength) > limit) {
-      await reader.cancel();
-      throw new HttpError(413, "Form too large.");
-    }
-    chunks.push(value.slice());
+  if (!/^(?:application\/x-www-form-urlencoded|multipart\/form-data)(?:;|$)/i.test(req.headers.get("content-type") || "")) {
+    throw new HttpError(415, "Expected form.");
   }
-  try {
-    return await new Response(new Blob(chunks), { headers: req.headers }).formData();
-  } catch {
-    throw new HttpError(400, "Invalid form.");
-  }
+  const body = await boundedBody(req, limit);
+  try { return await body.formData(); } catch { throw invalid(); }
 }
 
 function field(form: FormData, key: string, max: number, optional = false) {
   const value = form.get(key) ?? "";
-  if (typeof value !== "string" || value.length > max || (!optional && !value.trim())) {
+  if (typeof value !== "string" || value.length > max || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value) || (!optional && !value.trim())) {
     throw new HttpError(400, "Check the " + key + " field.");
   }
   return value.trim();
@@ -146,9 +129,9 @@ function field(form: FormData, key: string, max: number, optional = false) {
 // Reconstruct a limited diagnostics bundle. Never attach the uploaded file,
 // its name, free-form logs, arbitrary identifiers, paths or other metadata.
 async function diagnostics(file: FormDataEntryValue | null, flags?: Record<string, unknown>) {
-  if (!file || (typeof file !== "string" && !file.size)) return;
+  if (file === null || (typeof file !== "string" && !file.size && !file.name)) return;
   const invalid = new HttpError(400, "Choose a JSON diagnostics file with up to 200 event records.");
-  if (typeof file === "string" || file.size > 65536) throw invalid;
+  if (typeof file === "string" || file.size > 65536 || file.type !== "application/json" || !/\.json$/i.test(file.name)) throw invalid;
   let data;
   try { data = JSON.parse(await file.text()); } catch { throw invalid; }
   const records = Array.isArray(data) ? data : data?.records;
@@ -205,7 +188,7 @@ function parseRange(value: string, size: number) {
   if (!match || (!match[1] && !match[2])) return null;
   const offset = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
   const end = match[1] && match[2] ? Math.min(size - 1, Number(match[2])) : size - 1;
-  return offset <= end ? { offset, length: end - offset + 1 } : null;
+  return Number.isSafeInteger(offset) && Number.isSafeInteger(end) && offset <= end ? { offset, length: end - offset + 1 } : null;
 }
 
 async function download(req: Request, bucket: NonNullable<Env["BETA_BUILDS"]>, ops: AppOps,
@@ -244,78 +227,105 @@ async function download(req: Request, bucket: NonNullable<Env["BETA_BUILDS"]>, o
 }
 
 async function routeBeta(req: Request, env: Env) {
-  const { pathname, searchParams } = new URL(req.url);
+  const { pathname, search } = new URL(req.url);
   const post = req.method === "POST";
-  if (post) checkSameOrigin(req);
   if (pathname === "/claim") {
+    if (search && !(post && search === "?connect")) throw invalid();
     if (!post) return claimPage();
-    return searchParams.has("connect") ? connectBrowser(req, env) : client(req, env, "claim");
+    await rateLimit(req, env, search ? "pair-ticket" : "claim");
+    return search ? connectBrowser(req, env) : claim(req, env);
   }
+  if (search && !(pathname.startsWith("/api/beta/") && search === "?v=1")) throw invalid();
+  if (pathname === "/beta/privacy" && !post) return privacyPage();
   const match = /^\/(api\/)?beta\/([^/]+)(?:\/(.*))?$/.exec(pathname);
   if (!match || !isGame(match[2])) return missing();
-  const [, api, game, route = ""] = match;
-  if (api) return route.startsWith("client/") ? client(req, env, route.slice(7)) : missing();
+  const [, api, game, rest = ""] = match;
+  const route = api ? rest.slice(7) : rest;
   const { title, binding } = games[game];
-  const path = "/beta/" + game;
-  if (route === "claim") return post ? client(req, env, "claim") : claimPage(game, title);
-  const artifact = route.startsWith("files/") ? route.slice(6) : "";
-  if (post ? !["unlock", "waitlist", "feedback", "pair-ticket"].includes(route) : route && !fileName.test(artifact)) {
-    return missing();
-  }
   const ops = env[binding];
-  if (post && route !== "pair-ticket") limitForms(req, route);
+  const path = "/beta/" + game;
+  if (route === "pair-ticket" && !env.CMS_SESSION_SECRET) return unauthorized();
+  if (api) {
+    if (!rest.startsWith("client/") || !clientRoutes.has(route)) return missing();
+    if (req.method !== (route === "updates" ? "GET" : "POST")) return json({ error: "method_not_allowed" }, 405);
+    await rateLimit(req, env, "client", 120);
+    if (route !== "claim" && route !== "pair-ticket") {
+      await rateLimit(req, env, "client/" + route, route === "pair" ? 20 : 60);
+      return client(req, env, route, game);
+    }
+  }
+  if (route === "claim") {
+    if (!post) {
+      const current = ops && await authenticate(req, env, game, ops);
+      return claimPage(game, title, current && "token" in current ? current.claimHash : undefined);
+    }
+    await rateLimit(req, env, "claim");
+    return claim(req, env, game);
+  }
+  const artifact = route.startsWith("files/") ? route.slice(6) : "";
+  if (post ? !["unlock", "waitlist", "feedback", "pair-ticket"].includes(route) :
+    route && (!fileName.test(artifact) || artifact.includes(".."))) return missing();
+  if (post && route !== "unlock") await rateLimit(req, env, route);
+  if (route === "unlock") await rateLimit(req, env, "unlock-form", 30);
   const gate = (notice = "", status = 200, staging = false) =>
-    portalPage({ title, path, notice, status, staging });
+    portalPage({ title, path, notice, status, staging }, env);
   if (!ops) {
     if (artifact) return missing();
+    if (route === "pair-ticket") return unauthorized();
     return post ? unavailable() : gate("Beta services are temporarily unavailable. Please check back soon.");
   }
   if (route === "waitlist") {
     const form = await formBody(req);
+    await verifyForm(req, env, form, route, ["email", "platform", "controller", "discs"]);
     const email = field(form, "email", 254);
     const platform = field(form, "platform", 24);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !["macos", "windows", "linux"].includes(platform)) {
-      return gate("Check your email address and operating system.", 400);
-    }
+    if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) || !["macos", "windows", "linux"].includes(platform)) throw invalid();
     await ops.addWaitlist({ email, platform, stack: field(form, "controller", 200),
       notes: "Owned discs: " + field(form, "discs", 500) });
-    return gate("Thanks for joining the waitlist. Watch your inbox for an invitation.");
+    return new Response("Thanks. We’ll email you if a spot opens.");
   }
   const session = route === "unlock" ? null : await authenticate(req, env, game, ops);
   if (artifact && (!session || !env.BETA_BUILDS)) return missing();
   if (route === "pair-ticket") {
-    // A legacy invite hash cannot mint tickets. LaunchOps validates its own
-    // signed claim cookie, even if the browser also has an invite-code session.
-    const portal = session && "portal" in session ? session.portal : undefined;
-    return client(req, env, "pair-ticket", portal);
+    if (!session || !("portal" in session)) return unauthorized();
+    return client(req, env, route, game, session.portal);
   }
-  if (route === "feedback" && !session) return json({ error: "invalid_session" }, 401);
+  if (route === "feedback" && !session) return unauthorized();
+  let form: FormData | undefined;
+  if (route === "unlock" || route === "feedback") {
+    form = await formBody(req, route === "feedback" ? 81920 : 8192);
+    await verifyForm(req, env, form, route, route === "unlock" ? ["code"] : ["summary", "details", "category", "diagnostics"]);
+  }
   const config = await ops.getConfig();
   if (!config || config.slug !== game || config.paused) {
     return artifact ? missing() : gate("Downloads are paused. You can still join the waitlist.", 503);
   }
-  const build = /^[\w-][\w.-]{0,59}$/.test(config.currentBuild || "") ? config.currentBuild! : "beta-1";
+  const build = config.currentBuild || "beta-1";
+  if (!/^[\w-][\w.-]{0,59}$/.test(build) || build.includes("..")) return artifact ? missing() : unavailable();
   const prefix = game + "/" + build + "/";
   if (route === "unlock") {
-    if (!env.CMS_SESSION_SECRET) return gate("Unlock is temporarily unavailable.", 503);
-    const code = field(await formBody(req), "code", 256);
-    const result = await ops.verifyCode(code, { recordRedeem: true });
+    const code = field(form!, "code", 256);
+    if (!/^[a-zA-Z0-9 -]+$/.test(code)) throw invalid();
+    const id = await rateLimit(req, env, "unlock", 5);
+    const result = await ops.verifyCode(code, { recordRedeem: true }).catch(async error => {
+      await resetUnlock(env, id, true);
+      throw error;
+    });
     if (!result.valid || !result.codeHash || !digest.test(result.codeHash) || result.tester?.status === "revoked") {
-      return gate("That invite code was not accepted. Check the game and code in your invitation.", 401);
+      return new Response("Invitation not accepted.", { status: 401 });
     }
+    await resetUnlock(env, id);
     return new Response(null, { status: 303, headers: {
       location: path, "set-cookie": await sessionCookie(env, game, { codeHash: result.codeHash }),
     } });
   }
-  if (artifact && session && env.BETA_BUILDS) {
-    return download(req, env.BETA_BUILDS, ops, session, prefix, build, artifact);
-  }
-  if (route === "feedback" && session) {
-    const form = await formBody(req, 81920);
+  if (route === "feedback" && session && form) {
     const summary = field(form, "summary", 200);
     const body = field(form, "details", 8000, true);
     const records = await diagnostics(form.get("diagnostics"), config.flags);
-    const report = { summary, body, category: form.get("category") === "feature" ? "feature" : "bug", build };
+    const category = field(form, "category", 12);
+    if (!["bug", "feature"].includes(category)) throw invalid();
+    const report = { summary, body, category, build };
     if ("token" in session) return browserFeedback(env, session.token, report, records);
     const attachment = records ? {
       name: "diagnostics.json", type: "application/json", bytes: new TextEncoder().encode(JSON.stringify(records)),
@@ -326,24 +336,26 @@ async function routeBeta(req: Request, env: Env) {
   }
   const list = await env.BETA_BUILDS?.list({ prefix, delimiter: "/" });
   const files = (list?.objects || []).filter(o => o.key.startsWith(prefix))
-    .map(o => ({ name: o.key.slice(prefix.length), size: o.size })).filter(o => fileName.test(o.name));
+    .map(o => ({ name: o.key.slice(prefix.length), size: o.size })).filter(o => fileName.test(o.name) && !o.name.includes(".."));
+  if (artifact && session && env.BETA_BUILDS) {
+    if (!files.some(f => f.name === artifact)) return missing();
+    return download(req, env.BETA_BUILDS, ops, session, prefix, build, artifact);
+  }
   const staging = !files.some(f => f.name !== "SHA256SUMS");
   if (!session) return gate("", 200, staging);
-  return portalPage({ title, path, build, files, staging });
+  return portalPage({ title, path, build, files, staging }, env);
 }
 
 export async function handleBetaPortal(req: Request, env: Env) {
   let response;
   try {
-    response = await routeBeta(req, env);
+    response = guardRequest(req) ?? await routeBeta(req, env);
   } catch (error) {
-    response = error instanceof HttpError ? json({ error: error.message }, error.status) : unavailable();
+    if (error instanceof HttpError && error.status === 429) {
+      response = json({ error: "Too many attempts." }, 429, { "retry-after": String(error.extra?.retry ?? 60) });
+    } else if (error instanceof HttpError && error.status < 500) {
+      response = json({ error: error.status === 403 ? "Reload the form." : "Invalid request." }, error.status);
+    } else response = unavailable();
   }
-  if (!response.headers.has("cache-control")) response.headers.set("cache-control", "no-store");
-  response.headers.set("x-robots-tag", "noindex, nofollow");
-  response.headers.set("referrer-policy", "no-referrer");
-  response.headers.set("x-content-type-options", "nosniff");
-  response.headers.set("x-frame-options", "DENY");
-  response.headers.set("strict-transport-security", "max-age=63072000; includeSubDomains; preload");
-  return response;
+  return secureResponse(req, response);
 }
