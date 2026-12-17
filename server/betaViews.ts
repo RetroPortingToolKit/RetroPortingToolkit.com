@@ -30,7 +30,7 @@ section>:last-child{margin-bottom:0}.notice{color:#e3f9cb;border-color:#526849}
 label{display:block;margin:1em 0;font-weight:550}input,select,textarea,button{display:block;width:100%;font:inherit;border-radius:7px;padding:.65em .8em}
 input,select,textarea{border:1px solid #505d71;background:#0c1017;color:inherit;margin-top:.35em}
 textarea{resize:vertical}button{background:#aff782;color:#101905;border:0;cursor:pointer;font-weight:750}
-button:hover{background:#d0ffac}button:disabled{opacity:.55;cursor:wait}a{color:#b4f88e;text-underline-offset:.22em}
+button+button{margin-top:.5em}button:hover{background:#d0ffac}button:disabled{opacity:.55;cursor:wait}a{color:#b4f88e;text-underline-offset:.22em}
 .file{padding:1em 0;border-top:1px solid #323d4e}.file a{overflow-wrap:anywhere}output{display:block;color:#c4f6a9;overflow-wrap:anywhere;margin-top:.8em}
 #ticket,#code{font:700 1.5rem monospace;letter-spacing:.1em}footer{font-size:.9em;color:#98a6bd}
 </style></head><body><main>
@@ -117,6 +117,8 @@ byId("open").onclick = async function() {
 interface Portal {
   title: string;
   path: string;
+  source?: string;
+  growth?: { referralsRemaining?: number; pmfEligible?: boolean };
   notice?: string;
   status?: number;
   staging: boolean;
@@ -124,7 +126,7 @@ interface Portal {
   files?: { name: string; size: number }[];
 }
 
-export async function portalPage({ title, path, notice, status, staging, build, files }: Portal, env: Env) {
+export async function portalPage({ title, path, notice, status, staging, build, files, source = "", growth }: Portal, env: Env) {
   const siteKey = env.TURNSTILE_SITE_KEY;
   const controls = async (action: string) => `
 <input type="hidden" name="challenge" value="${await challenge(env, path + "/" + action)}">
@@ -143,12 +145,14 @@ ${await controls("unlock")}
 </section><section><h2>Join Beta Waitlist</h2>
 <form method="post" action="${path}/waitlist">
 ${await controls("waitlist")}
+<input type="hidden" name="source" value="${escapeHtml(source)}">
 <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
 <label>Operating system<select name="platform" required><option value="">Select your OS</option>
 <option value="macos">macOS</option><option value="windows">Windows</option><option value="linux">Linux</option></select></label>
 <label>Controller or keyboard<input name="controller" maxlength="200" required></label>
 <label>Which game discs do you legally own?<textarea name="discs" rows="2" maxlength="500" required></textarea></label>
 <p>List titles only. No ROMs or disc uploads. We’ll email you if a spot opens.</p>
+<label>What's the #1 thing you want to test or see fixed? (optional)<input name="qualifier" maxlength="400"></label>
 <button>Join waitlist</button></form></section></div>`, `
 ${browserPost}
 for (const form of document.querySelectorAll("main form")) {
@@ -178,10 +182,20 @@ for (const form of document.querySelectorAll("main form")) {
   };
 }`, status, !!siteKey);
 
+  const count = growth?.referralsRemaining ?? 0;
+  const invite = count > 0 ? `<section><h2>Invite a friend</h2>
+<p>Share each private link with one friend. Passes left <strong id="remaining">${count}</strong></p>
+<button id="invite">Create private link</button><output id="inviteStatus"></output></section>` : "";
+  const pmf = growth?.pmfEligible ? `<section><h2>How would you feel if you couldn't play this tomorrow?</h2>
+<div id="rating"><label>What's #1 missing? (optional)<input id="missing" maxlength="500"></label>
+<button value="very_disappointed">Very disappointed</button>
+<button value="somewhat_disappointed">Somewhat</button>
+<button value="not_disappointed">Not really</button></div><output id="ratingStatus"></output></section>` : "";
   const links = files?.map(({ name, size }) => `<div class="file"><a href="${path}/files/${escapeHtml(name)}" download>${escapeHtml(name)}</a>
 <small>${size < 1048576 ? size + " B" : (size / 1048576).toFixed(1) + " MiB"}</small></div>`).join("");
   return page(title, `${intro}
 <section><h2>Downloads · ${build}</h2>${links || "No files available yet."}</section>
+${invite || pmf ? `<div class="grid">${invite}${pmf}</div>` : ""}
 <div class="grid"><div><section><h2>Quick start</h2>
 <ol><li>Download the archive for your OS and processor. Check its SHA-256 against SHA256SUMS when available.</li>
 <li>Extract the entire archive into a new folder and launch ${escapeHtml(title)}.</li>
@@ -199,6 +213,34 @@ ${await controls("feedback")}
 <p>JSON only, up to 64 KiB. We keep event types, known error signatures, timings and counts. Leave private details out of your report.</p>
 <button>Send feedback</button><output id="receipt"></output></form></section></div>`, `
 ${helpers}
+byId("invite")?.addEventListener("click", async function() {
+  this.disabled = true;
+  const status = byId("inviteStatus");
+  try {
+    const result = await post("${path}/referrals", {});
+    byId("remaining").textContent = result.remaining;
+    const link = document.createElement("output");
+    link.textContent = result.joinLink;
+    status.before(link);
+    status.textContent = "";
+    if (!result.remaining) return this.remove();
+  } catch {
+    status.textContent = "Could not create a link. Please try again later.";
+  }
+  this.disabled = false;
+});
+const choices = document.querySelectorAll("#rating button");
+for (const choice of choices) choice.addEventListener("click", async () => {
+  for (const button of choices) button.disabled = true;
+  try {
+    await post("${path}/pmf", { score: choice.value, missing: byId("missing").value.trim() });
+    byId("rating").remove();
+    byId("ratingStatus").textContent = "Thanks for sharing.";
+  } catch {
+    byId("ratingStatus").textContent = "Could not send your answer. Please try again later.";
+    for (const button of choices) button.disabled = false;
+  }
+});
 byId("pair").onclick = async function() {
   this.disabled = true;
   byId("ticket").textContent = byId("help").textContent = "";
@@ -249,8 +291,13 @@ Form IDs expire after two hours. Later requests clear expired rows.</p>
 <p>The LaunchOps Worker keeps beta records in D1, including IDs, game and timestamps.</p>
 <ul>
 <li>Waitlist — email, operating system, controller or keyboard and disc titles, to select testers and send
-invitations. Signing up again can update your entry. We track invitation, access and delivery status.
+invitations. We may also save the signup source from your link and your optional answer about what you want to test.
+Signing up again can update your entry. We track invitation, access and delivery status.
 When configured, MXroute SMTP handles recipient addresses and mail content, including invitation links and updates.</li>
+<li>Friend referral passes — LaunchOps tracks passes you create, optional labels, redemptions and remaining
+invites. Anyone with a private link can use it. Share it only with the intended friend.</li>
+<li>Optional PMF ratings — we use your answer about losing access, any missing feature you describe and
+the build when available to understand what matters to testers.</li>
 <li>Access — your invite code or personal link token is checked against a hash. The link fragment is removed
 from the address bar and submitted only when you click. Signed, secure, HTTP-only cookies last up to seven days
 and hold access proofs for claims, pairing or downloads. Cookies may include a code or link hash, a signed session, expiry time and a browser credential. We track uses and revocations. A full archive download

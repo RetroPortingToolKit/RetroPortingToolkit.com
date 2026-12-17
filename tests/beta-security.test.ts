@@ -313,10 +313,10 @@ describe("public forms and abuse limits", () => {
     expect(claims).toEqual(Array(3).fill([401, '{"error":"Invitation not accepted."}']));
   });
 
-  it.each(["waitlist", "feedback", "claim", "pair-ticket", "client"])("persists and expires %s rate limits", async route => {
+  it.each(["waitlist", "feedback", "claim", "pair-ticket", "pmf", "referrals", "client", "client/pmf", "client/referrals"])("persists and expires %s rate limits", async route => {
     const { request } = setup(true);
-    const path = route === "client" ? api + "pair" : base + "/" + route;
-    const limit = route === "client" ? 20 : 10;
+    const path = route === "client" ? api + "pair" : route.startsWith("client/") ? "/api" + base + "/" + route : base + "/" + route;
+    const limit = route === "client" ? 20 : route.startsWith("client/") ? 60 : 10;
     for (let i = 0; i < limit; i++) expect((await request(path, jsonPost({}))).status).not.toBe(429);
     const blocked = await request(path, jsonPost({}));
     expect(blocked.status).toBe(429);
@@ -389,10 +389,10 @@ describe("claims and installations", () => {
     const token = randomHex(32);
     const path = base + "/claim";
     const portal = "__Host-lo_portal=" + randomHex(32);
-    upstream.mockResolvedValueOnce(Response.json({ ok: true, code: "once" }, { headers: { "set-cookie": portal } }));
+    upstream.mockResolvedValueOnce(Response.json({ ok: true, code: "once", referralsRemaining: 3 }, { headers: { "set-cookie": portal } }));
     const initial = await request(path, jsonPost({ token }));
     const pending = cookieOf(initial);
-    expect(await initial.json()).toEqual({ ok: true, code: "once" });
+    expect(await initial.json()).toEqual({ ok: true, code: "once", referralsRemaining: 3 });
     expect(await (await request(path, jsonPost({ token }, pending))).json()).toEqual({ ok: true });
     expect(upstream).toHaveBeenCalledTimes(1);
     upstream.mockResolvedValueOnce(Response.json({ ok: true, ticket: "ABCDE23456" }))
@@ -420,6 +420,77 @@ describe("claims and installations", () => {
     expect((await request(base + "/files/" + archive, { headers: { cookie: active } })).status).toBe(404);
   });
 
+  it("rejects ambiguous or misplaced attribution and oversized answers", async () => {
+    const { request, send, ops } = setup();
+    for (const suffix of ["?source=a&source=b", "?utm_source=a&bad=b", "?source=%22", "?source=" + "a".repeat(65),
+      "/claim?source=a", "/waitlist?source=a"]) expect((await request(base + suffix)).status).toBe(400);
+    for (const extra of [{ source: "a/b", qualifier: "" }, { source: "", qualifier: "x".repeat(401) }]) {
+      expect((await send(base + "/waitlist", { ...wait, ...extra })).status).toBe(400);
+    }
+    expect(ops.addWaitlist).not.toHaveBeenCalled();
+  });
+
+  it.each(["pmf", "referrals"])("validates native %s before forwarding", async route => {
+    const { request, upstream } = setup();
+    const path = api + route;
+    expect((await request(path)).status).toBe(405);
+    expect((await request(path, jsonPost({}))).status).toBe(401);
+    const score = "somewhat_disappointed";
+    const bad = route === "pmf" ? [{}, { score: "bad" }, { score, missing: "a".repeat(501) },
+      { score, missing: "a\nb" }, { score, missing: null }, { score, build: "x/y" }, { score, build: "x".repeat(61) },
+      { score, extra: true }] : [{ label: 1 }, { label: "a".repeat(81) }, { label: "a\tb" }, { extra: true }];
+    for (const body of bad) {
+      const init = jsonPost(body);
+      expect((await request(path, { ...init, headers: { ...init.headers, authorization: "Bearer " + randomHex(32) } })).status).toBe(400);
+    }
+    expect(upstream).not.toHaveBeenCalled();
+  });
+
+  it("uses one updates call for connected cards and protects browser actions", async () => {
+    const { request, upstream, unlock } = setup(true);
+    const code = cookieOf(await unlock());
+    const score = "not_disappointed";
+    const joinLink = "https://launch.companycompany.company/join#" + randomHex(32);
+    upstream.mockResolvedValueOnce(Response.json({ ok: true, ticket: "ABCDE23457" }))
+      .mockResolvedValueOnce(Response.json({ ok: true, config: { slug: game } }));
+    const cookie = cookieOf(await request("/claim?connect", jsonPost({}, "__Host-lo_portal=" + randomHex(32))));
+    upstream.mockClear();
+    upstream.mockImplementation(async req => Response.json(req.url.endsWith("/updates")
+      ? { ok: true, pmfEligible: true, referralsRemaining: 2 }
+      : { ok: true, build: "beta-1", joinLink, remaining: 1, pass: "secret", internal: true }));
+    const page = await request(base, { headers: { cookie } });
+    secured(page);
+    const html = await page.text();
+    expect(upstream).toHaveBeenCalledTimes(1);
+    const auth = upstream.mock.calls[0][0].headers.get("authorization");
+    expect(auth).toMatch(/^Bearer [a-f0-9]{64}$/);
+    expect(html).toContain("Invite a friend");
+    expect(html).toContain("Very disappointed");
+    expect(html).not.toMatch(/ on(click|submit)=/);
+    const script = html.match(/<script nonce="([^"]+)">([\s\S]+?)<\/script>/)!;
+    expect(page.headers.get("content-security-policy")).toContain("script-src 'nonce-" + script[1] + "'");
+    expect(() => new Script(script[2])).not.toThrow();
+    for (const route of ["pmf", "referrals"]) {
+      const path = base + "/" + route;
+      const data = route === "pmf" ? { score, missing: "Tracks" } : {};
+      for (const invalid of ["", code]) expect((await request(path, jsonPost(data, invalid))).status).toBe(401);
+      const init = jsonPost(data, cookie);
+      expect((await request(path, { ...init, headers: { ...init.headers, origin: "https://example.org" } })).status).toBe(403);
+      expect((await request(path, jsonPost({ ...data, build: "fake" }, cookie))).status).toBe(400);
+      const response = await request(path, init);
+      secured(response);
+      expect(await response.json()).toEqual(route === "pmf" ? { ok: true, build: "beta-1" } : { ok: true, joinLink, remaining: 1 });
+      const sent = upstream.mock.calls.at(-1)![0];
+      expect(sent.url).toBe("https://launchops.internal/v1/client/" + route);
+      expect(sent.headers.get("authorization")).toBe(auth);
+      expect(await sent.json()).toEqual(data);
+      upstream.mockResolvedValueOnce(new Response(null, { status: 401 }));
+      expect((await request(path, init)).status).toBe(401);
+    }
+    upstream.mockResolvedValueOnce(Response.json({ ok: true, pmfEligible: false, referralsRemaining: 0 }));
+    expect(await (await request(base, { headers: { cookie } })).text()).not.toMatch(/Invite a friend|Very disappointed/);
+  });
+
   it("binds a native credential to its game and strips upstream internals and caller cookies", async () => {
     const { request, upstream } = setup(true);
     const token = randomHex(32);
@@ -430,6 +501,8 @@ describe("claims and installations", () => {
     const ticket = await request(api + "pair-ticket", jsonPost({}, browser));
     expect(ticket.status).toBe(200);
     upstream.mockClear();
+    const growth = { pmfEligible: true, referralsRemaining: 2 };
+    const referral = { pass: randomHex(32), joinLink: "https://launch.companycompany.company/join#" + randomHex(32), remaining: 1 };
     let registered = "";
     upstream.mockImplementation(async req => {
       if (req.url.endsWith("/pair")) {
@@ -437,7 +510,7 @@ describe("claims and installations", () => {
         return Response.json({ ok: true, config: { slug: game } });
       }
       const ok = registered === await sha256Hex(req.headers.get("authorization")!.slice(7));
-      return Response.json({ ok, latestBuild: "beta-1", error: "stack trace", key: "private" },
+      return Response.json({ ok, ...growth, ...referral, build: "beta-1", latestBuild: "beta-1", error: "stack trace", key: "private" },
         { status: ok ? 200 : 401, headers: { "access-control-allow-origin": "*" } });
     });
     const attempt = async (path: string) => request(path + "pair", jsonPost({ tokenHash: await sha256Hex(token), ticket: "ABCDE23456" }));
@@ -448,7 +521,18 @@ describe("claims and installations", () => {
     expect(pair.status).toBe(200);
     const headers = { authorization: "Bearer " + token, cookie: "irrelevant=1" };
     const good = await request(api + "updates", { headers });
-    expect(await good.json()).toEqual({ ok: true, latestBuild: "beta-1" });
+    expect(await good.json()).toEqual({ ok: true, ...growth, latestBuild: "beta-1" });
+    for (const [route, data, expected] of [
+      ["pmf", { score: "very_disappointed" }, { build: "beta-1" }],
+      ["referrals", {}, referral],
+      ["events", { session: "s", build: "beta-1", events: [{ seq: 1, kind: "open", at: new Date().toISOString() }] },
+        { ...growth, latestBuild: "beta-1" }],
+    ] as const) {
+      const init = jsonPost(data);
+      const send = (path: string) => request(path + route, { ...init, headers: { ...init.headers, ...headers } });
+      expect(await (await send(api)).json()).toEqual({ ok: true, ...expected });
+      expect((await send(api.replace(game, ridge))).status).toBe(401);
+    }
     const wrong = await request(api.replace(game, ridge) + "updates", { headers });
     expect(wrong.status).toBe(401);
     expect(await wrong.json()).toEqual({ error: "Request rejected." });

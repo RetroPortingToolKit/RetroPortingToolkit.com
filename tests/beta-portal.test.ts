@@ -131,6 +131,19 @@ describe("private beta portal", () => {
     expect(ops.recordDownload).toHaveBeenCalledTimes(1);
   });
 
+  it.each([["source", "x-rrf-clip"], ["utm_source", "Reddit"]])("attributes %s with an optional answer", async (key, tag) => {
+    const { env, ops } = setup();
+    const html = await (await request(base + "?" + key + "=" + tag, env)).text();
+    const source = html.match(/name="source" value="([^"]+)"/)?.[1];
+    expect(source).toBe(tag.toLowerCase());
+    expect(html).toContain('name="qualifier" maxlength="400"');
+    const fields = new URLSearchParams({ email: "player@example.org", platform: "linux", controller: "pad",
+      discs: "R4", source: source!, qualifier: "  Check steering  " });
+    const result = await form(base + "/waitlist", env, fields);
+    expect(await result.text()).toBe("Thanks. We’ll email you if a spot opens.");
+    expect(ops.addWaitlist).toHaveBeenCalledWith(expect.objectContaining({ source, qualifier: "Check steering" }));
+  });
+
   it("shows staging and submits waitlist fields without leaking tester records", async () => {
     const { env, ops, unlock } = setup();
     const path = "/beta/" + ridge;
@@ -186,13 +199,15 @@ describe("private beta portal", () => {
 });
 
 describe("LaunchOps client binding", () => {
-  it.each(["pair", "consent", "unpair", "updates", "events", "diagnostics", "feedback", "claim"])(
+  it.each(["pair", "consent", "unpair", "updates", "events", "diagnostics", "feedback", "pmf", "referrals", "claim"])(
     "proxies %s with scoped credentials, bounded query and generic upstream errors", async route => {
       const { env, fetch } = setup();
       const token = randomHex(32);
       fetch.mockResolvedValueOnce(Response.json({ ok: false, error: "pair_limit" }, { status: 429 }));
       if (route === "pair") await registerTicket(env, game, "ABCDE23456");
       const payload = route === "claim" ? { token } : route === "pair" ? { ticket: "ABCDE23456", tokenHash: await sha256Hex(token) } :
+        route === "pmf" ? { score: "very_disappointed", missing: "Replay", build: "beta-1" } :
+        route === "referrals" ? { label: "Friend" } :
         route === "unpair" ? {} : route === "consent" ? { journey_enabled: false, consent_version: "1" } :
         { session: randomHex(), build: "beta-1", ...(route === "feedback" ? { summary: "Frozen" } :
           route === "events" ? { events: [{ seq: 1, at: new Date().toISOString(), kind: "open" }] } : { records: [{ kind: "hang" }] }) };

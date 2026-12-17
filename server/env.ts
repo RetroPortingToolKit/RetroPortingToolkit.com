@@ -26,7 +26,7 @@ interface BetaInvite {
 
 export interface AppOps {
   getConfig(): Promise<{ slug: string; currentBuild?: string; paused?: boolean; flags?: Record<string, unknown> } | null>;
-  addWaitlist(input: { email: string; platform: string; stack: string; notes: string }): Promise<unknown>;
+  addWaitlist(input: { email: string; platform: string; stack: string; notes: string; source?: string; qualifier?: string }): Promise<unknown>;
   verifyCode(code: string, opts: { recordRedeem: boolean }): Promise<BetaInvite>;
   verifyCodeHash(hash: string): Promise<BetaInvite>;
   recordDownload(input: { build: string; artifact: string; codeHash?: string; testerId?: string }): Promise<unknown>;

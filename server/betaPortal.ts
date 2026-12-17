@@ -2,7 +2,7 @@ import { HttpError, json, parseCookies, serializeCookie, type AppOps, type Env }
 import { signCookieValue, verifyCookieValue } from "./cmsAuth";
 import { randomHex, sha256Hex } from "./crypto";
 import { claimPage, portalPage, privacyPage } from "./betaViews";
-import { client, clientRoutes, digest, forward, portalCookie, readClientBody, rejectedClaim, unauthorized } from "./betaClient";
+import { checkGrowth, client, clientRoutes, digest, forward, portalCookie, readClientBody, rejectedClaim, unauthorized } from "./betaClient";
 import { boundedBody, guardRequest, invalid, rateLimit, resetUnlock, secureResponse, unavailable, verifyForm } from "./betaSecurity";
 
 const games = {
@@ -19,7 +19,7 @@ const receiptName = "__Host-rpt-claim";
 const cookieName = (game: Game) => "__Host-rpt-" + game;
 const fileName = /^(?:SHA256SUMS|[a-zA-Z0-9][\w.-]{0,159}\.(?:zip|tar\.gz))$/;
 const missing = () => new Response("Not found", { status: 404 });
-type Session = { codeHash: string; testerId?: string } | { token: string; portal: string; claimHash?: string };
+type Session = { codeHash: string; testerId?: string } | { token: string; portal: string; claimHash?: string; pmfEligible?: boolean; referralsRemaining?: number };
 
 async function sessionCookie(env: Env, game: Game, session: Session) {
   // Domain separate beta signatures from the site's CMS session format.
@@ -44,7 +44,11 @@ async function authenticate(req: Request, env: Env, game: Game, ops: AppOps): Pr
   const response = await env.LAUNCHOPS_HTTP.fetch(new Request("https://launchops.internal/v1/client/updates", {
     headers: { authorization: "Bearer " + session.token },
   }));
-  return response.ok && (await response.json()).ok ? session : null;
+  if (!response.ok) return null;
+  const updates = await response.json();
+  if (updates?.ok !== true) return null;
+  return { ...session, pmfEligible: updates.pmfEligible === true,
+    referralsRemaining: Number.isSafeInteger(updates.referralsRemaining) ? updates.referralsRemaining : 0 };
 }
 
 // A signed receipt ties a consumed fragment to this browser. Never reveal a store code twice.
@@ -226,6 +230,11 @@ async function download(req: Request, bucket: NonNullable<Env["BETA_BUILDS"]>, o
   return new Response(object.body, { status: range ? 206 : 200, headers });
 }
 
+function sourceTag(value: unknown) {
+  if (typeof value !== "string" || !/^[a-zA-Z0-9._:-]{0,64}$/.test(value)) throw invalid();
+  return value.toLowerCase();
+}
+
 async function routeBeta(req: Request, env: Env) {
   const { pathname, search } = new URL(req.url);
   const post = req.method === "POST";
@@ -235,7 +244,13 @@ async function routeBeta(req: Request, env: Env) {
     await rateLimit(req, env, search ? "pair-ticket" : "claim");
     return search ? connectBrowser(req, env) : claim(req, env);
   }
-  if (search && !(pathname.startsWith("/api/beta/") && search === "?v=1")) throw invalid();
+  let source = "";
+  if (search && !(pathname.startsWith("/api/beta/") && search === "?v=1")) {
+    const params = [...new URLSearchParams(search)];
+    if (req.method !== "GET" || !pathname.startsWith("/beta/") || !isGame(pathname.slice("/beta/".length)) ||
+        params.length !== 1 || !["source", "utm_source"].includes(params[0][0])) throw invalid();
+    source = sourceTag(params[0][1]);
+  }
   if (pathname === "/beta/privacy" && !post) return privacyPage();
   const match = /^\/(api\/)?beta\/([^/]+)(?:\/(.*))?$/.exec(pathname);
   if (!match || !isGame(match[2])) return missing();
@@ -263,12 +278,12 @@ async function routeBeta(req: Request, env: Env) {
     return claim(req, env, game);
   }
   const artifact = route.startsWith("files/") ? route.slice(6) : "";
-  if (post ? !["unlock", "waitlist", "feedback", "pair-ticket"].includes(route) :
+  if (post ? !["unlock", "waitlist", "feedback", "pair-ticket", "pmf", "referrals"].includes(route) :
     route && (!fileName.test(artifact) || artifact.includes(".."))) return missing();
   if (post && route !== "unlock") await rateLimit(req, env, route);
   if (route === "unlock") await rateLimit(req, env, "unlock-form", 30);
   const gate = (notice = "", status = 200, staging = false) =>
-    portalPage({ title, path, notice, status, staging }, env);
+    portalPage({ title, path, notice, status, staging, source }, env);
   if (!ops) {
     if (artifact) return missing();
     if (route === "pair-ticket") return unauthorized();
@@ -276,11 +291,13 @@ async function routeBeta(req: Request, env: Env) {
   }
   if (route === "waitlist") {
     const form = await formBody(req);
-    await verifyForm(req, env, form, route, ["email", "platform", "controller", "discs"]);
+    await verifyForm(req, env, form, route, ["email", "platform", "controller", "discs", "source", "qualifier"]);
     const email = field(form, "email", 254);
     const platform = field(form, "platform", 24);
     if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) || !["macos", "windows", "linux"].includes(platform)) throw invalid();
     await ops.addWaitlist({ email, platform, stack: field(form, "controller", 200),
+      source: sourceTag(form.get("source") ?? "") || undefined,
+      qualifier: field(form, "qualifier", 400, true) || undefined,
       notes: "Owned discs: " + field(form, "discs", 500) });
     return new Response("Thanks. We’ll email you if a spot opens.");
   }
@@ -289,6 +306,18 @@ async function routeBeta(req: Request, env: Env) {
   if (route === "pair-ticket") {
     if (!session || !("portal" in session)) return unauthorized();
     return client(req, env, route, game, session.portal);
+  }
+  if (route === "pmf" || route === "referrals") {
+    if (!session || !("token" in session)) return unauthorized();
+    // guardRequest requires same-origin POSTs. Accept only JSON for these cookie actions.
+    const data = await readClientBody(req, route);
+    checkGrowth(route, data, true);
+    const response = await forward(env, route, data, new Headers({ authorization: "Bearer " + session.token }));
+    if (!response.ok || route === "pmf") return response;
+    const { joinLink, remaining } = await response.json();
+    if (typeof joinLink !== "string" || !/^https:\/\/launch\.companycompany\.company\/join#[\w.-]+$/.test(joinLink) ||
+        !Number.isSafeInteger(remaining) || remaining < 0) return unavailable();
+    return json({ ok: true, joinLink, remaining });
   }
   if (route === "feedback" && !session) return unauthorized();
   let form: FormData | undefined;
@@ -343,7 +372,8 @@ async function routeBeta(req: Request, env: Env) {
   }
   const staging = !files.some(f => f.name !== "SHA256SUMS");
   if (!session) return gate("", 200, staging);
-  return portalPage({ title, path, build, files, staging }, env);
+  return portalPage({ title, path, build, files, staging,
+    growth: "token" in session ? { pmfEligible: session.pmfEligible, referralsRemaining: session.referralsRemaining } : undefined }, env);
 }
 
 export async function handleBetaPortal(req: Request, env: Env) {

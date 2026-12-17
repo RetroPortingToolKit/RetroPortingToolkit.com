@@ -6,7 +6,7 @@ export const portalCookie = "__Host-lo_portal";
 export const digest = /^[a-f0-9]{64}$/;
 export const rejectedClaim = () => json({ error: "Invitation not accepted." }, 401);
 export const unauthorized = () => json({ error: "invalid_session" }, 401);
-export const clientRoutes = new Set(["claim", "pair-ticket", "pair", "consent", "unpair", "updates", "events", "diagnostics", "feedback"]);
+export const clientRoutes = new Set(["claim", "pair-ticket", "pair", "consent", "unpair", "updates", "events", "diagnostics", "feedback", "pmf", "referrals"]);
 type Data = Record<string, unknown>;
 
 export async function readClientBody(req: Request, route: string): Promise<Data> {
@@ -27,6 +27,19 @@ const identifier = (value: unknown) => typeof value === "string" && /^[\w.-]{1,6
 
 const oneOf = (value: unknown, options: string[]) => typeof value === "string" && options.includes(value);
 const natural = (v: unknown) => typeof v === "number" && Number.isSafeInteger(v) && v >= 0;
+
+export function checkGrowth(route: "pmf" | "referrals", data: Data, browser = false) {
+  const text = (value: unknown, max: number) => value === undefined ||
+    (typeof value === "string" && value.length <= max && !/\p{Cc}/u.test(value));
+  if (route === "referrals") {
+    fields(data, ["label"]);
+    if (!text(data.label, 80)) throw invalid();
+    return;
+  }
+  fields(data, browser ? ["score", "missing"] : ["score", "missing", "build"]);
+  if (!oneOf(data.score, ["very_disappointed", "somewhat_disappointed", "not_disappointed"]) ||
+      !text(data.missing, 500) || (data.build !== undefined && !identifier(data.build))) throw invalid();
+}
 
 function checkConsent(data: Data) {
   fields(data, ["journeyEnabled", "diagnosticsEnabled", "consentVersion", "journey_enabled", "diagnostics_enabled", "consent_version"]);
@@ -95,6 +108,7 @@ export async function client(req: Request, env: Env, route: string, game: string
           (data.category !== undefined && !oneOf(data.category, ["bug", "feature", "question", "praise", "other"])) ||
           (data.severity !== undefined && !oneOf(data.severity, ["blocking", "annoying", "minor"]))) throw invalid();
     }
+    if (route === "pmf" || route === "referrals") checkGrowth(route, data);
     if (route === "unpair") fields(data, []);
     if (route === "consent") checkConsent(data);
     if (route === "events" || route === "diagnostics") checkRecords(data, route === "events");
@@ -106,11 +120,12 @@ export async function client(req: Request, env: Env, route: string, game: string
 
 // Explicitly select public protocol fields. Never relay upstream headers, errors or redirect targets.
 const output: Record<string, string[]> = {
-  claim: ["accessKind", "installUrl", "code", "alreadyRevealed"],
+  claim: ["accessKind", "installUrl", "code", "alreadyRevealed", "referralsRemaining"],
   "pair-ticket": ["ticket", "expiresAt", "appLink"],
   pair: ["installationId", "config", "journeyEnabled", "diagnosticsEnabled"],
-  updates: ["latestBuild", "updateUrl", "fixNotice"],
-  events: ["inserted", "latestBuild", "updateUrl", "fixNotice"],
+  updates: ["latestBuild", "updateUrl", "fixNotice", "pmfEligible", "referralsRemaining"],
+  events: ["inserted", "latestBuild", "updateUrl", "fixNotice", "pmfEligible", "referralsRemaining"],
+  pmf: ["build"], referrals: ["pass", "joinLink", "remaining"],
   consent: ["journey_enabled", "diagnostics_enabled", "consent_version", "consent_at"],
   unpair: ["disconnected"], feedback: ["feedbackId"], diagnostics: ["stored"],
 };
