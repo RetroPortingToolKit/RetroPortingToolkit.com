@@ -12,9 +12,29 @@
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
     "run_worker_first": [
-      "/api/*"
+      "/api/*",
+      "/beta/*",
+      "/claim"
     ]
   },
+  "services": [
+    {
+      "binding": "LAUNCHOPS_WIPEOUT",
+      "service": "launchops",
+      "entrypoint": "AppOps",
+      "props": { "app": "wipeout-forever" }
+    },
+    {
+      "binding": "LAUNCHOPS_RIDGE_RACER",
+      "service": "launchops",
+      "entrypoint": "AppOps",
+      "props": { "app": "ridge-racer-forever" }
+    },
+    { "binding": "LAUNCHOPS_HTTP", "service": "launchops" }
+  ],
+  "r2_buckets": [
+    { "binding": "BETA_BUILDS", "bucket_name": "forever-beta-builds" }
+  ],
   "vars": {
     "CMS_REPO_OWNER": "RetroPortingToolKit",
     "CMS_REPO_NAME": "RetroPortingToolkit.com",

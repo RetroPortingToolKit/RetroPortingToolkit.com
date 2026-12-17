@@ -207,6 +207,29 @@ client.on(Events.InteractionCreate, async (interaction) => {
   const userId = interaction.user.id;
   const username = interaction.user.username;
 
+  if (interaction.commandName === "beta" || interaction.commandName === "bug") {
+    const game = interaction.options.getString("game", true);
+    const portal = `<${SITE_URL}/beta/${game}>`;
+    if (interaction.commandName === "beta") {
+      await interaction.reply({
+        content: `Join the waitlist or enter your invite code at ${portal}. Keep personal links private.`,
+        flags: MessageFlags.Ephemeral,
+      }).catch(() => {});
+      return;
+    }
+    try {
+      await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+      const summary = interaction.options.getString("summary", true);
+      await callBridge(userId, "", "beta-bug", { game, summary, interactionId: interaction.id });
+      await interaction.editReply(`Report received. Thanks for testing! Beta portal: ${portal}`);
+    } catch {
+      if (interaction.deferred) {
+        await interaction.editReply(`Couldn’t confirm your report. You can also report bugs at ${portal}.`).catch(() => {});
+      }
+    }
+    return;
+  }
+
   try {
     if (interaction.commandName === "status") {
       const vs = voiceMemory.stats();

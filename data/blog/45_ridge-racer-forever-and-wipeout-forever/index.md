@@ -208,6 +208,8 @@ Neither of these projects would exist without the reverse engineers, engine deve
 
 Neither project is out yet. I am still tightening lighting, textures, and edge-case visual checks against original footage before opening the repos and posting public builds.
 
+Want to help me test? Join the waitlist or enter your invite code for [WipEout Forever](/beta/wipeout-forever) or [Ridge Racer Forever](/beta/ridge-racer-forever).
+
 If you want to follow progress, see more clips, or tell me which tracks and modes you want tested first, follow me on X at **[@tetrisgm](https://x.com/tetrisgm)** or ping me on Discord as **@tetrisgm** in the [Retro Porting Toolkit Discord](https://discord.gg/Jn6ZgtC85u).
 
 *Ridge Racer is a trademark of Bandai Namco Entertainment. WipEout is a trademark of Sony Interactive Entertainment. Bring your own legally owned discs or ROMs; no retail game data or assets are distributed with either project.*

@@ -18,7 +18,38 @@ export interface WorkersAiBinding {
   run(model: string, input: Record<string, unknown>): Promise<unknown>;
 }
 
+interface BetaInvite {
+  valid: boolean;
+  codeHash?: string;
+  tester?: { id: string; status?: string } | null;
+}
+
+export interface AppOps {
+  getConfig(): Promise<{ slug: string; currentBuild?: string; paused?: boolean; flags?: Record<string, unknown> } | null>;
+  addWaitlist(input: { email: string; platform: string; stack: string; notes: string }): Promise<unknown>;
+  verifyCode(code: string, opts: { recordRedeem: boolean }): Promise<BetaInvite>;
+  verifyCodeHash(hash: string): Promise<BetaInvite>;
+  recordDownload(input: { build: string; artifact: string; codeHash?: string; testerId?: string }): Promise<unknown>;
+  submitFeedback(
+    input: Record<string, string | undefined>,
+    attachment?: { name: string; type: string; bytes: Uint8Array },
+  ): Promise<{ ok: boolean; id?: string; attachmentStored?: boolean }>;
+}
+
+interface BetaBuildBucket {
+  list(options: { prefix: string; delimiter: string }): Promise<{ objects: { key: string; size: number }[] }>;
+  head(key: string): Promise<{ size: number } | null>;
+  get(key: string, options?: { range: { offset: number; length: number } }): Promise<{
+    body: ReadableStream<Uint8Array>;
+    size: number;
+  } | null>;
+}
+
 export interface Env {
+  LAUNCHOPS_WIPEOUT?: AppOps;
+  LAUNCHOPS_RIDGE_RACER?: AppOps;
+  LAUNCHOPS_HTTP?: AssetsFetcher;
+  BETA_BUILDS?: BetaBuildBucket;
   ASSETS?: AssetsFetcher;
   AI?: WorkersAiBinding;
   WIKI_ACCESS?: D1Database;

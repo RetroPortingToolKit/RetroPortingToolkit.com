@@ -8,6 +8,11 @@ import { handleCms } from "../server/cmsApi";
 import { handleSubmissions } from "../server/submissions";
 import { handleNewsletter } from "../server/newsletter";
 import { runScheduledTasks } from "../server/cron";
+import { handleBetaPortal } from "../server/betaPortal";
+
+function isPortal(path: string) {
+  return path.startsWith("/beta/") || path === "/claim";
+}
 
 export async function handleApiRequest(
   request: Request,
@@ -21,6 +26,9 @@ export async function handleApiRequest(
   }
 
   try {
+    if (isPortal(pathname) || pathname.startsWith("/api/beta/")) {
+      return await handleBetaPortal(request, env);
+    }
     if (pathname === "/api/cms" || pathname.startsWith("/api/cms/")) {
       const store = storeOverride ?? new GitHubRepoStore(env);
       return await handleCms(request, env, store);
@@ -47,7 +55,7 @@ export async function handleApiRequest(
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
-    if (!pathname.startsWith("/api/")) {
+    if (!pathname.startsWith("/api/") && !isPortal(pathname)) {
       if (env.ASSETS) return env.ASSETS.fetch(request);
       return new Response("Not found", { status: 404 });
     }

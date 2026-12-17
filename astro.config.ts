@@ -58,7 +58,7 @@ function rptkPlugin() {
         }
 
         // 2. Unified local /api/* dev middleware via Vite SSR loader (zero duplicate cms-dev.mjs!)
-        if (pathname.startsWith("/api/")) {
+        if (pathname.startsWith("/api/") || pathname.startsWith("/beta/") || pathname === "/claim") {
           const remote = req.socket?.remoteAddress || "";
           const isLoopback = remote === "127.0.0.1" || remote === "::1" || remote === "::ffff:127.0.0.1";
           if (!isLoopback) {
