@@ -1,27 +1,34 @@
 ---
-title: "Mega Man 2"
-desc: "Mega Man 2 on NESRecomp with two-player co-op as Mega Man and Proto Man, Mega Man 4's slide and charge shot, and Fit to screen widescreen."
-kicker: "NES"
-tags: ["Co-op", "Proto Man", "Adaptive widescreen", "Mods"]
-provenance: "core"
+title: Mega Man 2
+desc: >-
+  Mega Man 2 on NESRecomp with two-player co-op as Mega Man and Proto Man, Mega Man 4's slide and charge shot, and Fit
+  to screen widescreen.
+kicker: NES
+tags:
+  - Co-op
+  - Proto Man
+  - Adaptive widescreen
+  - Mods
+provenance: core
 repo: https://github.com/mstan/MegaMan2NESRecomp
-status: "Playable"
+status: Playable
 platform: nes
 links:
   - label: Project on GitHub
     href: https://github.com/mstan/MegaMan2NESRecomp
 added: "2026-12-08"
-updated: "2026-12-12"
+updated: "2026-12-17"
 submissionId: f869f2dde6c15d14
 draft: false
 creator:
   github: mstan
   discord: gamemaster
 cover: ./submission-1.png
-group: "NES"
-release: v1.0.2
-download: https://github.com/mstan/MegaMan2NESRecomp/releases/tag/v1.0.2
-oses: ["windows"]
+group: NES
+release: v1.0.5
+download: https://github.com/mstan/MegaMan2NESRecomp/releases/tag/v1.0.5
+oses:
+  - windows
 ---
 
 Mega Man 2 runs on [NESRecomp](/hardware/nes). Every mod is optional: turn them all off and it is the original game.
