@@ -1,26 +1,32 @@
 ---
-title: "Mega Man Maverick Hunter X"
-kicker: "PSP"
-tags: ["Adaptive widescreen", "Internal resolution"]
+title: Mega Man Maverick Hunter X
+kicker: PSP
+tags:
+  - Adaptive widescreen
+  - Internal resolution
 featured: false
-desc: "Mega Man Maverick Hunter X as a native app on PSPLLR, with Fit to screen widescreen and 2x to 4x internal resolution."
+desc: Mega Man Maverick Hunter X as a native app on PSPLLR, with Fit to screen widescreen and 2x to 4x internal resolution.
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "psp"
-repo: "https://github.com/mstan/MaverickHunterXRecomp"
-group: "PSP"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: psp
+repo: https://github.com/mstan/MaverickHunterXRecomp
+group: PSP
 links:
-  - { label: "Project on GitHub", href: "https://github.com/mstan/MaverickHunterXRecomp" }
-  - { label: "Read: Sega CD, Saturn, ZN-2, Wii, and PSP join the recompilation family", href: "/blog/sega-cd-saturn-zn-2-wii-and-psp" }
-cover: "./cover.webp"
+  - label: Project on GitHub
+    href: https://github.com/mstan/MaverickHunterXRecomp
+  - label: "Read: Sega CD, Saturn, ZN-2, Wii, and PSP join the recompilation family"
+    href: /blog/sega-cd-saturn-zn-2-wii-and-psp
+cover: ./cover.webp
 verified: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-17"
 added: "2026-12-12"
-release: "v0.3.1"
-download: "https://github.com/mstan/MaverickHunterXRecomp/releases/tag/v0.3.1"
-oses: ["windows"]
+release: v0.4.0
+download: https://github.com/mstan/MaverickHunterXRecomp/releases/tag/v0.4.0
+oses:
+  - windows
+  - linux
 ---
 
 Mega Man Maverick Hunter X is the first game on [PSPLLR](/hardware/psp).
