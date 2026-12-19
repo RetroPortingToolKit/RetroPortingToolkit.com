@@ -1,25 +1,33 @@
 ---
 title: "The Legend of Zelda: The Wind Waker"
-kicker: "GameCube"
-tags: ["Tingle Tuner", "GBA link", "Widescreen"]
+kicker: GameCube
+tags:
+  - Tingle Tuner
+  - GBA link
+  - Widescreen
 featured: false
-desc: "Call Tingle from Outset Island and follow Link on a second screen."
+desc: Call Tingle from Outset Island and follow Link on a second screen.
 year: "2026"
-status: "Early preview"
-availability: "Source only"
-provenance: "core"
-platform: "gamecube"
-repo: "https://github.com/mstan/windwakerrecomp"
-group: "GameCube"
+status: Early preview
+availability: Source only
+provenance: core
+platform: gamecube
+repo: https://github.com/mstan/windwakerrecomp
+group: GameCube
 links:
-  - { label: "Project on GitHub", href: "https://github.com/mstan/windwakerrecomp" }
-  - { label: "GameCube announcement", href: "/blog/announcing-gcnllr" }
-cover: "./cover.jpg"
-coverCaption: "Link on Outset Island with the Tingle Tuner open on the second screen."
+  - label: Project on GitHub
+    href: https://github.com/mstan/windwakerrecomp
+  - label: GameCube announcement
+    href: /blog/announcing-gcnllr
+cover: ./cover.jpg
+coverCaption: Link on Outset Island with the Tingle Tuner open on the second screen.
 verified: "2026-12-18"
-updated: "2026-12-18"
+updated: "2026-12-14"
 added: "2026-12-18"
-oses: ["windows"]
+oses:
+  - windows
+release: v0.2.0
+download: https://github.com/mstan/windwakerrecomp/releases/tag/v0.2.0
 ---
 
 **Early preview.** The Legend of Zelda: The Wind Waker boots and appears to run well. It still needs a full playthrough and netplay testing.

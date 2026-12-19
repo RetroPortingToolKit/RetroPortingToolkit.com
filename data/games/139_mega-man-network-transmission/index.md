@@ -1,25 +1,32 @@
 ---
-title: "Mega Man Network Transmission"
-kicker: "GameCube"
-tags: ["Widescreen", "Platformer"]
+title: Mega Man Network Transmission
+kicker: GameCube
+tags:
+  - Widescreen
+  - Platformer
 featured: false
-desc: "Jump past enemies and fire the Mega Buster in a wide view of Den Area."
+desc: Jump past enemies and fire the Mega Buster in a wide view of Den Area.
 year: "2026"
-status: "Early preview"
-availability: "Source only"
-provenance: "core"
-platform: "gamecube"
-repo: "https://github.com/mstan/MegaManNetworkTransmissionGCNRecomp"
-group: "GameCube"
+status: Early preview
+availability: Source only
+provenance: core
+platform: gamecube
+repo: https://github.com/mstan/MegaManNetworkTransmissionGCNRecomp
+group: GameCube
 links:
-  - { label: "Project on GitHub", href: "https://github.com/mstan/MegaManNetworkTransmissionGCNRecomp" }
-  - { label: "GameCube announcement", href: "/blog/announcing-gcnllr" }
-cover: "./cover.jpg"
-coverCaption: "MegaMan.EXE fires the Mega Buster in Den Area."
+  - label: Project on GitHub
+    href: https://github.com/mstan/MegaManNetworkTransmissionGCNRecomp
+  - label: GameCube announcement
+    href: /blog/announcing-gcnllr
+cover: ./cover.jpg
+coverCaption: MegaMan.EXE fires the Mega Buster in Den Area.
 verified: "2026-12-18"
-updated: "2026-12-18"
+updated: "2026-12-17"
 added: "2026-12-18"
-oses: ["windows"]
+oses:
+  - windows
+release: v0.1.0
+download: https://github.com/mstan/MegaManNetworkTransmissionGCNRecomp/releases/tag/v0.1.0
 ---
 
 **Early preview.** Mega Man Network Transmission boots and appears to run well. It still needs a full playthrough and netplay testing.
