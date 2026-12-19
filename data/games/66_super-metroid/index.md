@@ -12,11 +12,11 @@ platform: super-nintendo
 repo: https://github.com/mstan/SuperMetroidRecomp
 group: Super Nintendo
 verified: "2026-08-20"
-updated: "2026-12-16"
+updated: "2026-12-19"
 added: "2026-06-08"
 cover: ./boxart.webp
-release: v0.4.19
-download: https://github.com/mstan/SuperMetroidRecomp/releases/tag/v0.4.19
+release: v0.4.20
+download: https://github.com/mstan/SuperMetroidRecomp/releases/tag/v0.4.20
 oses:
   - windows
 ---
