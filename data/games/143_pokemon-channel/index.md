@@ -1,25 +1,33 @@
 ---
-title: "Pokémon Channel"
-kicker: "GameCube"
-tags: ["e-Reader", "GBA link", "Widescreen"]
+title: Pokémon Channel
+kicker: GameCube
+tags:
+  - e-Reader
+  - GBA link
+  - Widescreen
 featured: false
-desc: "Watch TV with Pikachu and bring scanned e-Reader cards into Smeargle Paint."
+desc: Watch TV with Pikachu and bring scanned e-Reader cards into Smeargle Paint.
 year: "2026"
-status: "Early preview"
-availability: "Source only"
-provenance: "core"
-platform: "gamecube"
-repo: "https://github.com/mstan/PokemonChannelGCNRecomp"
-group: "GameCube"
+status: Early preview
+availability: Source only
+provenance: core
+platform: gamecube
+repo: https://github.com/mstan/PokemonChannelGCNRecomp
+group: GameCube
 links:
-  - { label: "Project on GitHub", href: "https://github.com/mstan/PokemonChannelGCNRecomp" }
-  - { label: "GameCube announcement", href: "/blog/announcing-gcnllr" }
-cover: "./cover.jpg"
-coverCaption: "Pikachu in the room in Pokémon Channel."
+  - label: Project on GitHub
+    href: https://github.com/mstan/PokemonChannelGCNRecomp
+  - label: GameCube announcement
+    href: /blog/announcing-gcnllr
+cover: ./cover.jpg
+coverCaption: Pikachu in the room in Pokémon Channel.
 verified: "2026-12-18"
-updated: "2026-12-18"
+updated: "2026-12-16"
 added: "2026-12-18"
-oses: ["windows"]
+oses:
+  - windows
+release: v0.1.0
+download: https://github.com/mstan/PokemonChannelGCNRecomp/releases/tag/v0.1.0
 ---
 
 **Early preview.** Pokémon Channel boots and appears to run well. It still needs a full playthrough and netplay testing.
