@@ -5,7 +5,7 @@ sectionTitle: "Shared cores"
 pageType: "concept"
 tags: ["Shared cores", "Architecture", "RetroPortingToolKit"]
 order: 2.5
-updated: "2026-12-11"
+updated: "2026-12-18"
 ---
 
 A shared core is one job, done once, that many recompilers use. Instead of each console's recompiler carrying its own copy of save files, controller handling or a 68000 decoder, they all pull in the same repository as a git submodule. A fix lands in one place, and every console that uses that core gets it.
@@ -62,11 +62,11 @@ They fall into two groups. Feature cores do work every console needs. Processor 
 | [GameCube/Wii hardware: gc-wii-core](/docs/cores/gc-wii-core) | GameCube and Wii |
 | [GameCube/Wii audio chip: gc-dsp-core](/docs/cores/gc-dsp-core) | GameCube and Wii |
 
-GameCube, Wii U, 3DS, 3DO and 32X recompilers are in development and have no public release yet.
+Wii U, 3DS, 3DO and 32X recompilers are in development and have no public release yet.
 
 ## Which console uses which core?
 
-**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+**Last updated: 2026-12-18.** GameCube checked December 18. Other systems checked December 11.
 
 Each public recompiler pins the cores below as submodules. A recompiler built on another one, such as the Sega CD on the Genesis or the Sony ZN-2 on PlayStation, also gets everything its base pulls in.
 
@@ -78,6 +78,7 @@ Each public recompiler pins the cores below as submodules. A recompiler built on
 | [gbcllr](https://github.com/mstan/gbcllr) | Game Boy, Game Boy Color | Mods, Saves, Diagnostics |
 | [gbarecomp](https://github.com/mstan/gbarecomp) | Game Boy Advance | ARM, Mods, Saves, Sound output, Controls, Diagnostics, Picture |
 | [ndsrecomp](https://github.com/RetroPortingToolKit/ndsrecomp) | Nintendo DS | ARM, Mods, Saves, Sound output, Controls, Diagnostics |
+| [gcnllr](https://github.com/mstan/gcnllr) | Nintendo GameCube | PowerPC, GameCube/Wii hardware, GameCube/Wii audio chip, Discs, Mods, Saves, Sound output, Controls, Diagnostics, Picture |
 | [wiillr](https://github.com/mstan/wiillr) | Wii | PowerPC, GameCube/Wii hardware, GameCube/Wii audio chip, ARM, Saves, Controls, Diagnostics |
 | [smsggrecomp](https://github.com/mstan/smsggrecomp) | Master System, Game Gear | Z80, Sega sound chip, Mods, Saves, Sound output, Controls, Diagnostics, Picture |
 | [segagenesisrecomp](https://github.com/mstan/segagenesisrecomp) | Genesis | 68000, Z80, Sega sound chip, Mods, Saves, Sound output, Controls, Diagnostics, Picture |

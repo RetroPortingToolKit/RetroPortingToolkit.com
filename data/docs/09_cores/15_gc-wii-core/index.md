@@ -3,7 +3,7 @@ title: "GameCube/Wii hardware: gc-wii-core"
 summary: "The shared machine and device code for GameCube and Wii low-level recompilation."
 pageType: "reference"
 tags: ["Cores", "GameCube", "Wii"]
-updated: "2026-12-11"
+updated: "2026-12-18"
 repos:
   - "https://github.com/RetroPortingToolKit/gc-wii-core"
 ---
@@ -16,12 +16,12 @@ It was extracted from the GameCube recompiler, and the original runtime sources 
 
 ## Who uses it
 
-**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+**Last updated: 2026-12-18.** GameCube checked December 18. Other systems checked December 11.
 
 | Recompiler | Console |
 |---|---|
+| [gcnllr](https://github.com/mstan/gcnllr) | Nintendo GameCube |
 | [wiillr](https://github.com/mstan/wiillr) | Nintendo Wii |
-These consoles have recompilers that are in development and have no public release yet: GameCube. They use this core too.
 
 This core pulls in `gc-dsp-core` as a submodule.
 

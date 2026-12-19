@@ -3,7 +3,7 @@ title: "Diagnostics: recomp-diagnostics-core"
 summary: "The shared library for debugging connections and replay recording."
 pageType: "reference"
 tags: ["Cores", "Diagnostics", "Replay"]
-updated: "2026-12-11"
+updated: "2026-12-18"
 repos:
   - "https://github.com/RetroPortingToolKit/recomp-diagnostics-core"
 ---
@@ -16,7 +16,7 @@ Before this core existed, each recompiler carried its own copy of the debug serv
 
 ## Who uses it
 
-**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+**Last updated: 2026-12-18.** GameCube checked December 18. Other systems checked December 11.
 
 | Recompiler | Console |
 |---|---|
@@ -33,10 +33,11 @@ Before this core existed, each recompiler carried its own copy of the debug serv
 | [pspllr](https://github.com/mstan/pspllr) | PlayStation Portable |
 | [xboxllr](https://github.com/mstan/xboxllr) | original Xbox |
 | [saturnllr](https://github.com/mstan/saturnllr) | Sega Saturn |
+| [gcnllr](https://github.com/mstan/gcnllr) | Nintendo GameCube |
 | [wiillr](https://github.com/mstan/wiillr) | Nintendo Wii |
 
 segacdrecomp gets it through segagenesisrecomp, and [zn2llr](https://github.com/mstan/zn2llr) gets it through psxrecomp.
-These consoles have recompilers that are in development and have no public release yet: GameCube, 3DS, PS Vita, 3DO. They use this core too.
+These consoles have recompilers that are in development and have no public release yet: 3DS, PS Vita, 3DO. They use this core too.
 
 
 ## What it does not do

@@ -3,7 +3,7 @@ title: "GameCube/Wii audio chip: gc-dsp-core"
 summary: "The shared interpreter and static translation support for the GameCube and Wii audio DSP."
 pageType: "reference"
 tags: ["Cores", "GameCube", "Wii", "Audio"]
-updated: "2026-12-11"
+updated: "2026-12-18"
 repos:
   - "https://github.com/RetroPortingToolKit/gc-dsp-core"
 ---
@@ -16,9 +16,9 @@ It was extracted from the GameCube recompiler without source changes. Moving it 
 
 ## Who uses it
 
-**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+**Last updated: 2026-12-18.** GameCube checked December 18. Other systems checked December 11.
 
-Public use goes through [gc-wii-core](https://github.com/RetroPortingToolKit/gc-wii-core), which pins this core as a submodule. That means [wiillr](https://github.com/mstan/wiillr) gets it too. So does the GameCube recompiler, which is in development and has no public release yet.
+Public use goes through [gc-wii-core](https://github.com/RetroPortingToolKit/gc-wii-core), which pins this core as a submodule. Both [gcnllr](/docs/platforms/gamecube) and [wiillr](/docs/platforms/wii) use it through that shared core.
 
 ## Limits
 

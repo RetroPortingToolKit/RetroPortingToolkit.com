@@ -3,7 +3,7 @@ title: "Sound output: recomp-audio-core"
 summary: "The shared library that turns a console's sound samples into smooth audio for the speakers."
 pageType: "reference"
 tags: ["Cores", "Audio"]
-updated: "2026-12-11"
+updated: "2026-12-18"
 repos:
   - "https://github.com/RetroPortingToolKit/recomp-audio-core"
 ---
@@ -16,7 +16,7 @@ Before this core existed, each recompiler carried its own copy of the audio outp
 
 ## Who uses it
 
-**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+**Last updated: 2026-12-18.** GameCube checked December 18. Other systems checked December 11.
 
 | Recompiler | Console |
 |---|---|
@@ -25,10 +25,11 @@ Before this core existed, each recompiler carried its own copy of the audio outp
 | [smsggrecomp](https://github.com/mstan/smsggrecomp) | Sega Master System / Game Gear |
 | [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp) | Sony PlayStation |
 | [gbarecomp](https://github.com/mstan/gbarecomp) | Game Boy Advance |
+| [gcnllr](https://github.com/mstan/gcnllr) | Nintendo GameCube |
 | [ndsrecomp](https://github.com/RetroPortingToolKit/ndsrecomp) | Nintendo DS |
 
 segacdrecomp gets it through segagenesisrecomp, and [zn2llr](https://github.com/mstan/zn2llr) gets it through psxrecomp.
-These consoles have recompilers that are in development and have no public release yet: GameCube, Wii U, 3DS, PS Vita. They use this core too.
+These consoles have recompilers that are in development and have no public release yet: Wii U, 3DS, PS Vita. They use this core too.
 
 
 ## What it does not do

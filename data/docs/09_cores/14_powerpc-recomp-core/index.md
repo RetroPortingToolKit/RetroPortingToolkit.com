@@ -3,7 +3,7 @@ title: "PowerPC: powerpc-recomp-core"
 summary: "The shared PowerPC decoder, CPU rules and C emitter for GameCube and Wii recompilers."
 pageType: "reference"
 tags: ["Cores", "CPU", "PowerPC"]
-updated: "2026-12-11"
+updated: "2026-12-18"
 repos:
   - "https://github.com/RetroPortingToolKit/powerpc-recomp-core"
 ---
@@ -16,13 +16,14 @@ Before this core existed, each recompiler carried its own copy of the PowerPC co
 
 ## Who uses it
 
-**Last updated: 2026-12-11.** Read from each recompiler's `.gitmodules` on that date.
+**Last updated: 2026-12-18.** GameCube checked December 18. Other systems checked December 11.
 
 | Recompiler | Console |
 |---|---|
+| [gcnllr](https://github.com/mstan/gcnllr) | Nintendo GameCube |
 | [wiillr](https://github.com/mstan/wiillr) | Nintendo Wii |
-These consoles have recompilers that are in development and have no public release yet: GameCube, Wii U. They use this core too.
 
+The Wii U recompiler also uses this core and is still in development.
 
 ## Limits
 

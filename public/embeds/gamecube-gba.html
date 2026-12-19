@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameCube and Game Boy Advance projects and shared cores</title>
+<style>body{margin:0}</style>
+</head>
+<body>
+<div id="gc-gba-eco" role="group" aria-label="Game Boy Advance and GameCube projects"><style>
+#gc-gba-eco *{box-sizing:border-box;min-width:0}
+#gc-gba-eco a{box-shadow:none;text-decoration:none}
+#gc-gba-eco .ph{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 2px 8px;font-size:13px;color:var(--e-mute)}
+#gc-gba-eco .ph strong{font:700 21px/1.1 var(--display,sans-serif);color:var(--e-ink)}
+#gc-gba-eco .tiles{display:grid;gap:6px}
+#gc-gba-eco .tile{display:flex;align-items:center;gap:8px;min-height:40px;padding:7px 10px;border-radius:8px;background:var(--e-bg);border:1px solid var(--e-line);
+ color:var(--e-ink);font-size:14px;line-height:1.2;box-shadow:0 1px 2px rgba(8,11,20,.05);
+ opacity:0;transform:translateY(10px) scale(.96);transition:opacity .22s,transform .22s,border-color .15s,box-shadow .15s}
+#gc-gba-eco .tile i{flex:none;width:7px;height:7px;border-radius:2px;background:var(--c)}
+#gc-gba-eco .sys{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;min-height:48px;padding:5px 9px;border-radius:8px;
+ background:var(--e-bg);border:1px solid var(--e-line);color:var(--e-ink);transition:background .18s,border-color .18s,opacity .25s,transform .18s,color .18s}
+#gc-gba-eco .sys .n{font:600 15px/1.1 var(--display,sans-serif);white-space:nowrap}
+#gc-gba-eco .sys .k{font:500 10.5px/1 var(--mono,monospace);color:var(--e-mute);margin-top:3px;transition:color .18s}
+#gc-gba-eco .core{display:flex;align-items:center;min-height:34px;padding:6px 10px;border-radius:8px;background:var(--e-bg);border:1px solid var(--e-line);
+ color:var(--e-ink);font:500 13.5px/1.1 var(--body,sans-serif);transition:background .18s,border-color .18s,opacity .25s,color .18s,box-shadow .18s}
+#gc-gba-eco .ph .eng{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;border:1px solid var(--e-line);background:var(--e-bg);color:var(--e-ink);font:500 12px/1 var(--mono,monospace)}
+#gc-gba-eco .ph .x{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--e-line);background:var(--e-bg);color:var(--e-ink);font-size:16px;line-height:1}
+#gc-gba-eco .tile .r{margin-left:auto;color:var(--e-mute);font-size:12px;opacity:0;transition:opacity .15s}
+
+#gc-gba-eco{--e-bg:#fff;--e-panel:#eef1f6;--e-line:#d1d9e4;--e-ink:#15191f;--e-mute:#4d5867;--gba:#027565;--gc:#6043c2;position:relative;isolation:isolate;box-sizing:border-box;padding:16px clamp(8px,2vw,20px);border:1px solid var(--e-line);background:var(--e-panel);border-radius:14px;color:var(--e-ink);font:400 15px/1.4 system-ui,sans-serif;text-align:left}
+@media(prefers-color-scheme:dark){#gc-gba-eco{--e-bg:#202736;--e-panel:#141a26;--e-line:#404b5c;--e-ink:#f4f6fc;--e-mute:#c3cddd;--gba:#4cdec0;--gc:#b4a2ff}}
+#gc-gba-eco .gba{--c:var(--gba)}
+#gc-gba-eco .gc{--c:var(--gc)}
+#gc-gba-eco .hint{margin:0 4px 14px;color:var(--e-mute);font:400 14px/1.45 system-ui,sans-serif}
+#gc-gba-eco .sysrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#gc-gba-eco button{appearance:none;text-transform:none;letter-spacing:normal;margin:0;cursor:pointer;box-shadow:none}
+#gc-gba-eco .sys{border:2px solid var(--c);width:100%;gap:4px;padding:10px 2px}
+#gc-gba-eco .sys .n{font:700 clamp(13px,3.5vw,17px)/1.15 system-ui,sans-serif;color:var(--c);text-align:center;white-space:normal}
+#gc-gba-eco .sys .k{margin:0;font:500 12px/1.3 ui-monospace,monospace}
+#gc-gba-eco .stage{position:relative;padding-top:20px}
+#gc-gba-eco .w{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible;pointer-events:none;margin:0}
+#gc-gba-eco .w path{fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.75;transition:opacity .15s}
+#gc-gba-eco .w path.lit{opacity:1;stroke-width:2.6}
+#gc-gba-eco .w path.dim{opacity:.09}
+#gc-gba-eco .core{position:relative;justify-content:center;width:min(150px,59%);text-align:center;min-height:36px;padding:5px 3px;margin:0 auto 5px;font:600 13px/1.15 system-ui,sans-serif}
+#gc-gba-eco .core:last-of-type{margin-bottom:0}
+#gc-gba-eco .sys.act,#gc-gba-eco .core.act,#gc-gba-eco .lit.core{border-color:var(--c,var(--e-ink));box-shadow:inset 0 -3px var(--c,var(--e-ink))}
+#gc-gba-eco .dim.core,#gc-gba-eco .dim.sys{color:var(--e-mute);border-color:var(--e-line)}
+#gc-gba-eco .pop{position:absolute;top:5px;left:0;width:100%;z-index:3;background:var(--e-panel);border:1px solid var(--e-line);border-radius:12px;padding:12px;box-shadow:0 14px 36px -9px #080b1438;max-height:min(590px,62vh);overflow-y:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+#gc-gba-eco .pop[hidden]{display:none}
+#gc-gba-eco .pop.preview.coreinfo{pointer-events:none}
+#gc-gba-eco .pop.coreinfo{width:min(100%,435px);left:50%;transform:translateX(-50%);background:var(--e-bg)}
+#gc-gba-eco .ph{padding-right:28px}
+#gc-gba-eco .ph .x{position:absolute;right:8px;top:8px;padding:0}
+#gc-gba-eco .ph .eng{white-space:normal}
+#gc-gba-eco .tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+#gc-gba-eco .tile{opacity:1;transform:none;overflow-wrap:anywhere}
+#gc-gba-eco .tile:hover,#gc-gba-eco .eng:hover{border-color:var(--c,var(--e-ink))}
+#gc-gba-eco .tile .r{opacity:1}
+#gc-gba-eco .note{margin:0;color:var(--e-mute);font:400 14px/1.45 system-ui,sans-serif}
+#gc-gba-eco a:focus-visible,#gc-gba-eco button:focus-visible{outline:3px solid var(--e-ink);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#gc-gba-eco *{transition:none!important}}
+
+</style>
+<p class="hint">Choose a system to see its projects or a core to see what it does. The two engines share nine cores. Click or tap to keep a selection open.</p>
+<div class="sysrow">
+<button type="button" class="sys gba" data-s="gba" data-panel="gba" aria-expanded="false" aria-controls="gc-gba-eco-gba"><span class="n">Game Boy Advance</span><span class="k">13 projects</span></button>
+<button type="button" class="sys gc" data-s="gc" data-panel="gc" aria-expanded="false" aria-controls="gc-gba-eco-gc"><span class="n">GameCube</span><span class="k">12 games</span></button>
+</div><div class="stage"><svg class="w" aria-hidden="true" focusable="false"></svg>
+<button type="button" class="core" data-c="arm" data-panel="arm" aria-expanded="false" aria-controls="gc-gba-eco-arm" aria-label="ARM, Game Boy Advance">ARM</button>
+<button type="button" class="core" data-c="ui" data-panel="ui" aria-expanded="false" aria-controls="gc-gba-eco-ui" aria-label="UI, Game Boy Advance and GameCube">UI</button>
+<button type="button" class="core" data-c="net" data-panel="net" aria-expanded="false" aria-controls="gc-gba-eco-net" aria-label="Netplay, Game Boy Advance and GameCube">Netplay</button>
+<button type="button" class="core" data-c="rb" data-panel="rb" aria-expanded="false" aria-controls="gc-gba-eco-rb" aria-label="Rollback, Game Boy Advance and GameCube">Rollback</button>
+<button type="button" class="core" data-c="mod" data-panel="mod" aria-expanded="false" aria-controls="gc-gba-eco-mod" aria-label="Mods, Game Boy Advance and GameCube">Mods</button>
+<button type="button" class="core" data-c="save" data-panel="save" aria-expanded="false" aria-controls="gc-gba-eco-save" aria-label="Saves, Game Boy Advance and GameCube">Saves</button>
+<button type="button" class="core" data-c="input" data-panel="input" aria-expanded="false" aria-controls="gc-gba-eco-input" aria-label="Input, Game Boy Advance and GameCube">Input</button>
+<button type="button" class="core" data-c="audio" data-panel="audio" aria-expanded="false" aria-controls="gc-gba-eco-audio" aria-label="Audio, Game Boy Advance and GameCube">Audio</button>
+<button type="button" class="core" data-c="pres" data-panel="pres" aria-expanded="false" aria-controls="gc-gba-eco-pres" aria-label="Presentation, Game Boy Advance and GameCube">Presentation</button>
+<button type="button" class="core" data-c="diag" data-panel="diag" aria-expanded="false" aria-controls="gc-gba-eco-diag" aria-label="Diagnostics, Game Boy Advance and GameCube">Diagnostics</button>
+<button type="button" class="core" data-c="image" data-panel="image" aria-expanded="false" aria-controls="gc-gba-eco-image" aria-label="Disc images, GameCube">Disc images</button>
+<button type="button" class="core" data-c="comp" data-panel="comp" aria-expanded="false" aria-controls="gc-gba-eco-comp" aria-label="Compression, GameCube">Compression</button>
+<button type="button" class="core" data-c="ppc" data-panel="ppc" aria-expanded="false" aria-controls="gc-gba-eco-ppc" aria-label="PowerPC, GameCube">PowerPC</button>
+<button type="button" class="core" data-c="gcw" data-panel="gcw" aria-expanded="false" aria-controls="gc-gba-eco-gcw" aria-label="GC/Wii hardware, GameCube">GC/Wii hardware</button>
+<button type="button" class="core" data-c="dsp" data-panel="dsp" aria-expanded="false" aria-controls="gc-gba-eco-dsp" aria-label="GC/Wii DSP, GameCube">GC/Wii DSP</button>
+<div id="gc-gba-eco-gba" class="pop gba" role="region" aria-label="Game Boy Advance projects" hidden><div class="ph"><strong>Game Boy Advance</strong><a class="eng" href="https://github.com/mstan/gbarecomp" target="_blank" rel="noopener">gbarecomp<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><div class="tiles"><a class="tile" href="https://github.com/mstan/MinishCapRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>The Minish Cap</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/FireRedLeafGreenRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Pokémon FireRed &amp; LeafGreen</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/RubySapphireRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Pokémon Ruby &amp; Sapphire</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/EmeraldRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Pokémon Emerald</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/MegaManZeroRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Mega Man Zero</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/MarioKartSuperCircuitRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Mario Kart: Super Circuit</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/SuperMarioAdvance2Recomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Super Mario Advance 2</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/SuperMarioAdvance4Recomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Super Mario Advance 4</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/WarioWareTwistedRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>WarioWare: Twisted!</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/DragonBallZLegacyOfGokuRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>DBZ: Legacy of Goku</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/DragonBallZLegacyofGokuIIRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>DBZ: Legacy of Goku II</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/DragonBallZBuusFuryRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>DBZ: Buu&#x27;s Fury</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/ShrekGBAVideoRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Shrek (GBA Video)</span><span class="r" aria-hidden="true">↗</span></a></div></div>
+<div id="gc-gba-eco-gc" class="pop gc" role="region" aria-label="GameCube projects" hidden><div class="ph"><strong>GameCube</strong><a class="eng" href="https://github.com/mstan/gcnllr" target="_blank" rel="noopener">gcnllr<span class="r" aria-hidden="true">↗</span></a><a class="eng" href="https://github.com/mstan/gamecube-menu-recomp" target="_blank" rel="noopener">GameCube Menu<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><div class="tiles"><a class="tile" href="https://github.com/mstan/windwakerrecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>The Legend of Zelda: The Wind Waker</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/FourSwordsAdventuresRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>The Legend of Zelda: Four Swords Adventures</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/LuigisMansionRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Luigi’s Mansion</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/MarioKartDoubleDashRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Mario Kart: Double Dash!!</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/MegaManNetworkTransmissionGCNRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Mega Man Network Transmission</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/MegamanXCommandMissionGCNRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Mega Man X: Command Mission</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/MetroidPrime2EchoesGCNRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Metroid Prime 2: Echoes</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/MetroidPrimeGCNRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Metroid Prime</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/PokemonChannelGCNRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Pokémon Channel</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/PokemonColosseumGCNRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Pokémon Colosseum</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/SuperMarioSunshineRecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Super Mario Sunshine</span><span class="r" aria-hidden="true">↗</span></a><a class="tile" href="https://github.com/mstan/meleerecomp" target="_blank" rel="noopener"><i aria-hidden="true"></i><span>Super Smash Bros. Melee</span><span class="r" aria-hidden="true">↗</span></a></div></div>
+<div id="gc-gba-eco-arm" class="pop coreinfo" role="region" aria-label="ARM details" hidden><div class="ph"><strong>ARM</strong><a class="eng" href="https://github.com/RetroPortingToolKit/arm-recomp-core" target="_blank" rel="noopener">arm-recomp-core<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><p class="note">ARM and Thumb recompiler. Used by Game Boy Advance.</p></div>
+<div id="gc-gba-eco-ui" class="pop coreinfo" role="region" aria-label="UI details" hidden><div class="ph"><strong>UI</strong><a class="eng" href="https://github.com/RetroPortingToolKit/recomp-ui" target="_blank" rel="noopener">recomp-ui<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><p class="note">Launcher and in-game menus. Used by Game Boy Advance and GameCube.</p></div>
+<div id="gc-gba-eco-net" class="pop coreinfo" role="region" aria-label="Netplay details" hidden><div class="ph"><strong>Netplay</strong><a class="eng" href="https://github.com/RetroPortingToolKit/recomp-net" target="_blank" rel="noopener">recomp-net<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><p class="note">Online play. Used by Game Boy Advance and GameCube.</p></div>
+<div id="gc-gba-eco-rb" class="pop coreinfo" role="region" aria-label="Rollback details" hidden><div class="ph"><strong>Rollback</strong><a class="eng" href="https://github.com/RetroPortingToolKit/rbengine" target="_blank" rel="noopener">rbengine<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><p class="note">Rollback netcode. Used by Game Boy Advance and GameCube.</p></div>
+<div id="gc-gba-eco-mod" class="pop coreinfo" role="region" aria-label="Mods details" hidden><div class="ph"><strong>Mods</strong><a class="eng" href="https://github.com/RetroPortingToolKit/recomp-mod-core" target="_blank" rel="noopener">recomp-mod-core<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><p class="note">Guarded runtime mods. Used by Game Boy Advance and GameCube.</p></div>
+<div id="gc-gba-eco-save" class="pop coreinfo" role="region" aria-label="Saves details" hidden><div class="ph"><strong>Saves</strong><a class="eng" href="https://github.com/RetroPortingToolKit/recomp-persistence-core" target="_blank" rel="noopener">recomp-persistence-core<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><p class="note">Native saves and snapshots. Used by Game Boy Advance and GameCube.</p></div>
+<div id="gc-gba-eco-input" class="pop coreinfo" role="region" aria-label="Input details" hidden><div class="ph"><strong>Input</strong><a class="eng" href="https://github.com/RetroPortingToolKit/recomp-input-core" target="_blank" rel="noopener">recomp-input-core<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><p class="note">Controllers and remapping. Used by Game Boy Advance and GameCube.</p></div>
+<div id="gc-gba-eco-audio" class="pop coreinfo" role="region" aria-label="Audio details" hidden><div class="ph"><strong>Audio</strong><a class="eng" href="https://github.com/RetroPortingToolKit/recomp-audio-core" target="_blank" rel="noopener">recomp-audio-core<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><p class="note">Audio output. Used by Game Boy Advance and GameCube.</p></div>
+<div id="gc-gba-eco-pres" class="pop coreinfo" role="region" aria-label="Presentation details" hidden><div class="ph"><strong>Presentation</strong><a class="eng" href="https://github.com/RetroPortingToolKit/recomp-presentation-core" target="_blank" rel="noopener">recomp-presentation-core<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><p class="note">Scaling, capture and pacing. Used by Game Boy Advance and GameCube.</p></div>
+<div id="gc-gba-eco-diag" class="pop coreinfo" role="region" aria-label="Diagnostics details" hidden><div class="ph"><strong>Diagnostics</strong><a class="eng" href="https://github.com/RetroPortingToolKit/recomp-diagnostics-core" target="_blank" rel="noopener">recomp-diagnostics-core<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><p class="note">Debug commands and replays. Used by Game Boy Advance and GameCube.</p></div>
+<div id="gc-gba-eco-image" class="pop coreinfo" role="region" aria-label="Disc images details" hidden><div class="ph"><strong>Disc images</strong><a class="eng" href="https://github.com/RetroPortingToolKit/recomp-image-core" target="_blank" rel="noopener">recomp-image-core<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><p class="note">CD and disc image readers. Used by GameCube.</p></div>
+<div id="gc-gba-eco-comp" class="pop coreinfo" role="region" aria-label="Compression details" hidden><div class="ph"><strong>Compression</strong><a class="eng" href="https://github.com/RetroPortingToolKit/recomp-compression-core" target="_blank" rel="noopener">recomp-compression-core<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><p class="note">Game data codecs such as Yaz0, LZ, Kosinski and Nemesis. Used by GameCube.</p></div>
+<div id="gc-gba-eco-ppc" class="pop coreinfo" role="region" aria-label="PowerPC details" hidden><div class="ph"><strong>PowerPC</strong><a class="eng" href="https://github.com/RetroPortingToolKit/powerpc-recomp-core" target="_blank" rel="noopener">powerpc-recomp-core<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><p class="note">PowerPC recompiler. Used by GameCube.</p></div>
+<div id="gc-gba-eco-gcw" class="pop coreinfo" role="region" aria-label="GC/Wii hardware details" hidden><div class="ph"><strong>GC/Wii hardware</strong><a class="eng" href="https://github.com/RetroPortingToolKit/gc-wii-core" target="_blank" rel="noopener">gc-wii-core<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><p class="note">GameCube and Wii machine services. Used by GameCube.</p></div>
+<div id="gc-gba-eco-dsp" class="pop coreinfo" role="region" aria-label="GC/Wii DSP details" hidden><div class="ph"><strong>GC/Wii DSP</strong><a class="eng" href="https://github.com/RetroPortingToolKit/gc-dsp-core" target="_blank" rel="noopener">gc-dsp-core<span class="r" aria-hidden="true">↗</span></a><button type="button" class="x" aria-label="Close details">×</button></div><p class="note">GameCube and Wii audio DSP. Used by GameCube.</p></div>
+</div><script>
+(()=>{
+const root=document.getElementById('gc-gba-eco');
+if(!root||root.dataset.ready)return;
+root.dataset.ready='1';
+const deps={"gba": ["arm", "audio", "diag", "input", "mod", "net", "pres", "rb", "save", "ui"], "gc": ["audio", "comp", "diag", "dsp", "gcw", "image", "input", "mod", "net", "ppc", "pres", "rb", "save", "ui"]},stage=root.querySelector('.stage'),svg=stage.querySelector('svg');
+const sys=[...root.querySelectorAll('.sys')],cores=[...root.querySelectorAll('.core')],chips=[...sys,...cores];
+const panel=b=>root.querySelector('#gc-gba-eco-'+b.dataset.panel);
+let active=null,pin=null,timer=0,silent=false;
+function box(el){
+ const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();
+ return {x:r.left-s.left+r.width/2,y:r.top-s.top+r.height/2,w:r.width};
+}
+function wire(s,c){
+ const a=box(s),b=box(c),side=s===sys[0]?-1:1;
+ const width=stage.clientWidth,x=width*(side<0 ? .074 : .926),end=b.x+side*b.w/2;
+ const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+ const start=a.x+side*a.w*.36;
+ p.setAttribute('d','M'+start+' 0 C'+x+' '+b.y*.66+' '+x+' '+b.y+' '+end+' '+b.y);
+ p.setAttribute('class',s.dataset.s);
+ if(active)p.classList.add(active===s||active===c?'lit':'dim');
+ svg.appendChild(p);
+}
+function draw(){
+ svg.replaceChildren();
+ for(const s of sys)for(const c of cores)if(deps[s.dataset.s].includes(c.dataset.c))wire(s,c);
+ if(active&&active.dataset.c){
+   const y=box(active).y,p=panel(active);
+   p.style.top=(y>stage.clientHeight/2?y-p.offsetHeight-24:y+24)+'px';
+ }
+}
+function reset(){
+ clearTimeout(timer);
+ if(active){panel(active).hidden=true;active.setAttribute('aria-expanded','false')}
+ pin=active=null;
+ for(const b of chips){b.classList.remove('dim','act','lit');if(b.dataset.c)b.style.removeProperty('--c')}
+}
+function close(focus=false){
+ const was=active;reset();draw();
+ if(was&&focus){silent=true;was.focus({preventScroll:true});silent=false}
+}
+function show(b,lock){
+ reset();active=b;pin=lock?b:null;
+ b.setAttribute('aria-expanded','true');b.classList.add('act');
+ const p=panel(b);p.hidden=false;p.classList.toggle('preview',!lock);
+ for(const c of cores)if(c!==b){
+   if(b.dataset.s&&deps[b.dataset.s].includes(c.dataset.c)){
+     c.classList.add('lit');c.style.setProperty('--c','var(--'+b.dataset.s+')');
+   }else c.classList.add('dim');
+ }
+ for(const s of sys)if(s!==b)s.classList.add(deps[s.dataset.s].includes(b.dataset.c)?'lit':'dim');
+ draw();
+}
+function later(){if(!pin){clearTimeout(timer);timer=setTimeout(()=>close(),190)}}
+for(const b of chips){
+ const p=panel(b);
+ b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!pin)show(b,false)});
+ b.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')later()});
+ b.addEventListener('focus',()=>{if(!silent&&!pin)show(b,false)});
+ b.addEventListener('blur',later);
+ b.addEventListener('click',e=>{
+   if(pin===b){close();return}
+   show(b,true);
+   if(e.detail===0)p.querySelector('a').focus({preventScroll:true});
+ });
+ p.addEventListener('pointerenter',()=>clearTimeout(timer));
+ p.addEventListener('pointerleave',later);
+ p.addEventListener('focusin',()=>{clearTimeout(timer);pin=b});
+ p.querySelector('.x').addEventListener('click',()=>close(true));
+}
+root.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){e.preventDefault();close(true)}});
+root.addEventListener('focusout',e=>{if(e.relatedTarget&&!root.contains(e.relatedTarget))close()});
+document.addEventListener('click',e=>{if(active&&!root.contains(e.target))close()});
+if(window.ResizeObserver)new ResizeObserver(draw).observe(stage);
+else window.addEventListener('resize',draw);
+draw();
+})();
+</script></div>
+<script>
+  function reportHeight() {
+    const height = Math.ceil(document.body.getBoundingClientRect().height);
+    parent.postMessage({type: "rptk:embed-height", height}, "*");
+  }
+  new ResizeObserver(reportHeight).observe(document.body);
+  window.addEventListener("message", event => {
+    if (event.source === parent && event.data?.type === "rptk:embed-ping") reportHeight();
+  });
+  reportHeight();
+</script>
+</body>
+</html>

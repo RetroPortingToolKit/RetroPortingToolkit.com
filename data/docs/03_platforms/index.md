@@ -4,7 +4,7 @@ summary: "Where each console toolchain stands, which ones are practical today, a
 sectionTitle: "Platforms"
 pageType: "reference"
 tags: ["Platforms"]
-updated: "2026-12-12"
+updated: "2026-12-18"
 ---
 
 These pages explain the console toolchains.
@@ -27,6 +27,7 @@ If you are trying your first port, start with the strongest path.
 - [Master System and Game Gear](/docs/platforms/master-system-game-gear). Experimental Z80 target. Useful for timing work, but not the first place to start.
 - [Nintendo DS](/docs/platforms/nintendo-ds). Early and experimental. Able to run commercial titles, but still needs optimization and refinement.
 - [Original Xbox](/docs/platforms/xbox). Early beta. Two public games and the Dashboard, built on a faithful low-level path with host-native replacements on top.
+- [GameCube](/docs/platforms/gamecube). Twelve early game projects, a standalone Menu and links to native Game Boy Advance programs.
 - [Wii](/docs/platforms/wii). Early. The Wii Menu and Mega Man 9 run, and it does not play arbitrary Wii games.
 - [PSP](/docs/platforms/psp). Immature. One game, Mega Man Maverick Hunter X, plus the system menu.
 - [Sega CD](/docs/platforms/sega-cd). Early. Built on the Genesis recompiler, with Sonic CD as its first game.
