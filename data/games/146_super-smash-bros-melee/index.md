@@ -1,25 +1,33 @@
 ---
-title: "Super Smash Bros. Melee"
-kicker: "GameCube"
-tags: ["Extra fighters", "Bonus stages", "Multiplayer"]
+title: Super Smash Bros. Melee
+kicker: GameCube
+tags:
+  - Extra fighters
+  - Bonus stages
+  - Multiplayer
 featured: false
-desc: "Pick Giga Bowser, Master Hand, Crazy Hand or the Wire Frames and fight on bonus stages."
+desc: Pick Giga Bowser, Master Hand, Crazy Hand or the Wire Frames and fight on bonus stages.
 year: "2026"
-status: "Early preview"
-availability: "Source only"
-provenance: "core"
-platform: "gamecube"
-repo: "https://github.com/mstan/meleerecomp"
-group: "GameCube"
+status: Early preview
+availability: Source only
+provenance: core
+platform: gamecube
+repo: https://github.com/mstan/meleerecomp
+group: GameCube
 links:
-  - { label: "Project on GitHub", href: "https://github.com/mstan/meleerecomp" }
-  - { label: "GameCube announcement", href: "/blog/announcing-gcnllr" }
-cover: "./cover.jpg"
-coverCaption: "Giga Bowser and Master Hand in the expanded roster."
+  - label: Project on GitHub
+    href: https://github.com/mstan/meleerecomp
+  - label: GameCube announcement
+    href: /blog/announcing-gcnllr
+cover: ./cover.jpg
+coverCaption: Giga Bowser and Master Hand in the expanded roster.
 verified: "2026-12-18"
-updated: "2026-12-18"
+updated: "2026-12-12"
 added: "2026-12-18"
-oses: ["windows"]
+oses:
+  - windows
+release: v0.2.0
+download: https://github.com/mstan/meleerecomp/releases/tag/v0.2.0
 ---
 
 **Early preview.** Super Smash Bros. Melee boots and appears to run well. It still needs a full playthrough and netplay testing.
