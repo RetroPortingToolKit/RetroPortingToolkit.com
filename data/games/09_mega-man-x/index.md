@@ -1,27 +1,33 @@
 ---
-title: "Mega Man X"
-kicker: "Super Nintendo"
-tags: ["Widescreen", "MSU-1"]
+title: Mega Man X
+kicker: Super Nintendo
+tags:
+  - Widescreen
+  - MSU-1
 featured: true
-desc: "A mature SNESRecomp release you can play start to finish, with widescreen and MSU-1 music support."
+desc: A mature SNESRecomp release you can play start to finish, with widescreen and MSU-1 music support.
 year: "2026"
-status: "Released"
-availability: "Public build"
-provenance: "core"
-platform: "super-nintendo"
-repo: "https://github.com/mstan/MegaManXSNESRecomp"
-group: "Super Nintendo"
+status: Released
+availability: Public build
+provenance: core
+platform: super-nintendo
+repo: https://github.com/mstan/MegaManXSNESRecomp
+group: Super Nintendo
 links:
-  - { label: "Megaman X: Recompiled Release (1379.tech)", href: "https://1379.tech/megaman-x-recompiled-v1-0-0-release/" }
-  - { label: "Watch: Mega Man X Recomp is out now", href: "/blog/video-mega-man-x-out-now" }
-cover: "./mmx-wide.webp"
-videoUrl: "https://www.youtube.com/watch?v=XRwKZ0_8u-c"
+  - label: "Megaman X: Recompiled Release (1379.tech)"
+    href: https://1379.tech/megaman-x-recompiled-v1-0-0-release/
+  - label: "Watch: Mega Man X Recomp is out now"
+    href: /blog/video-mega-man-x-out-now
+cover: ./mmx-wide.webp
+videoUrl: https://www.youtube.com/watch?v=XRwKZ0_8u-c
 verified: "2026-08-18"
-updated: "2026-12-09"
+updated: "2026-12-19"
 added: "2026-05-22"
-release: "v2.4.17"
-download: "https://github.com/mstan/MegaManXSNESRecomp/releases/tag/v2.4.17"
-oses: ["windows"]
+release: v2.4.19
+download: https://github.com/mstan/MegaManXSNESRecomp/releases/tag/v2.4.19
+oses:
+  - windows
+  - linux
 ---
 
 Mega Man X was one of the early [SNESRecomp](/hardware/super-nintendo) titles, and it has been kept up alongside the framework.
