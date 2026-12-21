@@ -1,25 +1,28 @@
 ---
-title: "The Legend of Zelda"
-kicker: "NES"
-tags: ["Voxel 3D"]
+title: The Legend of Zelda
+kicker: NES
+tags:
+  - Voxel 3D
 featured: true
-desc: "Hyrule as a native PC game, with experimental 3D renderer work."
+desc: Hyrule as a native PC game, with experimental 3D renderer work.
 year: "2026"
-status: "Released"
-availability: "Public build"
-provenance: "core"
-platform: "nes"
-repo: "https://github.com/mstan/LegendOfZeldaNESRecomp"
-group: "NES"
+status: Released
+availability: Public build
+provenance: core
+platform: nes
+repo: https://github.com/mstan/LegendOfZeldaNESRecomp
+group: NES
 links:
-  - { label: "NESRecomp progress article (1379.tech)", href: "https://1379.tech/nesrecomp-achieves-10-commercial-titles/" }
+  - label: NESRecomp progress article (1379.tech)
+    href: https://1379.tech/nesrecomp-achieves-10-commercial-titles/
 verified: "2026-08-18"
-updated: "2026-12-02"
+updated: "2026-12-21"
 added: "2026-03-15"
-cover: "./voxel-3d.webp"
-release: "v1.12.5"
-download: "https://github.com/mstan/LegendOfZeldaNESRecomp/releases/tag/v1.12.5"
-oses: ["windows"]
+cover: ./voxel-3d.webp
+release: v1.12.6
+download: https://github.com/mstan/LegendOfZeldaNESRecomp/releases/tag/v1.12.6
+oses:
+  - windows
 ---
 
 The Legend of Zelda runs as a native PC game through [NESRecomp](/hardware/nes).
