@@ -1553,5 +1553,40 @@
     ],
     "summary": [],
     "mediaNote": "Imported 1 image. The first is the cover; check the page for any missing artwork."
+  },
+  {
+    "id": "36859f0e3344af78",
+    "repo": "https://github.com/SirL0LL0/Zool_2_Amiga_Recomp",
+    "title": "Zool 2 Amiga Recomp",
+    "description": "Zool 2 (Amiga, Gremlin 1993) statically recompiled to a native Windows program: ECS, AGA and CD32, real 16:9, 24-bit sky, jump button, save states. Bring your own disks.",
+    "owner": "SirL0LL0",
+    "discord": "L0LL0",
+    "path": "data/games/147_zool-2-amiga-recomp/index.md",
+    "url": "/games/zool-2-amiga-recomp",
+    "createdAt": "2026-12-21T17:18:41.088Z",
+    "status": "confirmed",
+    "images": [
+      {
+        "path": "./submission-1.png",
+        "alt": "16:9, world 6"
+      },
+      {
+        "path": "./submission-2.png",
+        "alt": "Zool_2_Amiga_Recomp"
+      },
+      {
+        "path": "./submission-3.png",
+        "alt": "Zool_2_Amiga_Recomp"
+      },
+      {
+        "path": "./submission-4.png",
+        "alt": "Zool_2_Amiga_Recomp"
+      }
+    ],
+    "summary": [
+      "Static recompilation of **Zool 2** (Amiga, Gremlin Graphics 1993) to a native Windows program, with the Amiga custom chips reimplemented in C and a **real 16:9 mode**: the level is wider at the sides, with real scenery, enemies and objects there, not stretched pixels.",
+      "One executable runs four releases of the game (ECS, AGA, AGA Commodore Combat and CD32), recognised from the file you give it.",
+      "**No game files are included.** You need your own copy of the game (see Supported versions). Download the latest build from Releases."
+    ]
   }
 ]
