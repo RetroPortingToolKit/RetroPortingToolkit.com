@@ -1,25 +1,28 @@
 ---
 title: "The Legend of Zelda: The Minish Cap"
-kicker: "Game Boy Advance"
-tags: ["Adaptive widescreen"]
+kicker: Game Boy Advance
+tags:
+  - Adaptive widescreen
 featured: false
-desc: "A GBARecomp preview for The Minish Cap, focused on native play, save states, and adaptive widescreen."
+desc: A GBARecomp preview for The Minish Cap, focused on native play, save states, and adaptive widescreen.
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "game-boy-advance"
-repo: "https://github.com/mstan/MinishCapRecomp"
-group: "Game Boy Advance"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: game-boy-advance
+repo: https://github.com/mstan/MinishCapRecomp
+group: Game Boy Advance
 links:
-  - { label: "Read: GBARecomp launch on 1379.tech", href: "https://1379.tech/expanding-the-recomp-ecosystem-with-gbarecomp/" }
+  - label: "Read: GBARecomp launch on 1379.tech"
+    href: https://1379.tech/expanding-the-recomp-ecosystem-with-gbarecomp/
 verified: "2026-08-18"
-updated: "2026-12-05"
+updated: "2026-12-21"
 added: "2026-05-25"
-cover: "/covers/minish-cap.jpg"
-release: "v0.0.13"
-download: "https://github.com/mstan/MinishCapRecomp/releases/tag/v0.0.13"
-oses: ["windows"]
+cover: /covers/minish-cap.jpg
+release: v0.0.14
+download: https://github.com/mstan/MinishCapRecomp/releases/tag/v0.0.14
+oses:
+  - windows
 ---
 
 The Minish Cap is one of the clearest [GBARecomp](/hardware/game-boy-advance) examples.
