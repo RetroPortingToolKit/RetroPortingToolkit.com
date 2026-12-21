@@ -14,15 +14,15 @@ links:
   - label: Project on GitHub
     href: https://github.com/rages4calm/LagoonSNESRecomp
 added: "2026-10-22"
-updated: "2026-12-20"
+updated: "2026-12-21"
 submissionId: 1a320449459261c8
 draft: false
 creator:
   github: rages4calm
   discord: chrono.trigger
 cover: ./submission-1.png
-release: v0.6.14
-download: https://github.com/rages4calm/LagoonSNESRecomp/releases/tag/v0.6.14
+release: v0.6.15
+download: https://github.com/rages4calm/LagoonSNESRecomp/releases/tag/v0.6.15
 oses:
   - windows
 ---
