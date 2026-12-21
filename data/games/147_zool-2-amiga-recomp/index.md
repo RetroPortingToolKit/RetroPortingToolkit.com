@@ -17,6 +17,10 @@ cover: ./submission-1.png
 added: "2026-12-21"
 updated: "2026-12-21"
 submissionId: 36859f0e3344af78
+release: v1.0
+download: https://github.com/SirL0LL0/Zool_2_Amiga_Recomp/releases/tag/v1.0
+oses:
+  - windows
 ---
 
 Static recompilation of **Zool 2** (Amiga, Gremlin Graphics 1993) to a native Windows program, with the Amiga custom chips reimplemented in C and a **real 16:9 mode**: the level is wider at the sides, with real scenery, enemies and objects there, not stretched pixels.
