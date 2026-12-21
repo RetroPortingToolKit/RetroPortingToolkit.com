@@ -12,13 +12,14 @@ platform: super-nintendo
 repo: https://github.com/mstan/SuperMetroidRecomp
 group: Super Nintendo
 verified: "2026-08-20"
-updated: "2026-12-19"
+updated: "2026-12-21"
 added: "2026-06-08"
 cover: ./boxart.webp
-release: v0.4.20
-download: https://github.com/mstan/SuperMetroidRecomp/releases/tag/v0.4.20
+release: v0.4.21
+download: https://github.com/mstan/SuperMetroidRecomp/releases/tag/v0.4.21
 oses:
   - windows
+  - linux
 ---
 
 Super Metroid has an early [SNESRecomp](/hardware/super-nintendo) build.
