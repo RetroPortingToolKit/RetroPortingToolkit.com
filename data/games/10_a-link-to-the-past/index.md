@@ -1,23 +1,26 @@
 ---
 title: "The Legend of Zelda: A Link to the Past"
-kicker: "Super Nintendo"
-tags: ["Adaptive widescreen", "MSU-1"]
+kicker: Super Nintendo
+tags:
+  - Adaptive widescreen
+  - MSU-1
 featured: false
-desc: "An early SNESRecomp build with adaptive widescreen and MSU-1 music support."
+desc: An early SNESRecomp build with adaptive widescreen and MSU-1 music support.
 year: "2026"
-status: "Partial"
-availability: "Public build"
-provenance: "core"
-platform: "super-nintendo"
-repo: "https://github.com/mstan/ZeldaAlttPSNESRecomp"
-group: "Super Nintendo"
+status: Partial
+availability: Public build
+provenance: core
+platform: super-nintendo
+repo: https://github.com/mstan/ZeldaAlttPSNESRecomp
+group: Super Nintendo
 verified: "2026-08-18"
-updated: "2026-12-09"
+updated: "2026-12-21"
 added: "2026-05-19"
-cover: "./alttp-adaptive.webp"
-release: "v0.6.8"
-download: "https://github.com/mstan/ZeldaAlttPSNESRecomp/releases/tag/v0.6.8"
-oses: ["windows"]
+cover: ./alttp-adaptive.webp
+release: v0.6.9
+download: https://github.com/mstan/ZeldaAlttPSNESRecomp/releases/tag/v0.6.9
+oses:
+  - windows
 ---
 
 A Link to the Past is an early [SNESRecomp](/hardware/super-nintendo) core project. Its standout feature is adaptive widescreen: make the window wider and you see more of Hyrule.
