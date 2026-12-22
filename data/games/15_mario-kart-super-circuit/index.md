@@ -1,23 +1,26 @@
 ---
 title: "Mario Kart: Super Circuit"
-kicker: "Game Boy Advance"
-tags: ["60 FPS", "Adaptive widescreen"]
+kicker: Game Boy Advance
+tags:
+  - 60 FPS
+  - Adaptive widescreen
 featured: false
-desc: "A GBARecomp build with 60 FPS track rendering and adaptive widescreen."
+desc: A GBARecomp build with 60 FPS track rendering and adaptive widescreen.
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "game-boy-advance"
-repo: "https://github.com/mstan/MarioKartSuperCircuitRecomp"
-group: "Game Boy Advance"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: game-boy-advance
+repo: https://github.com/mstan/MarioKartSuperCircuitRecomp
+group: Game Boy Advance
 verified: "2026-08-18"
-updated: "2026-12-05"
+updated: "2026-12-22"
 added: "2026-07-30"
-cover: "./super-circuit-widescreen.webp"
-release: "v0.1.19"
-download: "https://github.com/mstan/MarioKartSuperCircuitRecomp/releases/tag/v0.1.19"
-oses: ["windows"]
+cover: ./super-circuit-widescreen.webp
+release: v0.1.20
+download: https://github.com/mstan/MarioKartSuperCircuitRecomp/releases/tag/v0.1.20
+oses:
+  - windows
 ---
 
 Mario Kart: Super Circuit has unused 60 FPS track-rendering behavior in its own code. That discovery came from antimattur's decompilation work on the game.
