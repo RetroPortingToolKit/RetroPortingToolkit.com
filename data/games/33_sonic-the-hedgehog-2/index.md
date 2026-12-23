@@ -1,25 +1,28 @@
 ---
-title: "Sonic the Hedgehog 2"
-kicker: "Sega Genesis"
-tags: ["Widescreen"]
+title: Sonic the Hedgehog 2
+kicker: Sega Genesis
+tags:
+  - Widescreen
 featured: false
-desc: "Sonic 2 running through SegaGenesisRecomp, with early widescreen and two-player versus work."
+desc: Sonic 2 running through SegaGenesisRecomp, with early widescreen and two-player versus work.
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "sega-genesis"
-repo: "https://github.com/mstan/SonicTheHedgehog2Recomp"
-group: "Sega Genesis"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: sega-genesis
+repo: https://github.com/mstan/SonicTheHedgehog2Recomp
+group: Sega Genesis
 links:
-  - { label: "SegaGenesisRecomp Gets Game #2: Sonic the Hedgehog 2 (1379.tech)", href: "https://1379.tech/segagenesisrecomp-gets-game-2-sonic-the-hedgehog-2/" }
+  - label: "SegaGenesisRecomp Gets Game #2: Sonic the Hedgehog 2 (1379.tech)"
+    href: https://1379.tech/segagenesisrecomp-gets-game-2-sonic-the-hedgehog-2/
 verified: "2026-08-18"
-updated: "2026-12-07"
+updated: "2026-12-23"
 added: "2026-05-05"
-cover: "/data/blog/19_journey-with-ai-and-recompilation/SonicTheHedgehog2Recomp_5jt992tJom.png"
-release: "v1.2.9"
-download: "https://github.com/mstan/SonicTheHedgehog2Recomp/releases/tag/v1.2.9"
-oses: ["windows"]
+cover: /data/blog/19_journey-with-ai-and-recompilation/SonicTheHedgehog2Recomp_5jt992tJom.png
+release: v1.3.1
+download: https://github.com/mstan/SonicTheHedgehog2Recomp/releases/tag/v1.3.1
+oses:
+  - windows
 ---
 
 Sonic the Hedgehog 2 runs through [SegaGenesisRecomp](/hardware/sega-genesis).

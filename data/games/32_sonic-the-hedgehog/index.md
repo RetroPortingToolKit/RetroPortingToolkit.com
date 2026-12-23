@@ -1,25 +1,28 @@
 ---
-title: "Sonic the Hedgehog"
-kicker: "Sega Genesis"
-tags: ["Widescreen"]
+title: Sonic the Hedgehog
+kicker: Sega Genesis
+tags:
+  - Widescreen
 featured: false
-desc: "SegaGenesisRecomp's first public game target, believed playable end to end with experimental widescreen work."
+desc: SegaGenesisRecomp's first public game target, believed playable end to end with experimental widescreen work.
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "sega-genesis"
-repo: "https://github.com/mstan/SonicTheHedgehogRecomp"
-group: "Sega Genesis"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: sega-genesis
+repo: https://github.com/mstan/SonicTheHedgehogRecomp
+group: Sega Genesis
 links:
-  - { label: "segagenesisrecomp + Sonic the Hedgehog tech demo (1379.tech)", href: "https://1379.tech/segagenesisrecomp-sonic-the-hedgehog-tech-demo/" }
+  - label: segagenesisrecomp + Sonic the Hedgehog tech demo (1379.tech)
+    href: https://1379.tech/segagenesisrecomp-sonic-the-hedgehog-tech-demo/
 verified: "2026-08-18"
-updated: "2026-12-05"
+updated: "2026-12-23"
 added: "2026-03-25"
-cover: "/data/blog/19_journey-with-ai-and-recompilation/SonicTheHedgehogRecomp_cJeXxJybYL.png"
-release: "v1.2.5"
-download: "https://github.com/mstan/SonicTheHedgehogRecomp/releases/tag/v1.2.5"
-oses: ["windows"]
+cover: /data/blog/19_journey-with-ai-and-recompilation/SonicTheHedgehogRecomp_cJeXxJybYL.png
+release: v1.3.0
+download: https://github.com/mstan/SonicTheHedgehogRecomp/releases/tag/v1.3.0
+oses:
+  - windows
 ---
 
 Sonic the Hedgehog was the first game brought up on [SegaGenesisRecomp](/hardware/sega-genesis).

@@ -1,25 +1,28 @@
 ---
-title: "Sonic 3 & Knuckles"
-kicker: "Sega Genesis"
-tags: ["Widescreen"]
+title: Sonic 3 & Knuckles
+kicker: Sega Genesis
+tags:
+  - Widescreen
 featured: false
-desc: "Sonic 3, Sonic & Knuckles, and the combined lock-on game through SegaGenesisRecomp."
+desc: Sonic 3, Sonic & Knuckles, and the combined lock-on game through SegaGenesisRecomp.
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "sega-genesis"
-repo: "https://github.com/mstan/Sonic3AndKnucklesRecomp"
-group: "Sega Genesis"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: sega-genesis
+repo: https://github.com/mstan/Sonic3AndKnucklesRecomp
+group: Sega Genesis
 links:
-  - { label: "SegaGenesisRecomp Gets Game #2: Sonic the Hedgehog 2 (1379.tech)", href: "https://1379.tech/segagenesisrecomp-gets-game-2-sonic-the-hedgehog-2/" }
+  - label: "SegaGenesisRecomp Gets Game #2: Sonic the Hedgehog 2 (1379.tech)"
+    href: https://1379.tech/segagenesisrecomp-gets-game-2-sonic-the-hedgehog-2/
 verified: "2026-08-18"
-updated: "2026-12-05"
+updated: "2026-12-23"
 added: "2026-05-29"
-cover: "./boxart.webp"
-release: "v0.8.24"
-download: "https://github.com/mstan/Sonic3AndKnucklesRecomp/releases/tag/v0.8.24"
-oses: ["windows"]
+cover: ./boxart.webp
+release: v0.9.0
+download: https://github.com/mstan/Sonic3AndKnucklesRecomp/releases/tag/v0.9.0
+oses:
+  - windows
 ---
 
 Sonic 3 & Knuckles is really three builds in one repository: Sonic 3 alone, Sonic & Knuckles alone, and the combined lock-on game.
