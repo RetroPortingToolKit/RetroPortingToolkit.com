@@ -23,8 +23,8 @@ creator:
   github: rages4calm
   discord: chrono.trigger
 cover: ./submission-1.png
-release: v1.0.46
-download: https://github.com/rages4calm/earthbound-companion/releases/tag/v1.0.46
+release: v1.0.47
+download: https://github.com/rages4calm/earthbound-companion/releases/tag/v1.0.47
 platform: super-nintendo
 oses:
   - windows
