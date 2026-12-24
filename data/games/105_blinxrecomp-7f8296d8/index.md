@@ -1,22 +1,29 @@
 ---
-title: "Blinx the Timesweeper Recompiled"
-desc: "A recompilation of Blinx the Timesweeper using Xbox Low Level Recompiler (xboxllr)"
-kicker: "Original Xbox"
-tags: ["Community"]
-provenance: "community"
-platform: "xbox"
-repo: "https://github.com/mstan/BlinxRecomp"
-status: "Playable alpha"
-links: [{"label":"Project on GitHub","href":"https://github.com/mstan/BlinxRecomp"}]
+title: Blinx the Timesweeper Recompiled
+desc: A recompilation of Blinx the Timesweeper using Xbox Low Level Recompiler (xboxllr)
+kicker: Original Xbox
+tags:
+  - Community
+provenance: community
+platform: xbox
+repo: https://github.com/mstan/BlinxRecomp
+status: Playable alpha
+links:
+  - label: Project on GitHub
+    href: https://github.com/mstan/BlinxRecomp
 added: "2026-10-30"
-updated: "2026-12-08"
-submissionId: "7f8296d8c2fd7c20"
+updated: "2026-12-24"
+submissionId: 7f8296d8c2fd7c20
 draft: false
-creator: {"github":"mstan","discord":"gamemaster"}
-cover: "./submission-1.webp"
-release: "v0.5.9"
-download: "https://github.com/mstan/BlinxRecomp/releases/tag/v0.5.9"
-oses: ["windows"]
+creator:
+  github: mstan
+  discord: gamemaster
+cover: ./submission-1.webp
+release: v0.5.10
+download: https://github.com/mstan/BlinxRecomp/releases/tag/v0.5.10
+oses:
+  - windows
+  - linux
 ---
 
 A recompilation of Blinx the Timesweeper using Xbox Low Level Recompiler \(xboxllr\)
