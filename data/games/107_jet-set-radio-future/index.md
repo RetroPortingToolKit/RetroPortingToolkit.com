@@ -1,27 +1,36 @@
 ---
-title: "Jet Set Radio Future"
-kicker: "Original Xbox"
-tags: ["Adaptive widescreen", "Custom graffiti", "Mods"]
+title: Jet Set Radio Future
+kicker: Original Xbox
+tags:
+  - Adaptive widescreen
+  - Custom graffiti
+  - Mods
 featured: false
-desc: "Jet Set Radio Future as a native Windows and Linux app on XboxLLR, with Fit to screen widescreen, higher resolutions and your own graffiti."
+desc: >-
+  Jet Set Radio Future as a native Windows and Linux app on XboxLLR, with Fit to screen widescreen, higher resolutions
+  and your own graffiti.
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "xbox"
-repo: "https://github.com/mstan/JSRFRecomp"
-group: "Original Xbox"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: xbox
+repo: https://github.com/mstan/JSRFRecomp
+group: Original Xbox
 links:
-  - { label: "Project on GitHub", href: "https://github.com/mstan/JSRFRecomp" }
-  - { label: "Read: Introducing XboxLLR", href: "/blog/introducing-xboxllr" }
-cover: "./cover.webp"
-videoUrl: "https://www.youtube.com/watch?v=bxSLnD386YU"
+  - label: Project on GitHub
+    href: https://github.com/mstan/JSRFRecomp
+  - label: "Read: Introducing XboxLLR"
+    href: /blog/introducing-xboxllr
+cover: ./cover.webp
+videoUrl: https://www.youtube.com/watch?v=bxSLnD386YU
 verified: "2026-11-04"
-updated: "2026-11-29"
+updated: "2026-12-24"
 added: "2026-11-04"
-release: "v0.5.4"
-download: "https://github.com/mstan/JSRFRecomp/releases/tag/v0.5.4"
-oses: ["windows","linux"]
+release: v0.5.5
+download: https://github.com/mstan/JSRFRecomp/releases/tag/v0.5.5
+oses:
+  - windows
+  - linux
 ---
 
 Jet Set Radio Future runs on [XboxLLR](/hardware/xbox), the same engine as [Blinx](/games/blinxrecomp-7f8296d8).
