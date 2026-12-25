@@ -1,26 +1,30 @@
 ---
-title: "Jersey Devil"
-kicker: "PlayStation"
-tags: ["Native port"]
+title: Jersey Devil
+kicker: PlayStation
+tags:
+  - Native port
 featured: false
-desc: "The 1998 PlayStation platformer Jersey Devil as a native Windows game on PSXRecomp. Bring your own disc."
+desc: The 1998 PlayStation platformer Jersey Devil as a native Windows game on PSXRecomp. Bring your own disc.
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "playstation"
-repo: "https://github.com/mstan/JerseyDevilRecomp"
-group: "PlayStation"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: playstation
+repo: https://github.com/mstan/JerseyDevilRecomp
+group: PlayStation
 links:
-  - { label: "Project on GitHub", href: "https://github.com/mstan/JerseyDevilRecomp" }
-  - { label: "Read: Getting into the Halloween spirit with recompilations", href: "https://1379.tech/getting-into-the-halloween-spirit-with-recompilations/" }
-cover: "./cover.webp"
+  - label: Project on GitHub
+    href: https://github.com/mstan/JerseyDevilRecomp
+  - label: "Read: Getting into the Halloween spirit with recompilations"
+    href: https://1379.tech/getting-into-the-halloween-spirit-with-recompilations/
+cover: ./cover.webp
 verified: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-25"
 added: "2026-12-12"
-release: "v0.3.3"
-download: "https://github.com/mstan/JerseyDevilRecomp/releases/tag/v0.3.3"
-oses: ["windows"]
+release: v0.3.4
+download: https://github.com/mstan/JerseyDevilRecomp/releases/tag/v0.3.4
+oses:
+  - windows
 ---
 
 Jersey Devil runs on [PSXRecomp](/hardware/playstation). The game's code is translated ahead of time into a program your PC runs directly.
