@@ -16,11 +16,11 @@ links:
   - label: "Read: GBARecomp launch on 1379.tech"
     href: https://1379.tech/expanding-the-recomp-ecosystem-with-gbarecomp/
 verified: "2026-08-18"
-updated: "2026-12-21"
+updated: "2026-12-25"
 added: "2026-05-25"
 cover: /covers/minish-cap.jpg
-release: v0.0.14
-download: https://github.com/mstan/MinishCapRecomp/releases/tag/v0.0.14
+release: v0.0.15
+download: https://github.com/mstan/MinishCapRecomp/releases/tag/v0.0.15
 oses:
   - windows
 ---
