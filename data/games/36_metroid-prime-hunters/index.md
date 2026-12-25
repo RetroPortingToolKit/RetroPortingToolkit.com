@@ -1,27 +1,32 @@
 ---
-title: "Metroid Prime Hunters"
-kicker: "Nintendo DS"
-tags: ["Adaptive 21:9", "Mouse aiming"]
+title: Metroid Prime Hunters
+kicker: Nintendo DS
+tags:
+  - Adaptive 21:9
+  - Mouse aiming
 featured: true
 desc: "The DS goes native: campaign play, adaptive 21:9 widescreen, and mouse aiming, in public alpha for Windows and Linux."
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "nintendo-ds"
-repo: "https://github.com/mstan/MetroidPrimeHuntersRecomp"
-group: "Nintendo DS"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: nintendo-ds
+repo: https://github.com/mstan/MetroidPrimeHuntersRecomp
+group: Nintendo DS
 links:
-  - { label: "Metroid Prime Hunters recomp brings the Nintendo DS classic to PC (GenerationAmiga)", href: "https://www.generationamiga.com/2026/08/16/metroid-prime-hunters-recomp-brings-the-nintendo-ds-classic-to-pc/" }
-  - { label: "Watch: Metroid Prime Hunters Recomp is out now", href: "/blog/video-metroid-prime-hunters-out-now" }
-cover: "/covers/mph-2119.jpg"
-videoUrl: "https://www.youtube.com/watch?v=FFUglxqa_eI"
+  - label: Metroid Prime Hunters recomp brings the Nintendo DS classic to PC (GenerationAmiga)
+    href: https://www.generationamiga.com/2026/08/16/metroid-prime-hunters-recomp-brings-the-nintendo-ds-classic-to-pc/
+  - label: "Watch: Metroid Prime Hunters Recomp is out now"
+    href: /blog/video-metroid-prime-hunters-out-now
+cover: /covers/mph-2119.jpg
+videoUrl: https://www.youtube.com/watch?v=FFUglxqa_eI
 verified: "2026-08-18"
-updated: "2026-12-06"
+updated: "2026-12-25"
 added: "2026-08-01"
-release: "v0.8.3"
-download: "https://github.com/mstan/MetroidPrimeHuntersRecomp/releases/tag/v0.8.3"
-oses: ["windows"]
+release: v0.8.4
+download: https://github.com/mstan/MetroidPrimeHuntersRecomp/releases/tag/v0.8.4
+oses:
+  - windows
 ---
 
 Metroid Prime Hunters is the one public game built on [ndsrecomp](/hardware/nintendo-ds), the core team's very early Nintendo DS recompiler. The framework itself is pre-alpha research, but this title runs ahead of it as a public alpha: a DS shooter with mouse aiming and a genuinely wider field of view.
