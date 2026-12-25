@@ -16,11 +16,11 @@ links:
   - label: "SegaGenesisRecomp Gets Game #2: Sonic the Hedgehog 2 (1379.tech)"
     href: https://1379.tech/segagenesisrecomp-gets-game-2-sonic-the-hedgehog-2/
 verified: "2026-08-18"
-updated: "2026-12-23"
+updated: "2026-12-24"
 added: "2026-05-29"
 cover: ./boxart.webp
-release: v0.9.0
-download: https://github.com/mstan/Sonic3AndKnucklesRecomp/releases/tag/v0.9.0
+release: v0.9.1
+download: https://github.com/mstan/Sonic3AndKnucklesRecomp/releases/tag/v0.9.1
 oses:
   - windows
 ---
