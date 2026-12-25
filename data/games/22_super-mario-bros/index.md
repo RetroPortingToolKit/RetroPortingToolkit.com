@@ -1,25 +1,31 @@
 ---
-title: "Super Mario Bros."
-kicker: "NES"
-tags: ["Voxel 3D", "Character mods", "Widescreen"]
+title: Super Mario Bros.
+kicker: NES
+tags:
+  - Voxel 3D
+  - Character mods
+  - Widescreen
 featured: true
-desc: "The NES original as a native PC game, with experimental character replacement and widescreen work."
+desc: The NES original as a native PC game, with experimental character replacement and widescreen work.
 year: "2026"
-status: "Released"
-availability: "Public build"
-provenance: "core"
-platform: "nes"
-repo: "https://github.com/mstan/SuperMarioBrosNESRecomp"
-group: "NES"
+status: Released
+availability: Public build
+provenance: core
+platform: nes
+repo: https://github.com/mstan/SuperMarioBrosNESRecomp
+group: NES
 links:
-  - { label: "NESRecomp progress article (1379.tech)", href: "https://1379.tech/nesrecomp-achieves-10-commercial-titles/" }
+  - label: NESRecomp progress article (1379.tech)
+    href: https://1379.tech/nesrecomp-achieves-10-commercial-titles/
 verified: "2026-08-18"
-updated: "2026-12-02"
+updated: "2026-12-25"
 added: "2026-03-15"
-cover: "./char-sonic.webp"
-release: "v1.12.15"
-download: "https://github.com/mstan/SuperMarioBrosNESRecomp/releases/tag/v1.12.15"
-oses: ["windows","linux"]
+cover: ./char-sonic.webp
+release: v1.12.16
+download: https://github.com/mstan/SuperMarioBrosNESRecomp/releases/tag/v1.12.16
+oses:
+  - windows
+  - linux
 ---
 
 Super Mario Bros. runs here as a native PC program, rebuilt from the original game by [NESRecomp](/hardware/nes).
