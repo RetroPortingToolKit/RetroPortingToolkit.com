@@ -1,28 +1,35 @@
 ---
-title: "Super Mario World"
-kicker: "Super Nintendo"
-tags: ["Adaptive widescreen", "MSU-1", "Mods"]
+title: Super Mario World
+kicker: Super Nintendo
+tags:
+  - Adaptive widescreen
+  - MSU-1
+  - Mods
 featured: true
-desc: "The flagship SNES recompilation, playable end to end with adaptive widescreen and MSU-1 music support."
+desc: The flagship SNES recompilation, playable end to end with adaptive widescreen and MSU-1 music support.
 year: "2026"
-status: "Mature alpha"
-availability: "Public build"
-provenance: "core"
-platform: "super-nintendo"
-repo: "https://github.com/mstan/SuperMarioWorldRecomp"
-group: "Super Nintendo"
+status: Mature alpha
+availability: Public build
+provenance: core
+platform: super-nintendo
+repo: https://github.com/mstan/SuperMarioWorldRecomp
+group: Super Nintendo
 links:
-  - { label: "Watch: character replacement in Super Mario World", href: "/blog/video-smw-character-test" }
-  - { label: "snesrecomp's First Title: Super Mario World (1379.tech)", href: "https://1379.tech/snesrecomps-first-title-super-mario-world/" }
-  - { label: "The Future of Game Preservation is Decomp-Annotated-Recomps (1379.tech)", href: "https://1379.tech/recomp-vs-decomp-wrong-question/" }
-cover: "./smw-wide.png"
-videoUrl: "https://www.youtube.com/watch?v=Owuku0zj4As"
+  - label: "Watch: character replacement in Super Mario World"
+    href: /blog/video-smw-character-test
+  - label: "snesrecomp's First Title: Super Mario World (1379.tech)"
+    href: https://1379.tech/snesrecomps-first-title-super-mario-world/
+  - label: The Future of Game Preservation is Decomp-Annotated-Recomps (1379.tech)
+    href: https://1379.tech/recomp-vs-decomp-wrong-question/
+cover: ./smw-wide.png
+videoUrl: https://www.youtube.com/watch?v=Owuku0zj4As
 verified: "2026-08-18"
-updated: "2026-12-09"
+updated: "2026-12-25"
 added: "2026-04-01"
-release: "v0.15.17"
-download: "https://github.com/mstan/SuperMarioWorldRecomp/releases/tag/v0.15.17"
-oses: ["windows"]
+release: v0.15.18
+download: https://github.com/mstan/SuperMarioWorldRecomp/releases/tag/v0.15.18
+oses:
+  - windows
 ---
 
 Super Mario World was the first game [SNESRecomp](/hardware/super-nintendo) ever recompiled, and it is still the flagship core project.
