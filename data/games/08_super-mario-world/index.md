@@ -26,10 +26,11 @@ videoUrl: https://www.youtube.com/watch?v=Owuku0zj4As
 verified: "2026-08-18"
 updated: "2026-12-25"
 added: "2026-04-01"
-release: v0.15.18
-download: https://github.com/mstan/SuperMarioWorldRecomp/releases/tag/v0.15.18
+release: v0.15.19
+download: https://github.com/mstan/SuperMarioWorldRecomp/releases/tag/v0.15.19
 oses:
   - windows
+  - linux
 ---
 
 Super Mario World was the first game [SNESRecomp](/hardware/super-nintendo) ever recompiled, and it is still the flagship core project.
