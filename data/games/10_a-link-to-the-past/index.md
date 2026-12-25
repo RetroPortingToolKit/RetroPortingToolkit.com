@@ -14,11 +14,11 @@ platform: super-nintendo
 repo: https://github.com/mstan/ZeldaAlttPSNESRecomp
 group: Super Nintendo
 verified: "2026-08-18"
-updated: "2026-12-21"
+updated: "2026-12-25"
 added: "2026-05-19"
 cover: ./alttp-adaptive.webp
-release: v0.6.9
-download: https://github.com/mstan/ZeldaAlttPSNESRecomp/releases/tag/v0.6.9
+release: v0.6.10
+download: https://github.com/mstan/ZeldaAlttPSNESRecomp/releases/tag/v0.6.10
 oses:
   - windows
 ---
