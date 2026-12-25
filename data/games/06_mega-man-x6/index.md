@@ -1,26 +1,31 @@
 ---
-title: "Mega Man X6"
-kicker: "PlayStation"
-tags: ["200+ mod items", "Widescreen"]
+title: Mega Man X6
+kicker: PlayStation
+tags:
+  - 200+ mod items
+  - Widescreen
 featured: true
-desc: "A released PSXRecomp port with widescreen and a large, permission-cleared X6 Tweaks mod layer."
+desc: A released PSXRecomp port with widescreen and a large, permission-cleared X6 Tweaks mod layer.
 year: "2026"
-status: "Released"
-availability: "Public build"
-provenance: "core"
-platform: "playstation"
-repo: "https://github.com/mstan/MegaManX6Recomp"
-group: "PlayStation"
+status: Released
+availability: Public build
+provenance: core
+platform: playstation
+repo: https://github.com/mstan/MegaManX6Recomp
+group: PlayStation
 links:
-  - { label: "Watch: Mega Man X6 Recomp is out now", href: "/blog/video-mega-man-x6-out-now" }
-cover: "./mmx6-widescreen-gameplay.webp"
-videoUrl: "https://www.youtube.com/watch?v=IXMHXC2BLSc"
+  - label: "Watch: Mega Man X6 Recomp is out now"
+    href: /blog/video-mega-man-x6-out-now
+cover: ./mmx6-widescreen-gameplay.webp
+videoUrl: https://www.youtube.com/watch?v=IXMHXC2BLSc
 verified: "2026-08-18"
-updated: "2026-10-03"
+updated: "2026-12-25"
 added: "2026-06-04"
-release: "v1.2.0"
-download: "https://github.com/mstan/MegaManX6Recomp/releases/tag/v1.2.0"
-oses: ["windows"]
+release: v1.3.13
+download: https://github.com/mstan/MegaManX6Recomp/releases/tag/v1.3.13
+oses:
+  - windows
+  - linux
 ---
 
 Mega Man X6 is one of the most complete titles in the [PSXRecomp](/hardware/playstation) ecosystem.
