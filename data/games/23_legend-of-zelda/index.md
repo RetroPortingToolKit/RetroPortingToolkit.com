@@ -16,11 +16,11 @@ links:
   - label: NESRecomp progress article (1379.tech)
     href: https://1379.tech/nesrecomp-achieves-10-commercial-titles/
 verified: "2026-08-18"
-updated: "2026-12-21"
+updated: "2026-12-25"
 added: "2026-03-15"
 cover: ./voxel-3d.webp
-release: v1.12.6
-download: https://github.com/mstan/LegendOfZeldaNESRecomp/releases/tag/v1.12.6
+release: v1.12.7
+download: https://github.com/mstan/LegendOfZeldaNESRecomp/releases/tag/v1.12.7
 oses:
   - windows
 ---

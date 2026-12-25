@@ -1,23 +1,25 @@
 ---
-title: "Pokemon Ruby & Sapphire"
-kicker: "Game Boy Advance"
-tags: ["RTC"]
+title: Pokemon Ruby & Sapphire
+kicker: Game Boy Advance
+tags:
+  - RTC
 featured: false
-desc: "Very early GBARecomp alpha builds for proving the Gen 3 path, with RTC sync to the host system."
+desc: Very early GBARecomp alpha builds for proving the Gen 3 path, with RTC sync to the host system.
 year: "2026"
-status: "Very early alpha"
-availability: "Public build"
-provenance: "core"
-platform: "game-boy-advance"
-repo: "https://github.com/mstan/RubySapphireRecomp"
-group: "Game Boy Advance"
+status: Very early alpha
+availability: Public build
+provenance: core
+platform: game-boy-advance
+repo: https://github.com/mstan/RubySapphireRecomp
+group: Game Boy Advance
 verified: "2026-08-18"
-updated: "2026-12-05"
+updated: "2026-12-25"
 added: "2026-06-22"
-cover: "./pokemon-ruby.webp"
-release: "v0.0.12"
-download: "https://github.com/mstan/RubySapphireRecomp/releases/tag/v0.0.12"
-oses: ["windows"]
+cover: ./pokemon-ruby.webp
+release: v0.0.13
+download: https://github.com/mstan/RubySapphireRecomp/releases/tag/v0.0.13
+oses:
+  - windows
 ---
 
 Pokemon Ruby and Sapphire opened Gen 3, and this [GBARecomp](/hardware/game-boy-advance) project turns both into native PC games.
