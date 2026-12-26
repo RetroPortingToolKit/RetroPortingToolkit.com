@@ -24,10 +24,10 @@ links:
 cover: ./smw-wide.png
 videoUrl: https://www.youtube.com/watch?v=Owuku0zj4As
 verified: "2026-08-18"
-updated: "2026-12-25"
+updated: "2026-12-26"
 added: "2026-04-01"
-release: v0.15.20
-download: https://github.com/mstan/SuperMarioWorldRecomp/releases/tag/v0.15.20
+release: v0.15.21
+download: https://github.com/mstan/SuperMarioWorldRecomp/releases/tag/v0.15.21
 oses:
   - windows
   - linux
