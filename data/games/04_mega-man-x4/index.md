@@ -1,26 +1,30 @@
 ---
-title: "Mega Man X4"
-kicker: "PlayStation"
-tags: ["Widescreen"]
+title: Mega Man X4
+kicker: PlayStation
+tags:
+  - Widescreen
 featured: false
 desc: "X4 as a native app: true 16:9 widescreen and a damage multiplier you tune yourself."
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "playstation"
-repo: "https://github.com/mstan/MegaManX4Recomp"
-group: "PlayStation"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: playstation
+repo: https://github.com/mstan/MegaManX4Recomp
+group: PlayStation
 links:
-  - { label: "Watch: Mega Man X4 Recomp is out now", href: "/blog/video-mega-man-x4-out-now" }
-cover: "./mega-man-x4.webp"
-videoUrl: "https://www.youtube.com/watch?v=Rbh5wKb112A"
+  - label: "Watch: Mega Man X4 Recomp is out now"
+    href: /blog/video-mega-man-x4-out-now
+cover: ./mega-man-x4.webp
+videoUrl: https://www.youtube.com/watch?v=Rbh5wKb112A
 verified: "2026-08-18"
-updated: "2026-11-27"
+updated: "2026-12-25"
 added: "2026-07-06"
-release: "v1.0.37"
-download: "https://github.com/mstan/MegaManX4Recomp/releases/tag/v1.0.37"
-oses: ["windows","linux"]
+release: v1.0.38
+download: https://github.com/mstan/MegaManX4Recomp/releases/tag/v1.0.38
+oses:
+  - windows
+  - linux
 ---
 
 The X series hit PlayStation with X4, and [PSXRecomp](/hardware/playstation) picks the story up right there. It sits alongside [Mega Man X5](/games/mega-man-x5) and [Mega Man X6](/games/mega-man-x6) in the framework's run of Capcom titles.
