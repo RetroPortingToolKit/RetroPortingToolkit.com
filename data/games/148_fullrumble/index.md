@@ -13,8 +13,12 @@ repo: https://github.com/GameBreaker20XX/FullRumble
 creator:
   github: GameBreaker20XX
 added: "2026-10-29"
-updated: "2026-11-03"
+updated: "2026-11-02"
 submissionId: 477facdc8d461c3e
+release: v0.2.0.0
+download: https://github.com/GameBreaker20XX/FullRumble/releases/tag/v0.2.0.0
+oses:
+  - windows
 ---
 
 Full Rumble is a native Windows PC static recompilation of NASCAR Rumble (USA/Canada, SLUS-01068). It is built from a dump you make from a disc you own and run on your own machine.
