@@ -1605,5 +1605,22 @@
       "This project does not include any game assets.",
       "The player-facing build is designed to be installed like a normal Windows game:"
     ]
+  },
+  {
+    "id": "8a6e679467546086",
+    "repo": "https://github.com/kayliox/transformers-armada-recomp",
+    "title": "transformers-armada-recomp",
+    "description": "Transformers (PS2, 2004) on Windows and Linux: the static recompilation build of Project: Matrix. Direct3D 12 renderer, up to 4K / 240 fps / ultrawide. Bring your own disc.",
+    "owner": "kayliox",
+    "path": "data/games/149_transformers-armada-recomp/index.md",
+    "url": "/games/transformers-armada-recomp",
+    "createdAt": "2026-12-26T11:17:24.134Z",
+    "status": "confirmed",
+    "images": [],
+    "summary": [
+      "Part of Project: Matrix , the project that brings this game to PC. This repository holds the recomp build. A second build, made from a full decompilation of the game, is on its way. What that means",
+      "The 2004 PlayStation 2 game Transformers (released in North America as Transformers Armada: Prelude to Energon ), statically recompiled to run on Windows and Linux.",
+      "This project is free, and it stays free. Every coffee goes back into the project: test hardware, tools and hosting. If you enjoy it, a coffee helps keep it going.*"
+    ]
   }
 ]
