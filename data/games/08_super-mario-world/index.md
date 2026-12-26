@@ -26,8 +26,8 @@ videoUrl: https://www.youtube.com/watch?v=Owuku0zj4As
 verified: "2026-08-18"
 updated: "2026-12-25"
 added: "2026-04-01"
-release: v0.15.19
-download: https://github.com/mstan/SuperMarioWorldRecomp/releases/tag/v0.15.19
+release: v0.15.20
+download: https://github.com/mstan/SuperMarioWorldRecomp/releases/tag/v0.15.20
 oses:
   - windows
   - linux

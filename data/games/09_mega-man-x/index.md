@@ -23,8 +23,8 @@ videoUrl: https://www.youtube.com/watch?v=XRwKZ0_8u-c
 verified: "2026-08-18"
 updated: "2026-12-25"
 added: "2026-05-22"
-release: v2.4.20
-download: https://github.com/mstan/MegaManXSNESRecomp/releases/tag/v2.4.20
+release: v2.5.0
+download: https://github.com/mstan/MegaManXSNESRecomp/releases/tag/v2.5.0
 oses:
   - windows
   - linux
