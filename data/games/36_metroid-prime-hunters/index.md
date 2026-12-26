@@ -21,10 +21,10 @@ links:
 cover: /covers/mph-2119.jpg
 videoUrl: https://www.youtube.com/watch?v=FFUglxqa_eI
 verified: "2026-08-18"
-updated: "2026-12-25"
+updated: "2026-12-26"
 added: "2026-08-01"
-release: v0.8.4
-download: https://github.com/mstan/MetroidPrimeHuntersRecomp/releases/tag/v0.8.4
+release: v0.8.5
+download: https://github.com/mstan/MetroidPrimeHuntersRecomp/releases/tag/v0.8.5
 oses:
   - windows
 ---
