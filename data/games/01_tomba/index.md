@@ -1,28 +1,38 @@
 ---
-title: "Tomba!"
-kicker: "PlayStation"
-tags: ["Widescreen", "Debug menu", "FMV skip"]
+title: Tomba!
+kicker: PlayStation
+tags:
+  - Widescreen
+  - Debug menu
+  - FMV skip
 featured: true
-desc: "PSXRecomp's first game and its most lived-in: a mature alpha you can play end to end, with save states, rewind, and experimental widescreen."
+desc: >-
+  PSXRecomp's first game and its most lived-in: a mature alpha you can play end to end, with save states, rewind, and
+  experimental widescreen.
 year: "2026"
-status: "Mature alpha"
-availability: "Public build"
-provenance: "core"
-platform: "playstation"
-repo: "https://github.com/mstan/TombaRecomp"
-group: "PlayStation"
+status: Mature alpha
+availability: Public build
+provenance: core
+platform: playstation
+repo: https://github.com/mstan/TombaRecomp
+group: PlayStation
 links:
-  - { label: "psxrecomp Overhauled. Now BIOS + Tomba (1379.tech)", href: "https://1379.tech/psxrecomp-overhauled-now-bios-tomba/" }
-  - { label: "Watch: Tomba Recomp is out now", href: "/blog/video-tomba-out-now" }
-  - { label: "Watch: save states and rewind in Tomba", href: "/blog/video-tomba-save-states-rewind" }
-cover: "/covers/tomba-gameplay.jpg"
-videoUrl: "https://www.youtube.com/watch?v=sbqPnJhb3uk"
+  - label: psxrecomp Overhauled. Now BIOS + Tomba (1379.tech)
+    href: https://1379.tech/psxrecomp-overhauled-now-bios-tomba/
+  - label: "Watch: Tomba Recomp is out now"
+    href: /blog/video-tomba-out-now
+  - label: "Watch: save states and rewind in Tomba"
+    href: /blog/video-tomba-save-states-rewind
+cover: /covers/tomba-gameplay.jpg
+videoUrl: https://www.youtube.com/watch?v=sbqPnJhb3uk
 verified: "2026-08-18"
-updated: "2026-12-09"
+updated: "2026-12-26"
 added: "2026-03-15"
-release: "v1.0.1"
-download: "https://github.com/mstan/TombaRecomp/releases/tag/v1.0.1"
-oses: ["windows","linux"]
+release: v1.1.0
+download: https://github.com/mstan/TombaRecomp/releases/tag/v1.1.0
+oses:
+  - windows
+  - linux
 ---
 
 Every framework has a first game. For [PSXRecomp](/hardware/playstation), that game was Tomba!.
