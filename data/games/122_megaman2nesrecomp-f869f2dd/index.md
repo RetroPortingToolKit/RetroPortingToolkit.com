@@ -17,7 +17,7 @@ links:
   - label: Project on GitHub
     href: https://github.com/mstan/MegaMan2NESRecomp
 added: "2026-12-08"
-updated: "2026-12-17"
+updated: "2026-12-25"
 submissionId: f869f2dde6c15d14
 draft: false
 creator:
@@ -25,8 +25,8 @@ creator:
   discord: gamemaster
 cover: ./submission-1.png
 group: NES
-release: v1.0.5
-download: https://github.com/mstan/MegaMan2NESRecomp/releases/tag/v1.0.5
+release: v1.1.0
+download: https://github.com/mstan/MegaMan2NESRecomp/releases/tag/v1.1.0
 oses:
   - windows
 ---
