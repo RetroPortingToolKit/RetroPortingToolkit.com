@@ -1588,5 +1588,22 @@
       "One executable runs four releases of the game (ECS, AGA, AGA Commodore Combat and CD32), recognised from the file you give it.",
       "**No game files are included.** You need your own copy of the game (see Supported versions). Download the latest build from Releases."
     ]
+  },
+  {
+    "id": "477facdc8d461c3e",
+    "repo": "https://github.com/GameBreaker20XX/FullRumble",
+    "title": "FullRumble",
+    "description": "Full Rumble — a static recompilation of NASCAR Rumble (PS1, SLUS-01068). No game files included: you supply your own disc.",
+    "owner": "GameBreaker20XX",
+    "path": "data/games/148_fullrumble/index.md",
+    "url": "/games/fullrumble",
+    "createdAt": "2026-12-26T11:07:44.084Z",
+    "status": "confirmed",
+    "images": [],
+    "summary": [
+      "Full Rumble is a native Windows PC static recompilation of NASCAR Rumble (USA/Canada, SLUS-01068). It is built from a dump you make from a disc you own and run on your own machine.",
+      "This project does not include any game assets.",
+      "The player-facing build is designed to be installed like a normal Windows game:"
+    ]
   }
 ]
