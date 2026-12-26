@@ -1,23 +1,26 @@
 ---
-title: "Ape Escape"
-kicker: "PlayStation"
-tags: ["Widescreen"]
+title: Ape Escape
+kicker: PlayStation
+tags:
+  - Widescreen
 featured: false
-desc: "The first public PSXRecomp game built around analog movement and camera control."
+desc: The first public PSXRecomp game built around analog movement and camera control.
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "playstation"
-repo: "https://github.com/mstan/ApeEscapeRecomp"
-group: "PlayStation"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: playstation
+repo: https://github.com/mstan/ApeEscapeRecomp
+group: PlayStation
 verified: "2026-08-18"
-updated: "2026-11-22"
+updated: "2026-12-26"
 added: "2026-06-07"
-cover: "./ape-escape.webp"
-release: "v0.5.11"
-download: "https://github.com/mstan/ApeEscapeRecomp/releases/tag/v0.5.11"
-oses: ["windows","linux"]
+cover: ./ape-escape.webp
+release: v0.6.0
+download: https://github.com/mstan/ApeEscapeRecomp/releases/tag/v0.6.0
+oses:
+  - windows
+  - linux
 ---
 
 Ape Escape is a milestone for [PSXRecomp](/hardware/playstation): the first public PlayStation recomp here built around analog movement and camera control.
