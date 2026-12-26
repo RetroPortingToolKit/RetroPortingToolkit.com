@@ -1,24 +1,25 @@
 ---
-title: "Pokémon Emerald"
-kicker: "Game Boy Advance"
+title: Pokémon Emerald
+kicker: Game Boy Advance
 tags: []
 featured: false
-desc: "A very early GBARecomp alpha for Emerald, with RTC sync to the host system."
+desc: A very early GBARecomp alpha for Emerald, with RTC sync to the host system.
 year: "2026"
-status: "Very early alpha"
-availability: "Public build"
-provenance: "core"
-platform: "game-boy-advance"
+status: Very early alpha
+availability: Public build
+provenance: core
+platform: game-boy-advance
 showOnPlatform: false
-repo: "https://github.com/mstan/EmeraldRecomp"
-group: "Game Boy Advance"
+repo: https://github.com/mstan/EmeraldRecomp
+group: Game Boy Advance
 verified: "2026-08-18"
-updated: "2026-12-05"
+updated: "2026-12-26"
 added: "2026-06-22"
-cover: "./pokemon-emerald-gameplay.webp"
-release: "v0.1.9"
-download: "https://github.com/mstan/EmeraldRecomp/releases/tag/v0.1.9"
-oses: ["windows"]
+cover: ./pokemon-emerald-gameplay.webp
+release: v0.2.0
+download: https://github.com/mstan/EmeraldRecomp/releases/tag/v0.2.0
+oses:
+  - windows
 ---
 
 Pokemon Emerald joins the Gen 3 [GBARecomp](/hardware/game-boy-advance) work alongside [Ruby & Sapphire](/games/pokemon-ruby-sapphire) and [FireRed & LeafGreen](/games/pokemon-firered-leafgreen).
