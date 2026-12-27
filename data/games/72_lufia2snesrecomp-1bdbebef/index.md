@@ -20,8 +20,8 @@ draft: false
 creator:
   github: Cellenseres
 cover: ./images.webp
-release: v1.0.1
-download: https://github.com/Cellenseres/Lufia2SNESRecomp/releases/tag/v1.0.1
+release: v1.0.2
+download: https://github.com/Cellenseres/Lufia2SNESRecomp/releases/tag/v1.0.2
 oses:
   - windows
   - linux
