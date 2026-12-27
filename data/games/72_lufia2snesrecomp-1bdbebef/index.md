@@ -14,14 +14,14 @@ links:
   - label: Project on GitHub
     href: https://github.com/Cellenseres/Lufia2SNESRecomp
 added: "2026-09-16"
-updated: "2026-12-26"
+updated: "2026-12-27"
 submissionId: 1bdbebefc9dd9af5
 draft: false
 creator:
   github: Cellenseres
 cover: ./images.webp
-release: v1.0.0
-download: https://github.com/Cellenseres/Lufia2SNESRecomp/releases/tag/v1.0.0
+release: v1.0.1
+download: https://github.com/Cellenseres/Lufia2SNESRecomp/releases/tag/v1.0.1
 oses:
   - windows
   - linux
