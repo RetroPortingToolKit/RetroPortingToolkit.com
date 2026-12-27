@@ -19,10 +19,10 @@ links:
 cover: ./mmx6-widescreen-gameplay.webp
 videoUrl: https://www.youtube.com/watch?v=IXMHXC2BLSc
 verified: "2026-08-18"
-updated: "2026-12-25"
+updated: "2026-12-26"
 added: "2026-06-04"
-release: v1.3.13
-download: https://github.com/mstan/MegaManX6Recomp/releases/tag/v1.3.13
+release: v1.3.14
+download: https://github.com/mstan/MegaManX6Recomp/releases/tag/v1.3.14
 oses:
   - windows
   - linux
