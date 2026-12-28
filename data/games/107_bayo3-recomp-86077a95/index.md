@@ -14,14 +14,14 @@ links:
   - label: Project on GitHub
     href: https://github.com/aoxzh/bayo3-recomp
 added: "2026-11-08"
-updated: "2026-12-25"
+updated: "2026-12-28"
 submissionId: 86077a95b3f6e06e
 draft: false
 creator:
   github: aoxzh
 cover: ./submission-1.webp
-release: v0.5.2
-download: https://github.com/aoxzh/bayo3-recomp/releases/tag/v0.5.2
+release: v0.5.3
+download: https://github.com/aoxzh/bayo3-recomp/releases/tag/v0.5.3
 group: Nintendo Switch
 oses:
   - windows
