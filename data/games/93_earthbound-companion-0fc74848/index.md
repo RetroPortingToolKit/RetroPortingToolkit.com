@@ -16,15 +16,15 @@ links:
   - label: Project on GitHub
     href: https://github.com/rages4calm/earthbound-companion
 added: "2026-10-06"
-updated: "2026-12-23"
+updated: "2026-12-28"
 submissionId: 0fc74848f08c9640
 draft: false
 creator:
   github: rages4calm
   discord: chrono.trigger
 cover: ./submission-1.png
-release: v1.0.47
-download: https://github.com/rages4calm/earthbound-companion/releases/tag/v1.0.47
+release: v1.0.48
+download: https://github.com/rages4calm/earthbound-companion/releases/tag/v1.0.48
 platform: super-nintendo
 oses:
   - windows
