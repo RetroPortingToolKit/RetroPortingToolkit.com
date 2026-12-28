@@ -1,22 +1,29 @@
 ---
-title: "PaRappaTheRapperRecomp"
-desc: "a static recompilation of PaRappa the Rapper made with psxrecomp"
-kicker: "PlayStation"
-tags: ["Community"]
-provenance: "community"
-repo: "https://github.com/kirby1237/PaRappaTheRapperRecomp"
-status: "Playable alpha"
-platform: "playstation"
-links: [{"label":"Project on GitHub","href":"https://github.com/kirby1237/PaRappaTheRapperRecomp"}]
+title: PaRappaTheRapperRecomp
+desc: a static recompilation of PaRappa the Rapper made with psxrecomp
+kicker: PlayStation
+tags:
+  - Community
+provenance: community
+repo: https://github.com/kirby1237/PaRappaTheRapperRecomp
+status: Playable alpha
+platform: playstation
+links:
+  - label: Project on GitHub
+    href: https://github.com/kirby1237/PaRappaTheRapperRecomp
 added: "2026-10-08"
-updated: "2026-10-08"
-submissionId: "56608d3b7c1a711a"
+updated: "2026-12-28"
+submissionId: 56608d3b7c1a711a
 draft: false
-creator: {"github":"kirby1237","discord":"kirbygurll1237"}
-cover: "./submission-1.webp"
-release: "v0.1.1"
-download: "https://github.com/kirby1237/PaRappaTheRapperRecomp/releases/tag/v0.1.1"
-oses: ["windows","linux"]
+creator:
+  github: kirby1237
+  discord: kirbygurll1237
+cover: ./submission-1.webp
+release: v0.1.2
+download: https://github.com/kirby1237/PaRappaTheRapperRecomp/releases/tag/v0.1.2
+oses:
+  - windows
+  - linux
 ---
 
 a static recompilation of PaRappa the Rapper made with [PSXRecomp](/hardware/playstation)
