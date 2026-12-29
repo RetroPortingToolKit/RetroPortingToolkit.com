@@ -20,8 +20,8 @@ draft: false
 creator:
   github: aoxzh
 cover: ./submission-1.webp
-release: v0.5.4
-download: https://github.com/aoxzh/bayo3-recomp/releases/tag/v0.5.4
+release: v0.5.5
+download: https://github.com/aoxzh/bayo3-recomp/releases/tag/v0.5.5
 group: Nintendo Switch
 oses:
   - windows
