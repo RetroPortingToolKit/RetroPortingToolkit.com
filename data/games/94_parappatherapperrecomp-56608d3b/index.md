@@ -12,17 +12,18 @@ links:
   - label: Project on GitHub
     href: https://github.com/kirby1237/PaRappaTheRapperRecomp
 added: "2026-10-08"
-updated: "2026-12-28"
+updated: "2026-12-29"
 submissionId: 56608d3b7c1a711a
 draft: false
 creator:
   github: kirby1237
   discord: kirbygurll1237
 cover: ./submission-1.webp
-release: v0.1.2
-download: https://github.com/kirby1237/PaRappaTheRapperRecomp/releases/tag/v0.1.2
+release: v0.1.3
+download: https://github.com/kirby1237/PaRappaTheRapperRecomp/releases/tag/v0.1.3
 oses:
   - windows
+  - macos
   - linux
 ---
 
