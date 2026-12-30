@@ -14,15 +14,15 @@ links:
   - label: Project on GitHub
     href: https://github.com/SirL0LL0/Zool_AMIGA_Recomp
 added: "2026-12-10"
-updated: "2026-12-29"
+updated: "2026-12-30"
 submissionId: f68e8226ab5a528a
 draft: false
 creator:
   github: SirL0LL0
   discord: L0LL0
 cover: ./submission-1.jpg
-release: v1.5
-download: https://github.com/SirL0LL0/Zool_AMIGA_Recomp/releases/tag/v1.5
+release: v1.5.2
+download: https://github.com/SirL0LL0/Zool_AMIGA_Recomp/releases/tag/v1.5.2
 oses:
   - windows
 ---
