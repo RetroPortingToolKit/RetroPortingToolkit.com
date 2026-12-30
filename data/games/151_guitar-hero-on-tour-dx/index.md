@@ -17,8 +17,8 @@ creator:
 added: "2026-12-28"
 updated: "2026-12-30"
 submissionId: 4af9d80aae6e7104
-release: v1.4.0
-download: https://github.com/Jayar-0/OnTourDX/releases/tag/v1.4.0
+release: v1.4.1
+download: https://github.com/Jayar-0/OnTourDX/releases/tag/v1.4.1
 oses:
   - windows
 ---
