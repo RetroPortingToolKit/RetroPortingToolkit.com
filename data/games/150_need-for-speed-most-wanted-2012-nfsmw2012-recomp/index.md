@@ -13,8 +13,12 @@ repo: https://github.com/hankaiyanh-dot/NFSMW2012-Recomp
 creator:
   github: hankaiyanh-dot
 added: "2026-12-13"
-updated: "2026-12-29"
+updated: "2026-12-17"
 submissionId: faf794255114b5b5
+release: v5.0.0
+download: https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v5.0.0
+oses:
+  - macos
 ---
 
 [](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/latest)
