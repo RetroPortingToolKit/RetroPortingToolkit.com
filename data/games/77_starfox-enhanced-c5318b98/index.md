@@ -1,21 +1,32 @@
 ---
-title: "Starfox Enhanced"
-desc: "Complete PC/Linux/Mac/Switch/IOS/Vita/VR/Android port of Starfox SNES with too many options to list, including raytracing."
-kicker: "Super Nintendo"
-tags: ["Community"]
-provenance: "community"
-repo: "https://github.com/kandowontu2/starfox-enhanced"
-status: "Playable"
-links: [{"label":"Project on GitHub","href":"https://github.com/kandowontu2/starfox-enhanced"}]
+title: Starfox Enhanced
+desc: >-
+  Complete PC/Linux/Mac/Switch/IOS/Vita/VR/Android port of Starfox SNES with too many options to list, including
+  raytracing.
+kicker: Super Nintendo
+tags:
+  - Community
+provenance: community
+repo: https://github.com/kandowontu2/starfox-enhanced
+status: Playable
+links:
+  - label: Project on GitHub
+    href: https://github.com/kandowontu2/starfox-enhanced
 added: "2026-09-20"
-updated: "2026-11-01"
-submissionId: "c5318b986728e8ef"
+updated: "2026-12-30"
+submissionId: c5318b986728e8ef
 draft: false
-creator: {"github":"kandowontu2","discord":"kandowontu"}
-release: "v0.0.8.8.3"
-download: "https://github.com/kandowontu2/starfox-enhanced/releases/tag/v0.0.8.8.3"
-platform: "super-nintendo"
-oses: ["windows","macos","linux","android"]
+creator:
+  github: kandowontu2
+  discord: kandowontu
+release: v0.0.9
+download: https://github.com/kandowontu2/starfox-enhanced/releases/tag/v0.0.9
+platform: super-nintendo
+oses:
+  - windows
+  - macos
+  - linux
+  - android
 ---
 
 Complete PC/Linux/Mac/Switch/IOS/Vita/VR/Android port of Starfox SNES with too many options to list, including raytracing.
