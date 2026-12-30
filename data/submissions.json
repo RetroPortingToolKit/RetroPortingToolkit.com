@@ -1622,5 +1622,22 @@
       "The 2004 PlayStation 2 game Transformers (released in North America as Transformers Armada: Prelude to Energon ), statically recompiled to run on Windows and Linux.",
       "This project is free, and it stays free. Every coffee goes back into the project: test hardware, tools and hosting. If you enjoy it, a coffee helps keep it going.*"
     ]
+  },
+  {
+    "id": "faf794255114b5b5",
+    "repo": "https://github.com/hankaiyanh-dot/NFSMW2012-Recomp",
+    "title": "Need for Speed: Most Wanted (2012) — NFSMW2012 Recomp",
+    "description": "Independent Xbox 360 ARM64/Metal recomp. macOS R5.0 released offline converter; iOS V7.4 unsigned beta (iOS18/26 build targets). Simulator race and save/reload checked; no iPhone or 60-min validation. Own compatible original ISO required; no original disc image, maps, textures or music included. Public source preview is not a complete build.",
+    "owner": "hankaiyanh-dot",
+    "path": "data/games/150_need-for-speed-most-wanted-2012-nfsmw2012-recomp/index.md",
+    "url": "/games/need-for-speed-most-wanted-2012-nfsmw2012-recomp",
+    "createdAt": "2026-12-30T00:14:54.227Z",
+    "status": "confirmed",
+    "images": [],
+    "summary": [
+      "[](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/latest)",
+      "**Latest macOS release / macOS 最新正式发行：R5.0 Mac Final (v5.0.0) — 2026-12-17**",
+      "**下载 R5.0 / Download installer ZIP · 130.89 MB** · Release notes · Website · 安装指南 / Setup · Changelog"
+    ]
   }
 ]
