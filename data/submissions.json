@@ -1639,5 +1639,23 @@
       "**Latest macOS release / macOS 最新正式发行：R5.0 Mac Final (v5.0.0) — 2026-12-17**",
       "**下载 R5.0 / Download installer ZIP · 130.89 MB** · Release notes · Website · 安装指南 / Setup · Changelog"
     ]
+  },
+  {
+    "id": "4af9d80aae6e7104",
+    "repo": "https://github.com/Jayar-0/OnTourDX",
+    "title": "Guitar Hero: On Tour DX",
+    "description": "A playable native Windows recompilation of Guitar Hero: On Tour (Nintendo DS), featuring enhanced graphics, Vulkan and OpenGL rendering, adjustable frame rates, guitar controller support, experimental online multiplayer, and a custom launcher with built-in updates. Actively maintained and currently available as v1.4.0.",
+    "owner": "Jayar-0",
+    "discord": "jayar.exe",
+    "path": "data/games/151_guitar-hero-on-tour-dx/index.md",
+    "url": "/games/guitar-hero-on-tour-dx",
+    "createdAt": "2026-12-30T03:45:08.747Z",
+    "status": "confirmed",
+    "images": [],
+    "summary": [
+      "**v1.0.0 · Windows x64 · Unofficial PC recompilation of Guitar Hero: On Tour**",
+      "**Join the On Tour DX Discord** · Build guide · Release notes · Report a bug",
+      "Play the original four-fret setlist on PC with a guitar controller or keyboard. Keep the dual-screen layout, switch to a wide highway, or slow down a tough song and practice it without risking your main career."
+    ]
   }
 ]
