@@ -1,0 +1,1 @@
+{"test":"npm ci --prefer-offline --no-audit --no-fund && npm run typecheck && npm run check:content && npm test && npm run build"}
