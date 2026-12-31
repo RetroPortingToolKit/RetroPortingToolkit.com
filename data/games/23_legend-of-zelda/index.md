@@ -19,8 +19,8 @@ verified: "2026-08-18"
 updated: "2026-12-31"
 added: "2026-03-15"
 cover: ./voxel-3d.webp
-release: v1.12.9
-download: https://github.com/mstan/LegendOfZeldaNESRecomp/releases/tag/v1.12.9
+release: v1.12.10
+download: https://github.com/mstan/LegendOfZeldaNESRecomp/releases/tag/v1.12.10
 oses:
   - windows
 ---
