@@ -35,7 +35,7 @@ Folder names define ordering and URL identity. Co-located `./file` media lives b
 
 - **Frontend (`src/`)**: Astro static pages with zero React on public routes (~12 KB raw JS site-wide for theme toggle, lazy `/search-index.json` command palette, Submit dialog, subscribe forms, games filter/sort, and hover card videos). `/admin` mounts an isolated React SPA (`src/components/admin/`) with its own scoped `admin.css`.
 - **Unified Backend (`worker/` + `server/`)**: Cloudflare Worker handling `/api/cms/*`, `/api/submissions`, `/api/newsletter/*` (Cloudflare D1), and 15-minute `scheduled()` cron watchers (`server/cron.ts`). Local `astro dev` mounts the exact same handlers against the local filesystem.
-- **Interactive Discord Bot (`bot/`)**: Slash-command bot (`/submit`, `/update-game`, `/wiki-edit`, `/wiki-new`, `/link`, `/task`, `/status`, `/stop`) plus read-only `@Bot` Q&A. Maintainer `/task` runs inside a disposable `git worktree` and never touches your working checkout.
+- **Interactive Discord Bot (`bot/`)**: Slash-command bot (`/submit`, `/update-game`, `/wiki-edit`, `/wiki-new`, `/link`, `/beta`, `/status`) plus read-only `@Bot` Q&A. It never runs a coding agent.
 
 ## Documentation
 

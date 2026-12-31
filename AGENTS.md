@@ -9,5 +9,5 @@ Live published site, not a template. Preserve real `data/` content and brand/dom
 - **Architecture:** Astro 6 static build (`src/lib/content.ts` + `src/lib/markdown.ts` compile `data/` once at build time; zero React on public pages). Production Worker (`worker/index.ts` → `server/`) and local `astro dev` share one API implementation (`GitHubRepoStore` vs `LocalFsRepoStore`). Update `public/agent.md` when authoring requirements change.
 - **Headers & Redirects:** `public/_headers` sets immutable 1-year caching for hashed `/_astro/*`, `/media/*`, and `/fonts/*`, and stale-while-revalidate for stable-URL media. Redirects/rewrites live in `public/_redirects`.
 - **D1 Migrations:** SQL migrations live in `migrations/` (`0001..0005`). Apply with `npx wrangler d1 migrations apply retroportingtoolkit-access --remote` before deploying schema-dependent changes.
-- **Discord & Org:** see `docs/DISCORD.md` for Worker Crons + `bot/` slash-command agent (isolated `git worktree` — never mutates your checkout) and `docs/ORG-ACCESS.md` for org repo access.
+- **Discord & Org:** see `docs/DISCORD.md` for Worker Crons + `bot/` slash-command agent (never runs a coding agent or touches a checkout) and `docs/ORG-ACCESS.md` for org repo access.
 - **Git Identity:** org commits use `Shokunin <30949000+tetrisgm@users.noreply.github.com>`, never personal email.

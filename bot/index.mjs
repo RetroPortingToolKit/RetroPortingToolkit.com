@@ -19,7 +19,6 @@ import {
   findTeamMember,
   loadTeamRoster,
 } from "./qa.mjs";
-import { TaskRunner } from "./task.mjs";
 import { VoiceMemory } from "./voice.mjs";
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -45,7 +44,6 @@ setInterval(() => {
 }, 10 * 60_000).unref();
 
 const voiceMemory = new VoiceMemory();
-const runner = new TaskRunner(REPO_ROOT);
 const askCooldown = new Map();
 let activeAsks = 0;
 const askQueue = [];
@@ -220,20 +218,9 @@ client.on(Events.InteractionCreate, async (interaction) => {
     if (interaction.commandName === "status") {
       const vs = voiceMemory.stats();
       await interaction.reply({
-        content: `${runner.status()}\nVoice memory: ${vs.pairs} pairs, ${vs.corrections} corrections`,
+        content: `Voice memory: ${vs.pairs} pairs, ${vs.corrections} corrections`,
         flags: MessageFlags.Ephemeral,
       });
-      return;
-    }
-
-    if (interaction.commandName === "stop") {
-      const access = await callBridge(userId, username, "check");
-      if (!access.canPublish) {
-        await interaction.reply({ content: "Maintainer permission required.", flags: MessageFlags.Ephemeral });
-        return;
-      }
-      const stopped = runner.stop();
-      await interaction.reply({ content: stopped ? "Stopping active task." : "No task is currently running." });
       return;
     }
 
@@ -303,22 +290,6 @@ client.on(Events.InteractionCreate, async (interaction) => {
       });
       await interaction.editReply(`Created <${SITE_URL}${created.url}> (\`${String(created.sha).slice(0, 7)}\`).`);
       return;
-    }
-
-    if (interaction.commandName === "task") {
-      await interaction.deferReply();
-      const access = await callBridge(userId, username, "check");
-      if (!access.canPublish) {
-        await interaction.editReply("Maintainer permission required for `/task`.");
-        return;
-      }
-      const reqText = interaction.options.getString("request", true);
-      const result = await runner.run({
-        requester: username,
-        request: reqText,
-        canDestructive: Boolean(access.canDestructive),
-      });
-      await interaction.editReply(result.slice(0, 1950));
     }
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);

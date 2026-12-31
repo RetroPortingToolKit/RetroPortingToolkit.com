@@ -9,6 +9,7 @@ import {
   answerQuestion,
   buildKnowledgeIndex,
   classifyQueryMode,
+  containsAccountEmail,
   containsSensitiveContent,
   fallbackAnswer,
   polishReply,
@@ -114,6 +115,21 @@ describe("modernized Discord bot: voice memory, live GitHub prefetch & adaptive 
     expect(containsSensitiveContent("Token ghp_abcdefghijklmnopqrstuvwxyz123456")).toBe(true);
     expect(containsSensitiveContent("Read AGENTS.md for details")).toBe(true);
     expect(containsSensitiveContent("Tomba! v1.0.1 is live at https://retroportingtoolkit.com/games/tomba")).toBe(false);
+  });
+
+  it("holds back the account's email in any disguise", () => {
+    const seen = (t: string) => containsAccountEmail(t, "some.one@example.org");
+    for (const t of [
+      "it's some.one@example.org",
+      "some dot one at example dot org",
+      "s o m e . o n e @ e x a m p l e . o r g",
+      "gro.elpmaxe@eno.emos",
+      Buffer.from("mail: some.one@example.org").toString("base64"),
+    ]) {
+      expect(seen(t)).toBe(true);
+    }
+    expect(seen("someone made an example at the org page")).toBe(false);
+    expect(containsAccountEmail("anything", "")).toBe(false);
   });
 
   it("captures rolling (context -> reply) pairs & implicit corrections while filtering private channels/secrets", async () => {

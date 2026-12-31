@@ -48,13 +48,7 @@ export const COMMANDS = [
     .setDescription("Claim a one-time /admin link code to connect Discord and GitHub")
     .addStringOption((o) => o.setName("code").setDescription("Link code from /admin").setRequired(true)),
 
-  new SlashCommandBuilder()
-    .setName("task")
-    .setDescription("[Maintainer] Run a coding/publishing task in an isolated git worktree")
-    .addStringOption((o) => o.setName("request").setDescription("Task instructions").setRequired(true)),
-
-  new SlashCommandBuilder().setName("status").setDescription("Show active task runner status"),
-  new SlashCommandBuilder().setName("stop").setDescription("[Maintainer] Stop the currently running /task"),
+  new SlashCommandBuilder().setName("status").setDescription("Show what the bot has learned from"),
 ].map((c) => c.toJSON());
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

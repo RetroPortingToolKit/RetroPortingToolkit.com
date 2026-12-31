@@ -36,8 +36,11 @@ Instead of a giant hardcoded prompt or manual scrape scripts, conversational rep
 | `/update-game slug [status] [description] [news]` | Signed `/api/cms/wiki/bridge` (`game-update`) | None (GitHub API) |
 | `/wiki-edit page instructions` / `/wiki-new section title facts` | Sandboxed prose draft + `/api/cms/wiki/bridge` | None (GitHub API) |
 | `/link code` | Signed `/api/cms/wiki/bridge` (`link`) | None (D1) |
-| `/task request` (maintainers only) | Isolated disposable `git worktree` under `/tmp`, runs `typecheck` / `check:content` / `build` / `test`, commits & pushes | Never touches live working checkout |
-| `/status` / `/stop` | Shows active task + voice memory stats, or aborts `/task` | None |
+| `/status` | Shows voice memory stats | None |
+
+Answers come from `claude` with no tools, in safe mode, outside any checkout, so it never sees the owner's instructions, skills or connected services. It is still told the account's email address, so an answer containing that in any form is held back.
+
+There is no command that runs a coding agent or pushes code from Discord. The owner had `/task` removed on 2026-12-31; do not bring it back.
 
 ## Keychain & Setup
 

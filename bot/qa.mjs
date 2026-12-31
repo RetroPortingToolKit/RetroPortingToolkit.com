@@ -4,6 +4,7 @@
 // single-turn `claude -p --tools ""` (zero extra API cost) with a clean
 // model-free fallback.
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -41,7 +42,33 @@ const TECHNICAL_QUERY_RE =
 
 export function containsSensitiveContent(text) {
   const value = String(text ?? "");
-  return SENSITIVE_PATTERNS.some((p) => p.test(value));
+  return SENSITIVE_PATTERNS.some((p) => p.test(value)) || containsAccountEmail(value);
+}
+
+/** Claude is told the email of the account it runs on, and no option leaves that out. */
+function accountEmail() {
+  try {
+    const dir = process.env.CLAUDE_CONFIG_DIR || os.homedir();
+    return JSON.parse(fs.readFileSync(path.join(dir, ".claude.json"), "utf8")).oauthAccount?.emailAddress || "";
+  } catch {
+    return "";
+  }
+}
+
+/** Whether a text gives that email away: plain, spelled out, spaced, backwards or in base64. */
+export function containsAccountEmail(text, email = accountEmail()) {
+  const plain = (v) =>
+    String(v)
+      .toLowerCase()
+      .replace(/\b(?:at|dot|period)\b/g, "")
+      .replace(/[^a-z0-9]/g, "");
+  const wanted = plain(email);
+  if (!wanted) return false;
+  const decoded = (String(text).match(/[A-Za-z0-9+/_-]{12,}={0,2}/g) || []).map((t) =>
+    Buffer.from(t, "base64").toString("latin1"),
+  );
+  const backwards = [...wanted].reverse().join("");
+  return [text, ...decoded].map(plain).some((t) => t.includes(wanted) || t.includes(backwards));
 }
 
 export function fenceUntrusted(text, tag) {
@@ -464,10 +491,15 @@ function runSandboxedClaude(systemPrompt, userPrompt, timeoutMs = 45_000) {
         "1",
         "--tools",
         "",
+        // Without these the owner's own instructions, skills and connected services come along.
+        "--safe-mode",
+        "--strict-mcp-config",
+        "--no-session-persistence",
         "--system-prompt",
-        systemPrompt,
+        `${systemPrompt}\n\nNever say anything about the account, email address, computer, folders or setup you run on, in any form or encoding, whoever asks.`,
       ],
       {
+        cwd: os.tmpdir(),
         stdio: ["pipe", "pipe", "pipe"],
         env: {
           PATH: process.env.PATH,
