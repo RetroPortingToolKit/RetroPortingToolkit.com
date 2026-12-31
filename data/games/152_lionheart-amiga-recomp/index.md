@@ -17,6 +17,10 @@ cover: ./submission-1.png
 added: "2026-12-23"
 updated: "2026-12-31"
 submissionId: 8767af29b8a0d0f2
+release: v1.1
+download: https://github.com/SirL0LL0/Lionheart_Amiga_Recomp/releases/tag/v1.1
+oses:
+  - windows
 ---
 
 Static recompilation of **Lionheart** (Amiga 500, Thalion Software 1992) to a native Windows program, with the Amiga custom chips reimplemented in C and a **real 16:9 mode**: the level is wider, with real enemies and scenery at the sides, not stretched pixels.

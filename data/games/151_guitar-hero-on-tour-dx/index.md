@@ -15,10 +15,10 @@ creator:
   github: Jayar-0
   discord: jayar.exe
 added: "2026-12-28"
-updated: "2026-12-30"
+updated: "2026-12-31"
 submissionId: 4af9d80aae6e7104
-release: v1.4.1
-download: https://github.com/Jayar-0/OnTourDX/releases/tag/v1.4.1
+release: v1.4.2
+download: https://github.com/Jayar-0/OnTourDX/releases/tag/v1.4.2
 oses:
   - windows
 ---
