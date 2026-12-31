@@ -3,7 +3,7 @@
 import { REST, Routes, SlashCommandBuilder } from "discord.js";
 import { fileURLToPath } from "node:url";
 
-const betaGame = (o) => o.setName("game").setDescription("Private beta").setRequired(true).addChoices(
+const betaGame = (o) => o.setName("game").setDescription("Game").setRequired(true).addChoices(
   { name: "WipEout Forever", value: "wipeout-forever" },
   { name: "Ridge Racer Forever", value: "ridge-racer-forever" },
 );
@@ -11,14 +11,8 @@ const betaGame = (o) => o.setName("game").setDescription("Private beta").setRequ
 export const COMMANDS = [
   new SlashCommandBuilder()
     .setName("beta")
-    .setDescription("Get a private link to join the waitlist or unlock your beta")
+    .setDescription("Get the download link of a beta")
     .addStringOption(betaGame),
-  new SlashCommandBuilder()
-    .setName("bug")
-    .setDescription("Send a private bug report with your Discord ID to the beta team")
-    .addStringOption(betaGame)
-    .addStringOption((o) => o.setName("summary").setDescription("What went wrong? Leave out codes and personal details.")
-      .setRequired(true).setMaxLength(200)),
 
   new SlashCommandBuilder()
     .setName("submit")

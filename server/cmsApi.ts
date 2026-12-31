@@ -34,7 +34,6 @@ import {
   type StagedUpload,
 } from "./cmsCore";
 import { sha256Hex } from "./crypto";
-import { submitDiscordBug } from "./betaPortal";
 import { runAiPageEdit, type AiEditRequest } from "./cmsAi";
 import type { RepoStore } from "./repoStore";
 import { splitFrontmatterRaw } from "../scripts/cms-validate.mjs";
@@ -459,8 +458,6 @@ async function handleWikiBridge(
   if (dbUser?.suspended) {
     throw new HttpError(403, "Contributions for this account are currently disabled.");
   }
-
-  if (action === "beta-bug") return submitDiscordBug(env, discordId, payload);
 
   const member = env.DISCORD_BOT_TOKEN
     ? await fetchDiscordMemberRoles(env, discordId, false)

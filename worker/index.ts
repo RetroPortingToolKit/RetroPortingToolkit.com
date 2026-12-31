@@ -8,11 +8,6 @@ import { handleCms } from "../server/cmsApi";
 import { handleSubmissions } from "../server/submissions";
 import { handleNewsletter } from "../server/newsletter";
 import { runScheduledTasks } from "../server/cron";
-import { handleBetaPortal } from "../server/betaPortal";
-
-function isPortal(path: string) {
-  return path.startsWith("/beta/") || path === "/claim";
-}
 
 export async function handleApiRequest(
   request: Request,
@@ -20,9 +15,6 @@ export async function handleApiRequest(
   storeOverride?: RepoStore,
 ): Promise<Response> {
   const { pathname } = new URL(request.url);
-  if (isPortal(pathname) || pathname.startsWith("/api/beta/")) {
-    return handleBetaPortal(request, env);
-  }
   const method = request.method.toUpperCase();
   if (method !== "GET" && method !== "HEAD" && method !== "POST") {
     return new Response("Method not allowed", { status: 405, headers: { allow: "GET, POST" } });
@@ -55,7 +47,7 @@ export async function handleApiRequest(
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
-    if (!pathname.startsWith("/api/") && !isPortal(pathname)) {
+    if (!pathname.startsWith("/api/")) {
       if (env.ASSETS) return env.ASSETS.fetch(request);
       return new Response("Not found", { status: 404 });
     }

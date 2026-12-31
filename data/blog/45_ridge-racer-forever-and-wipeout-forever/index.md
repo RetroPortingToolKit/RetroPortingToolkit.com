@@ -206,9 +206,9 @@ Neither of these projects would exist without the reverse engineers, engine deve
 
 ## How to help: follow along, beta test, or just hit me up!
 
-Neither project is out yet. I am still tightening lighting, textures, and edge-case visual checks against original footage before opening the repos and posting public builds.
+Neither project is finished yet. I am still tightening lighting, textures, and edge-case visual checks against original footage before opening the repos.
 
-Want to help me test? Join the waitlist or enter your invite code for [WipEout Forever](/beta/wipeout-forever) or [Ridge Racer Forever](/beta/ridge-racer-forever).
+Want to help me test? Download the beta of [WipEout Forever](https://downloaddownload.download/wipeout-forever) or [Ridge Racer Forever](https://downloaddownload.download/ridge-racer-forever).
 
 If you want to follow progress, see more clips, or tell me which tracks and modes you want tested first, follow me on X at **[@tetrisgm](https://x.com/tetrisgm)** or ping me on Discord as **@tetrisgm** in the [Retro Porting Toolkit Discord](https://discord.gg/Jn6ZgtC85u).
 
