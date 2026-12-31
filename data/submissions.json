@@ -1657,5 +1657,36 @@
       "**Join the On Tour DX Discord** · Build guide · Release notes · Report a bug",
       "Play the original four-fret setlist on PC with a guitar controller or keyboard. Keep the dual-screen layout, switch to a wide highway, or slow down a tough song and practice it without risking your main career."
     ]
+  },
+  {
+    "id": "8767af29b8a0d0f2",
+    "repo": "https://github.com/SirL0LL0/Lionheart_Amiga_Recomp",
+    "title": "Lionheart Amiga Recomp",
+    "description": "Native Windows port of Lionheart (Amiga, Thalion 1992) by static recompilation, with real 16:9 widescreen, a jump button and save states and others QoL. Bring your own disks.",
+    "owner": "SirL0LL0",
+    "discord": "L0LL0",
+    "path": "data/games/152_lionheart-amiga-recomp/index.md",
+    "url": "/games/lionheart-amiga-recomp",
+    "createdAt": "2026-12-31T02:33:50.237Z",
+    "status": "confirmed",
+    "images": [
+      {
+        "path": "./submission-1.png",
+        "alt": "First level in 16:9"
+      },
+      {
+        "path": "./submission-2.png",
+        "alt": "The ride in 16:9"
+      },
+      {
+        "path": "./submission-3.png",
+        "alt": "16:9 with 1.5x zoom out"
+      }
+    ],
+    "summary": [
+      "Static recompilation of **Lionheart** (Amiga 500, Thalion Software 1992) to a native Windows program, with the Amiga custom chips reimplemented in C and a **real 16:9 mode**: the level is wider, with real enemies and scenery at the sides, not stretched pixels.",
+      "**No game files are included.** You need your own copy of the game (see Supported disks). Download the latest build from Releases.",
+      "1. Unzip the release anywhere you can write: settings and save states stay inside that folder. 2. Put your four `.ipf` disk images together in one folder (an `originals` folder next to the program is found automatically). 3. Start `LionheartRecomp.exe`, choose disk 1 in the launcher if it is not found, and play."
+    ]
   }
 ]
