@@ -1,26 +1,33 @@
 ---
-title: "Sonic CD"
-kicker: "Sega CD"
-tags: ["Adaptive widescreen", "Mods"]
+title: Sonic CD
+kicker: Sega CD
+tags:
+  - Adaptive widescreen
+  - Mods
 featured: false
-desc: "The original Sega CD Sonic CD as a native app on segacdrecomp, booting through the real BIOS, with adaptive widescreen and faster loading."
+desc: >-
+  The original Sega CD Sonic CD as a native app on segacdrecomp, booting through the real BIOS, with adaptive widescreen
+  and faster loading.
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "sega-cd"
-repo: "https://github.com/mstan/SonicCDRecomp"
-group: "Sega CD"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: sega-cd
+repo: https://github.com/mstan/SonicCDRecomp
+group: Sega CD
 links:
-  - { label: "Project on GitHub", href: "https://github.com/mstan/SonicCDRecomp" }
-  - { label: "Read: Sega CD, Saturn, ZN-2, Wii, and PSP join the recompilation family", href: "/blog/sega-cd-saturn-zn-2-wii-and-psp" }
-cover: "./cover.webp"
+  - label: Project on GitHub
+    href: https://github.com/mstan/SonicCDRecomp
+  - label: "Read: Sega CD, Saturn, ZN-2, Wii, and PSP join the recompilation family"
+    href: /blog/sega-cd-saturn-zn-2-wii-and-psp
+cover: ./cover.webp
 verified: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-31"
 added: "2026-12-12"
-release: "v0.0.9"
-download: "https://github.com/mstan/SonicCDRecomp/releases/tag/v0.0.9"
-oses: ["windows"]
+release: v0.0.10
+download: https://github.com/mstan/SonicCDRecomp/releases/tag/v0.0.10
+oses:
+  - windows
 ---
 
 Sonic CD is the first game on the [Sega CD recompiler](/hardware/sega-cd). It is an early release.
