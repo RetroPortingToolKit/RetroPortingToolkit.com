@@ -17,6 +17,11 @@ cover: ./submission-1.png
 added: "2027-01-01"
 updated: "2027-01-01"
 submissionId: ff19fd105f6395a2
+release: v0.1.1
+download: https://github.com/s2d4theworld/TreasurehuntergSNESRecomp/releases/tag/v0.1.1
+oses:
+  - windows
+  - linux
 ---
 
 A native recompilation of **treasurehunterg** (JPN), built on snesrecomp.
