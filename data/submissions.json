@@ -1688,5 +1688,31 @@
       "**No game files are included.** You need your own copy of the game (see Supported disks). Download the latest build from Releases.",
       "1. Unzip the release anywhere you can write: settings and save states stay inside that folder. 2. Put your four `.ipf` disk images together in one folder (an `originals` folder next to the program is found automatically). 3. Start `LionheartRecomp.exe`, choose disk 1 in the launcher if it is not found, and play."
     ]
+  },
+  {
+    "id": "ff19fd105f6395a2",
+    "repo": "https://github.com/s2d4theworld/TreasurehuntergSNESRecomp",
+    "title": "Treasure Hunter G Recomp",
+    "description": "Native SNES recompilation of Treasure Hunter G (JPN) built on snesrecomp. Setup-host releases regenerate C from your own dump; 4:3 defaults with optional picture filters and smooth motion, plus a config switch for Metalhawk English translation (player-supplied IPS patch).",
+    "owner": "s2d4theworld",
+    "path": "data/games/153_treasure-hunter-g-recomp/index.md",
+    "url": "/games/treasure-hunter-g-recomp",
+    "createdAt": "2027-01-01T16:10:38.358Z",
+    "status": "confirmed",
+    "images": [
+      {
+        "path": "./submission-1.png",
+        "alt": "Treasure Hunter G title screen"
+      },
+      {
+        "path": "./submission-2.png",
+        "alt": "Treasure Hunter G English gameplay"
+      }
+    ],
+    "summary": [
+      "A native recompilation of **treasurehunterg** (JPN), built on snesrecomp.",
+      "> **You must legally own a copy of the game.** No ROM data is distributed with > this project, in the repository or in any release. The recompiled C is > generated locally from your own copy and is never committed.",
+      "The port boots and runs. The game plays at its original 4:3 presentation with all graphical tweaks off. Optional filters and smooth motion are available in the in-game settings menu (Escape); every switch defaults off."
+    ]
   }
 ]
