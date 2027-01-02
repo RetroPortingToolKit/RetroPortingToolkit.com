@@ -12,15 +12,15 @@ links:
   - label: Project on GitHub
     href: https://github.com/mstan/BlinxRecomp
 added: "2026-10-30"
-updated: "2026-12-24"
+updated: "2027-01-02"
 submissionId: 7f8296d8c2fd7c20
 draft: false
 creator:
   github: mstan
   discord: gamemaster
 cover: ./submission-1.webp
-release: v0.5.10
-download: https://github.com/mstan/BlinxRecomp/releases/tag/v0.5.10
+release: v0.5.11
+download: https://github.com/mstan/BlinxRecomp/releases/tag/v0.5.11
 oses:
   - windows
   - linux
