@@ -1,25 +1,27 @@
 ---
-title: "Dr. Mario"
-kicker: "NES"
+title: Dr. Mario
+kicker: NES
 tags: []
 featured: false
-desc: "A native PC build of Dr. Mario through NESRecomp."
+desc: A native PC build of Dr. Mario through NESRecomp.
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "nes"
-repo: "https://github.com/mstan/DrMarioNesRecomp"
-group: "NES"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: nes
+repo: https://github.com/mstan/DrMarioNesRecomp
+group: NES
 links:
-  - { label: "NESRecomp progress article (1379.tech)", href: "https://1379.tech/nesrecomp-from-faxanadu-to-4-supported-commercial-titles/" }
+  - label: NESRecomp progress article (1379.tech)
+    href: https://1379.tech/nesrecomp-from-faxanadu-to-4-supported-commercial-titles/
 verified: "2026-08-18"
-updated: "2026-12-02"
+updated: "2027-01-02"
 added: "2026-03-28"
-cover: "/data/blog/20_nesrecomp-10-titles/DrMarioRecomp_eoeWPp44eP.png"
-release: "v1.4.0"
-download: "https://github.com/mstan/DrMarioNesRecomp/releases/tag/v1.4.0"
-oses: ["windows"]
+cover: /data/blog/20_nesrecomp-10-titles/DrMarioRecomp_eoeWPp44eP.png
+release: v1.4.1
+download: https://github.com/mstan/DrMarioNesRecomp/releases/tag/v1.4.1
+oses:
+  - windows
 ---
 
 Dr. Mario runs as a native PC game through [NESRecomp](/hardware/nes).

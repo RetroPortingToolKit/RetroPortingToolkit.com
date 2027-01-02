@@ -15,11 +15,11 @@ links:
   - label: NESRecomp progress article (1379.tech)
     href: https://1379.tech/nesrecomp-achieves-10-commercial-titles/
 verified: "2026-08-18"
-updated: "2026-12-26"
+updated: "2027-01-02"
 added: "2026-04-03"
 cover: /data/blog/20_nesrecomp-10-titles/MetroidNESRecomp_Csz3Tj0DhO.png
-release: v0.3.0
-download: https://github.com/mstan/MetroidNESRecomp/releases/tag/v0.3.0
+release: v0.3.1
+download: https://github.com/mstan/MetroidNESRecomp/releases/tag/v0.3.1
 oses:
   - windows
 ---

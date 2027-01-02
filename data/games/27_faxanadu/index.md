@@ -1,25 +1,28 @@
 ---
-title: "Faxanadu"
-kicker: "NES"
-tags: ["Text override"]
+title: Faxanadu
+kicker: NES
+tags:
+  - Text override
 featured: false
-desc: "The game that started the NESRecomp project."
+desc: The game that started the NESRecomp project.
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "nes"
-repo: "https://github.com/mstan/FaxanaduRecomp"
-group: "NES"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: nes
+repo: https://github.com/mstan/FaxanaduRecomp
+group: NES
 links:
-  - { label: "NESRecomp progress article (1379.tech)", href: "https://1379.tech/nesrecomp-from-faxanadu-to-4-supported-commercial-titles/" }
+  - label: NESRecomp progress article (1379.tech)
+    href: https://1379.tech/nesrecomp-from-faxanadu-to-4-supported-commercial-titles/
 verified: "2026-08-18"
-updated: "2026-12-02"
+updated: "2027-01-02"
 added: "2026-03-15"
-cover: "./title-screen.png"
-release: "v2.5.1"
-download: "https://github.com/mstan/FaxanaduRecomp/releases/tag/v2.5.1"
-oses: ["windows"]
+cover: ./title-screen.png
+release: v2.5.2
+download: https://github.com/mstan/FaxanaduRecomp/releases/tag/v2.5.2
+oses:
+  - windows
 ---
 
 Faxanadu was the [first commercial title](/blog/nesrecomp-4-titles) [NESRecomp](/hardware/nes) ever supported.
