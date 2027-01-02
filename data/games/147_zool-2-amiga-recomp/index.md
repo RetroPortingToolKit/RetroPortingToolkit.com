@@ -15,10 +15,10 @@ creator:
   discord: L0LL0
 cover: ./submission-1.png
 added: "2026-12-21"
-updated: "2026-12-21"
+updated: "2027-01-02"
 submissionId: 36859f0e3344af78
-release: v1.0
-download: https://github.com/SirL0LL0/Zool_2_Amiga_Recomp/releases/tag/v1.0
+release: v1.1
+download: https://github.com/SirL0LL0/Zool_2_Amiga_Recomp/releases/tag/v1.1
 oses:
   - windows
 ---
