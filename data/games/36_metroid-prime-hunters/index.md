@@ -23,8 +23,8 @@ videoUrl: https://www.youtube.com/watch?v=FFUglxqa_eI
 verified: "2026-08-18"
 updated: "2027-01-02"
 added: "2026-08-01"
-release: v0.8.8
-download: https://github.com/mstan/MetroidPrimeHuntersRecomp/releases/tag/v0.8.8
+release: v0.8.9
+download: https://github.com/mstan/MetroidPrimeHuntersRecomp/releases/tag/v0.8.9
 oses:
   - windows
   - linux
