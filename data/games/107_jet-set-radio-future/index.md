@@ -24,10 +24,10 @@ links:
 cover: ./cover.webp
 videoUrl: https://www.youtube.com/watch?v=bxSLnD386YU
 verified: "2026-11-04"
-updated: "2026-12-24"
+updated: "2027-01-02"
 added: "2026-11-04"
-release: v0.5.5
-download: https://github.com/mstan/JSRFRecomp/releases/tag/v0.5.5
+release: v0.5.6
+download: https://github.com/mstan/JSRFRecomp/releases/tag/v0.5.6
 oses:
   - windows
   - linux
