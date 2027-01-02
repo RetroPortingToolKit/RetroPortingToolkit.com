@@ -1,25 +1,34 @@
 ---
-title: "Monster Party"
-kicker: "NES"
-tags: ["Adaptive widescreen", "Save states", "Rewind", "Mods"]
+title: Monster Party
+kicker: NES
+tags:
+  - Adaptive widescreen
+  - Save states
+  - Rewind
+  - Mods
 featured: false
-desc: "Monster Party for Windows and Linux on NESRecomp, with adaptive widescreen, save states, rewind, cheats and an optional prototype restoration."
+desc: >-
+  Monster Party for Windows and Linux on NESRecomp, with adaptive widescreen, save states, rewind, cheats and an
+  optional prototype restoration.
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "nes"
-repo: "https://github.com/mstan/MonsterPartyNESRecomp"
-group: "NES"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: nes
+repo: https://github.com/mstan/MonsterPartyNESRecomp
+group: NES
 links:
-  - { label: "Project on GitHub", href: "https://github.com/mstan/MonsterPartyNESRecomp" }
-cover: "./cover.webp"
+  - label: Project on GitHub
+    href: https://github.com/mstan/MonsterPartyNESRecomp
+cover: ./cover.webp
 verified: "2026-12-12"
-updated: "2026-12-12"
+updated: "2027-01-02"
 added: "2026-12-12"
-release: "v0.2.0"
-download: "https://github.com/mstan/MonsterPartyNESRecomp/releases/tag/v0.2.0"
-oses: ["windows", "linux"]
+release: v0.2.1
+download: https://github.com/mstan/MonsterPartyNESRecomp/releases/tag/v0.2.1
+oses:
+  - windows
+  - linux
 ---
 
 Monster Party runs on [NESRecomp](/hardware/nes). Join Mark and Bert for the original eight-round adventure.
