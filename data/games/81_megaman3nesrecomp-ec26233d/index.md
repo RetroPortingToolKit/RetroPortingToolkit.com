@@ -1,21 +1,26 @@
 ---
-title: "Megaman3NESRecomp"
-desc: "Mega Man 3 recompiled for the NES using nesrecomp · Part of the R.A.I.D. community"
-kicker: "NES"
-tags: ["Community"]
-provenance: "community"
-repo: "https://github.com/mstan/Megaman3NESRecomp"
-status: "Playable alpha"
-platform: "nes"
-links: [{"label":"Project on GitHub","href":"https://github.com/mstan/Megaman3NESRecomp"}]
+title: Megaman3NESRecomp
+desc: Mega Man 3 recompiled for the NES using nesrecomp · Part of the R.A.I.D. community
+kicker: NES
+tags:
+  - Community
+provenance: community
+repo: https://github.com/mstan/Megaman3NESRecomp
+status: Playable alpha
+platform: nes
+links:
+  - label: Project on GitHub
+    href: https://github.com/mstan/Megaman3NESRecomp
 added: "2026-09-27"
-updated: "2026-12-02"
-submissionId: "ec26233d01dd8271"
+updated: "2027-01-02"
+submissionId: ec26233d01dd8271
 draft: false
-creator: {"github":"mstan"}
-release: "v0.2.1"
-download: "https://github.com/mstan/Megaman3NESRecomp/releases/tag/v0.2.1"
-oses: ["windows"]
+creator:
+  github: mstan
+release: v0.2.2
+download: https://github.com/mstan/Megaman3NESRecomp/releases/tag/v0.2.2
+oses:
+  - windows
 ---
 
 Mega Man 3 recompiled for the NES using [NESRecomp](/hardware/nes) · Part of the R.A.I.D. community
