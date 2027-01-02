@@ -18,10 +18,10 @@ links:
 cover: ./mega-man-x4.webp
 videoUrl: https://www.youtube.com/watch?v=Rbh5wKb112A
 verified: "2026-08-18"
-updated: "2026-12-26"
+updated: "2027-01-02"
 added: "2026-07-06"
-release: v1.0.39
-download: https://github.com/mstan/MegaManX4Recomp/releases/tag/v1.0.39
+release: v1.0.40
+download: https://github.com/mstan/MegaManX4Recomp/releases/tag/v1.0.40
 oses:
   - windows
   - linux
