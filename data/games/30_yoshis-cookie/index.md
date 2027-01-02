@@ -1,25 +1,27 @@
 ---
-title: "Yoshi's Cookie"
-kicker: "NES"
+title: Yoshi's Cookie
+kicker: NES
 tags: []
 featured: false
-desc: "The cookie-matching puzzler as a native PC build, with solo and versus play working."
+desc: The cookie-matching puzzler as a native PC build, with solo and versus play working.
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "nes"
-repo: "https://github.com/mstan/YoshisCookieRecomp"
-group: "NES"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: nes
+repo: https://github.com/mstan/YoshisCookieRecomp
+group: NES
 links:
-  - { label: "NESRecomp progress article (1379.tech)", href: "https://1379.tech/nesrecomp-achieves-10-commercial-titles/" }
+  - label: NESRecomp progress article (1379.tech)
+    href: https://1379.tech/nesrecomp-achieves-10-commercial-titles/
 verified: "2026-08-18"
-updated: "2026-12-02"
+updated: "2027-01-02"
 added: "2026-03-29"
-cover: "/data/blog/20_nesrecomp-10-titles/YoshisCookieRecomp_L6PeM5RcYX.png"
-release: "v1.2.0"
-download: "https://github.com/mstan/YoshisCookieRecomp/releases/tag/v1.2.0"
-oses: ["windows"]
+cover: /data/blog/20_nesrecomp-10-titles/YoshisCookieRecomp_L6PeM5RcYX.png
+release: v1.2.1
+download: https://github.com/mstan/YoshisCookieRecomp/releases/tag/v1.2.1
+oses:
+  - windows
 ---
 
 Yoshi's Cookie runs as a native PC game through [NESRecomp](/hardware/nes).

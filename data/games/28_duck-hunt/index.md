@@ -1,25 +1,28 @@
 ---
-title: "Duck Hunt"
-kicker: "NES"
-tags: ["Mouse Zapper"]
+title: Duck Hunt
+kicker: NES
+tags:
+  - Mouse Zapper
 featured: false
-desc: "Duck Hunt as a native PC build, with the mouse standing in for the Zapper."
+desc: Duck Hunt as a native PC build, with the mouse standing in for the Zapper.
 year: "2026"
-status: "Playable alpha"
-availability: "Public build"
-provenance: "core"
-platform: "nes"
-repo: "https://github.com/mstan/DuckHuntNESRecomp"
-group: "NES"
+status: Playable alpha
+availability: Public build
+provenance: core
+platform: nes
+repo: https://github.com/mstan/DuckHuntNESRecomp
+group: NES
 links:
-  - { label: "NESRecomp progress article (1379.tech)", href: "https://1379.tech/nesrecomp-achieves-10-commercial-titles/" }
+  - label: NESRecomp progress article (1379.tech)
+    href: https://1379.tech/nesrecomp-achieves-10-commercial-titles/
 verified: "2026-08-18"
-updated: "2026-12-02"
+updated: "2027-01-02"
 added: "2026-04-10"
-cover: "/data/blog/20_nesrecomp-10-titles/DuckHuntRecomp_ALvjc1KEbx.png"
-release: "v1.3.0"
-download: "https://github.com/mstan/DuckHuntNESRecomp/releases/tag/v1.3.0"
-oses: ["windows"]
+cover: /data/blog/20_nesrecomp-10-titles/DuckHuntRecomp_ALvjc1KEbx.png
+release: v1.3.1
+download: https://github.com/mstan/DuckHuntNESRecomp/releases/tag/v1.3.1
+oses:
+  - windows
 ---
 
 Duck Hunt needs hardware most modern setups do not have: the Zapper light gun and a CRT television.
